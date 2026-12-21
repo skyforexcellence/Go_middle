@@ -1,0 +1,8128 @@
+{
+ "book": "daru",
+ "chapter": 1,
+ "diagram_count": 50,
+ "diagrams": [
+  {
+   "figure": "1圖",
+   "chapter": 1,
+   "section": 1,
+   "book_page": 1,
+   "pdf_page": 28,
+   "board_size": 19,
+   "crop": {
+    "nx": 12,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 8.0,
+     "right": 26.9,
+     "top": 25.5,
+     "bottom": 11.7
+    },
+    "hoshi_rel": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      9,
+      5
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "F4",
+     "F3"
+    ],
+    "white": [
+     "D6",
+     "D4",
+     "E3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      5,
+      15
+     ],
+     [
+      5,
+      16
+     ]
+    ],
+    "white": [
+     [
+      3,
+      13
+     ],
+     [
+      3,
+      15
+     ],
+     [
+      4,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 9,
+     "y": 16,
+     "coord": "K3",
+     "ocr_conf": 0.756,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 5,
+     "y": 15,
+     "coord": "F4"
+    },
+    {
+     "label": "△",
+     "x": 5,
+     "y": 16,
+     "coord": "F3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     876,
+     1323,
+     466,
+     351
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.65,
+    "score_y": 0.65
+   },
+   "stone_conf_min": 0.925,
+   "anomalies": [
+    "marked_stone_F3",
+    "marked_stone_F4"
+   ],
+   "group": 1,
+   "figure_no": 1
+  },
+  {
+   "figure": "2圖",
+   "chapter": 1,
+   "section": 1,
+   "book_page": 2,
+   "pdf_page": 29,
+   "board_size": 19,
+   "crop": {
+    "nx": 12,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.11,
+     "top": 0.08,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 7.5,
+     "right": 26.4,
+     "top": 26.0,
+     "bottom": 10.2
+    },
+    "hoshi_rel": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      7,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "E4",
+     "F4",
+     "F3"
+    ],
+    "white": [
+     "C6",
+     "C4",
+     "D3",
+     "E3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      5,
+      16
+     ]
+    ],
+    "white": [
+     [
+      2,
+      13
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 9,
+     "y": 16,
+     "coord": "K3",
+     "ocr_conf": 0.0,
+     "inferred": true
+    },
+    {
+     "n": 2,
+     "color": "W",
+     "x": 7,
+     "y": 16,
+     "coord": "H3",
+     "ocr_conf": 0.907,
+     "inferred": false
+    },
+    {
+     "n": 3,
+     "color": "B",
+     "x": 7,
+     "y": 15,
+     "coord": "H4",
+     "ocr_conf": 0.999,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 5,
+     "y": 15,
+     "coord": "F4"
+    },
+    {
+     "label": "△",
+     "x": 5,
+     "y": 16,
+     "coord": "F3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     878,
+     168,
+     465,
+     350
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.65,
+    "score_y": 0.65
+   },
+   "stone_conf_min": 0.87,
+   "anomalies": [
+    "marked_stone_F3",
+    "marked_stone_F4",
+    "move1_inferred_K3"
+   ],
+   "group": 2,
+   "figure_no": 2
+  },
+  {
+   "figure": "3圖",
+   "chapter": 1,
+   "section": 1,
+   "book_page": 2,
+   "pdf_page": 29,
+   "board_size": 19,
+   "crop": {
+    "nx": 12,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.11,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 7.0,
+     "right": 26.9,
+     "top": 27.0,
+     "bottom": 11.2
+    },
+    "hoshi_rel": [
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      9,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "F3"
+    ],
+    "white": [
+     "C3",
+     "D6"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      5,
+      16
+     ]
+    ],
+    "white": [
+     [
+      2,
+      16
+     ],
+     [
+      3,
+      13
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 8,
+     "y": 16,
+     "coord": "J3",
+     "ocr_conf": 0.973,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 5,
+     "y": 16,
+     "coord": "F3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     883,
+     939,
+     465,
+     352
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.65,
+    "score_y": 0.65
+   },
+   "stone_conf_min": 0.95,
+   "anomalies": [
+    "marked_stone_F3"
+   ],
+   "group": 3,
+   "figure_no": 3
+  },
+  {
+   "figure": "4圖",
+   "chapter": 1,
+   "section": 1,
+   "book_page": 3,
+   "pdf_page": 30,
+   "board_size": 19,
+   "crop": {
+    "nx": 12,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 12.0,
+     "right": 28.1,
+     "top": 27.5,
+     "bottom": 11.1
+    },
+    "hoshi_rel": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      6
+     ],
+     [
+      11,
+      6
+     ],
+     [
+      11,
+      7
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "E4",
+     "F4",
+     "F3"
+    ],
+    "white": [
+     "C6",
+     "C4",
+     "D3",
+     "E3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      5,
+      16
+     ]
+    ],
+    "white": [
+     [
+      2,
+      13
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 9,
+     "y": 15,
+     "coord": "K4",
+     "ocr_conf": 0.979,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     844,
+     148,
+     469,
+     354
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.546,
+    "score_y": 0.609
+   },
+   "stone_conf_min": 0.985,
+   "anomalies": [],
+   "group": 4,
+   "figure_no": 4
+  },
+  {
+   "figure": "5圖",
+   "chapter": 1,
+   "section": 1,
+   "book_page": 3,
+   "pdf_page": 30,
+   "board_size": 19,
+   "crop": {
+    "nx": 12,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 10.0,
+     "right": 26.9,
+     "top": 28.0,
+     "bottom": 14.2
+    },
+    "hoshi_rel": [
+     [
+      6,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      8,
+      7
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      9,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "E4",
+     "F4",
+     "F3"
+    ],
+    "white": [
+     "C6",
+     "C4",
+     "D3",
+     "E3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      5,
+      16
+     ]
+    ],
+    "white": [
+     [
+      2,
+      13
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 8,
+     "y": 16,
+     "coord": "J3",
+     "ocr_conf": 0.989,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     852,
+     597,
+     468,
+     356
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.571,
+    "score_y": 0.494
+   },
+   "stone_conf_min": 0.88,
+   "anomalies": [],
+   "group": 5,
+   "figure_no": 5
+  },
+  {
+   "figure": "6圖",
+   "chapter": 1,
+   "section": 1,
+   "book_page": 3,
+   "pdf_page": 30,
+   "board_size": 19,
+   "crop": {
+    "nx": 12,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 10.5,
+     "right": 29.6,
+     "top": 29.5,
+     "bottom": 13.1
+    },
+    "hoshi_rel": [
+     [
+      5,
+      1
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      9,
+      5
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "E4",
+     "F4",
+     "F3"
+    ],
+    "white": [
+     "C6",
+     "C4",
+     "D3",
+     "E3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      5,
+      16
+     ]
+    ],
+    "white": [
+     [
+      2,
+      13
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 10,
+     "y": 16,
+     "coord": "L3",
+     "ocr_conf": 0.0,
+     "inferred": true
+    },
+    {
+     "n": 2,
+     "color": "W",
+     "x": 8,
+     "y": 16,
+     "coord": "J3",
+     "ocr_conf": 0.999,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     859,
+     1045,
+     469,
+     358
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.581,
+    "score_y": 0.441
+   },
+   "stone_conf_min": 0.88,
+   "anomalies": [
+    "move1_inferred_L3"
+   ],
+   "group": 6,
+   "figure_no": 6
+  },
+  {
+   "figure": "7圖",
+   "chapter": 1,
+   "section": 1,
+   "book_page": 4,
+   "pdf_page": 31,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.05,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 9.0,
+     "right": 6.8,
+     "top": 30.5,
+     "bottom": 9.7
+    },
+    "hoshi_rel": [
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      16,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      12,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      16,
+      7
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      9,
+      8
+     ],
+     [
+      12,
+      8
+     ],
+     [
+      15,
+      8
+     ],
+     [
+      17,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C5",
+     "D3",
+     "H3",
+     "Q4"
+    ],
+    "white": [
+     "K3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      14
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      7,
+      16
+     ],
+     [
+      15,
+      15
+     ]
+    ],
+    "white": [
+     [
+      9,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "W",
+     "x": 13,
+     "y": 16,
+     "coord": "O3",
+     "ocr_conf": 0.984,
+     "inferred": false
+    },
+    {
+     "n": 2,
+     "color": "B",
+     "x": 11,
+     "y": 16,
+     "coord": "M3",
+     "ocr_conf": 0.627,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     613,
+     157,
+     717,
+     354
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.553
+   },
+   "stone_conf_min": 0.906,
+   "anomalies": [],
+   "group": 7,
+   "figure_no": 7
+  },
+  {
+   "figure": "8圖",
+   "chapter": 1,
+   "section": 1,
+   "book_page": 4,
+   "pdf_page": 31,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 19,
+    "offset_x": 0,
+    "offset_y": 0,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     0
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": true,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 10.0,
+     "right": 9.8,
+     "top": 8.0,
+     "bottom": 11.2
+    },
+    "hoshi_rel": [
+     [
+      13,
+      0
+     ],
+     [
+      15,
+      0
+     ],
+     [
+      17,
+      0
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      16,
+      7
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      18,
+      10
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      18,
+      12
+     ],
+     [
+      0,
+      13
+     ],
+     [
+      18,
+      13
+     ],
+     [
+      18,
+      14
+     ],
+     [
+      9,
+      15
+     ],
+     [
+      15,
+      15
+     ],
+     [
+      18,
+      15
+     ],
+     [
+      18,
+      16
+     ],
+     [
+      18,
+      18
+     ]
+    ]
+   },
+   "setup": {
+    "black": [],
+    "white": []
+   },
+   "setup_xy": {
+    "black": [],
+    "white": []
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 2,
+     "y": 3,
+     "coord": "C16",
+     "ocr_conf": 0.797,
+     "inferred": false
+    },
+    {
+     "n": 2,
+     "color": "W",
+     "x": 3,
+     "y": 15,
+     "coord": "D4",
+     "ocr_conf": 0.996,
+     "inferred": false
+    },
+    {
+     "n": 3,
+     "color": "B",
+     "x": 15,
+     "y": 16,
+     "coord": "Q3",
+     "ocr_conf": 0.999,
+     "inferred": false
+    },
+    {
+     "n": 4,
+     "color": "W",
+     "x": 15,
+     "y": 14,
+     "coord": "Q5",
+     "ocr_conf": 0.996,
+     "inferred": false
+    },
+    {
+     "n": 5,
+     "color": "B",
+     "x": 16,
+     "y": 14,
+     "coord": "R5",
+     "ocr_conf": 0.929,
+     "inferred": false
+    },
+    {
+     "n": 6,
+     "color": "W",
+     "x": 16,
+     "y": 13,
+     "coord": "R6",
+     "ocr_conf": 0.992,
+     "inferred": false
+    },
+    {
+     "n": 7,
+     "color": "B",
+     "x": 16,
+     "y": 15,
+     "coord": "R4",
+     "ocr_conf": 0.966,
+     "inferred": false
+    },
+    {
+     "n": 8,
+     "color": "W",
+     "x": 15,
+     "y": 13,
+     "coord": "Q6",
+     "ocr_conf": 0.997,
+     "inferred": false
+    },
+    {
+     "n": 9,
+     "color": "B",
+     "x": 13,
+     "y": 16,
+     "coord": "O3",
+     "ocr_conf": 0.996,
+     "inferred": false
+    },
+    {
+     "n": 10,
+     "color": "W",
+     "x": 16,
+     "y": 8,
+     "coord": "R11",
+     "ocr_conf": 0.995,
+     "inferred": false
+    },
+    {
+     "n": 11,
+     "color": "B",
+     "x": 15,
+     "y": 3,
+     "coord": "Q16",
+     "ocr_conf": 0.886,
+     "inferred": false
+    },
+    {
+     "n": 12,
+     "color": "W",
+     "x": 4,
+     "y": 3,
+     "coord": "E16",
+     "ocr_conf": 0.994,
+     "inferred": false
+    },
+    {
+     "n": 13,
+     "color": "B",
+     "x": 4,
+     "y": 2,
+     "coord": "E17",
+     "ocr_conf": 1.0,
+     "inferred": false
+    },
+    {
+     "n": 14,
+     "color": "W",
+     "x": 5,
+     "y": 2,
+     "coord": "F17",
+     "ocr_conf": 0.703,
+     "inferred": false
+    },
+    {
+     "n": 15,
+     "color": "B",
+     "x": 3,
+     "y": 2,
+     "coord": "D17",
+     "ocr_conf": 1.0,
+     "inferred": false
+    },
+    {
+     "n": 16,
+     "color": "W",
+     "x": 5,
+     "y": 3,
+     "coord": "F16",
+     "ocr_conf": 0.803,
+     "inferred": false
+    },
+    {
+     "n": 17,
+     "color": "B",
+     "x": 2,
+     "y": 5,
+     "coord": "C14",
+     "ocr_conf": 0.999,
+     "inferred": false
+    },
+    {
+     "n": 18,
+     "color": "W",
+     "x": 13,
+     "y": 2,
+     "coord": "O17",
+     "ocr_conf": 0.984,
+     "inferred": false
+    },
+    {
+     "n": 19,
+     "color": "B",
+     "x": 16,
+     "y": 5,
+     "coord": "R14",
+     "ocr_conf": 0.993,
+     "inferred": false
+    },
+    {
+     "n": 20,
+     "color": "W",
+     "x": 15,
+     "y": 1,
+     "coord": "Q18",
+     "ocr_conf": 0.993,
+     "inferred": false
+    },
+    {
+     "n": 21,
+     "color": "B",
+     "x": 13,
+     "y": 5,
+     "coord": "O14",
+     "ocr_conf": 0.999,
+     "inferred": false
+    },
+    {
+     "n": 22,
+     "color": "W",
+     "x": 12,
+     "y": 3,
+     "coord": "N16",
+     "ocr_conf": 1.0,
+     "inferred": false
+    },
+    {
+     "n": 23,
+     "color": "B",
+     "x": 16,
+     "y": 10,
+     "coord": "R9",
+     "ocr_conf": 0.0,
+     "inferred": true
+    },
+    {
+     "n": 24,
+     "color": "W",
+     "x": 15,
+     "y": 9,
+     "coord": "Q10",
+     "ocr_conf": 0.999,
+     "inferred": false
+    },
+    {
+     "n": 25,
+     "color": "B",
+     "x": 15,
+     "y": 11,
+     "coord": "Q8",
+     "ocr_conf": 0.999,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     614,
+     884,
+     721,
+     724
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.592,
+    "score_y": 0.648
+   },
+   "stone_conf_min": 0.796,
+   "anomalies": [
+    "move23_inferred_R9"
+   ],
+   "group": 8,
+   "figure_no": 8
+  },
+  {
+   "figure": null,
+   "chapter": 1,
+   "section": 1,
+   "book_page": 5,
+   "pdf_page": 32,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 13.0,
+     "right": 10.2,
+     "top": 33.0,
+     "bottom": 16.2
+    },
+    "hoshi_rel": [
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      18,
+      6
+     ],
+     [
+      18,
+      7
+     ],
+     [
+      10,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "D4"
+    ],
+    "white": [
+     "Q4"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      3,
+      15
+     ]
+    ],
+    "white": [
+     [
+      15,
+      15
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 6,
+     "y": 16,
+     "coord": "G3",
+     "ocr_conf": 0.647,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     574,
+     154,
+     728,
+     363
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.385,
+    "score_y": 0.325
+   },
+   "stone_conf_min": 0.88,
+   "anomalies": [
+    "caption_missing"
+   ],
+   "group": 0,
+   "figure_no": null
+  },
+  {
+   "figure": "10圖",
+   "chapter": 1,
+   "section": 1,
+   "book_page": 5,
+   "pdf_page": 32,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 11.5,
+     "right": 8.7,
+     "top": 31.0,
+     "bottom": 16.6
+    },
+    "hoshi_rel": [
+     [
+      0,
+      4
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      10,
+      5
+     ],
+     [
+      12,
+      5
+     ],
+     [
+      18,
+      6
+     ],
+     [
+      10,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "D4"
+    ],
+    "white": [
+     "Q4"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      3,
+      15
+     ]
+    ],
+    "white": [
+     [
+      15,
+      15
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 9,
+     "y": 16,
+     "coord": "K3",
+     "ocr_conf": 0.99,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     587,
+     603,
+     725,
+     363
+    ],
+    "cell_px": 39.2,
+    "score_x": 0.433,
+    "score_y": 0.254
+   },
+   "stone_conf_min": 0.836,
+   "anomalies": [],
+   "group": 1,
+   "figure_no": 10
+  },
+  {
+   "figure": "11圖",
+   "chapter": 1,
+   "section": 1,
+   "book_page": 5,
+   "pdf_page": 32,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 11.5,
+     "right": 12.3,
+     "top": 31.5,
+     "bottom": 18.1
+    },
+    "hoshi_rel": [
+     [
+      0,
+      4
+     ],
+     [
+      9,
+      5
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C4"
+    ],
+    "white": [
+     "Q4"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      15
+     ]
+    ],
+    "white": [
+     [
+      15,
+      15
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 4,
+     "y": 16,
+     "coord": "E3",
+     "ocr_conf": 0.981,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 2,
+     "y": 15,
+     "coord": "C4"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     597,
+     1051,
+     725,
+     365
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.432,
+    "score_y": 0.245
+   },
+   "stone_conf_min": 0.748,
+   "anomalies": [
+    "marked_stone_C4"
+   ],
+   "group": 2,
+   "figure_no": 11
+  },
+  {
+   "figure": "12圖",
+   "chapter": 1,
+   "section": 1,
+   "book_page": 5,
+   "pdf_page": 32,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.11
+    },
+    "margins_px": {
+     "left": 12.5,
+     "right": 12.3,
+     "top": 33.0,
+     "bottom": 3.2
+    },
+    "hoshi_rel": [
+     [
+      8,
+      2
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C4",
+     "J3",
+     "Q4"
+    ],
+    "white": []
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      15
+     ],
+     [
+      8,
+      16
+     ],
+     [
+      15,
+      15
+     ]
+    ],
+    "white": []
+   },
+   "moves": [],
+   "markers": [
+    {
+     "label": "△",
+     "x": 2,
+     "y": 15,
+     "coord": "C4"
+    },
+    {
+     "label": "△",
+     "x": 8,
+     "y": 16,
+     "coord": "J3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     607,
+     1500,
+     726,
+     350
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.392,
+    "score_y": 0.235
+   },
+   "stone_conf_min": 0.761,
+   "anomalies": [
+    "hoshi_conflict_ignored",
+    "marked_stone_C4",
+    "marked_stone_J3"
+   ],
+   "group": 3,
+   "figure_no": 12
+  },
+  {
+   "figure": "13圖",
+   "chapter": 1,
+   "section": 2,
+   "book_page": 6,
+   "pdf_page": 33,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.05,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 7.0,
+     "right": 7.2,
+     "top": 34.5,
+     "bottom": 9.7
+    },
+    "hoshi_rel": [
+     [
+      13,
+      2
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      13,
+      8
+     ],
+     [
+      16,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C5",
+     "D3"
+    ],
+    "white": [
+     "Q4"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      14
+     ],
+     [
+      3,
+      16
+     ]
+    ],
+    "white": [
+     [
+      15,
+      15
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 9,
+     "y": 16,
+     "coord": "K3",
+     "ocr_conf": 0.765,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     629,
+     155,
+     719,
+     358
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.65,
+    "score_y": 0.392
+   },
+   "stone_conf_min": 0.929,
+   "anomalies": [],
+   "group": 12,
+   "figure_no": 13
+  },
+  {
+   "figure": "14圖",
+   "chapter": 1,
+   "section": 2,
+   "book_page": 6,
+   "pdf_page": 33,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 7.0,
+     "right": 7.2,
+     "top": 28.0,
+     "bottom": 11.2
+    },
+    "hoshi_rel": [
+     [
+      11,
+      2
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      10,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      8,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "D5",
+     "D3"
+    ],
+    "white": [
+     "Q4"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      3,
+      14
+     ],
+     [
+      3,
+      16
+     ]
+    ],
+    "white": [
+     [
+      15,
+      15
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 9,
+     "y": 16,
+     "coord": "K3",
+     "ocr_conf": 0.975,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     627,
+     609,
+     719,
+     353
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.65,
+    "score_y": 0.608
+   },
+   "stone_conf_min": 0.958,
+   "anomalies": [],
+   "group": 13,
+   "figure_no": 14
+  },
+  {
+   "figure": "1圖",
+   "chapter": 1,
+   "section": 2,
+   "book_page": 7,
+   "pdf_page": 34,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.11,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 7.5,
+     "right": 25.5,
+     "top": 25.5,
+     "bottom": 8.7
+    },
+    "hoshi_rel": [
+     [
+      0,
+      1
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      9,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C5",
+     "D3",
+     "K3"
+    ],
+    "white": []
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      14
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      9,
+      16
+     ]
+    ],
+    "white": []
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 9,
+     "y": 14,
+     "coord": "K5",
+     "ocr_conf": 0.945,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     910,
+     174,
+     425,
+     348
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.65,
+    "score_y": 0.65
+   },
+   "stone_conf_min": 0.936,
+   "anomalies": [],
+   "group": 14,
+   "figure_no": 1
+  },
+  {
+   "figure": "2圖",
+   "chapter": 1,
+   "section": 2,
+   "book_page": 7,
+   "pdf_page": 34,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 7.5,
+     "right": 26.5,
+     "top": 25.0,
+     "bottom": 8.2
+    },
+    "hoshi_rel": [
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C5",
+     "D3",
+     "K3"
+    ],
+    "white": []
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      14
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      9,
+      16
+     ]
+    ],
+    "white": []
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "W",
+     "x": 9,
+     "y": 14,
+     "coord": "K5",
+     "ocr_conf": 0.915,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     911,
+     621,
+     426,
+     347
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.65,
+    "score_y": 0.65
+   },
+   "stone_conf_min": 0.95,
+   "anomalies": [],
+   "group": 15,
+   "figure_no": 2
+  },
+  {
+   "figure": "3圖",
+   "chapter": 1,
+   "section": 2,
+   "book_page": 7,
+   "pdf_page": 34,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.09
+    },
+    "margins_px": {
+     "left": 7.5,
+     "right": 26.5,
+     "top": 26.0,
+     "bottom": 1.0
+    },
+    "hoshi_rel": [
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C4",
+     "E4",
+     "K5",
+     "K3"
+    ],
+    "white": []
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      15
+     ],
+     [
+      4,
+      15
+     ],
+     [
+      9,
+      14
+     ],
+     [
+      9,
+      16
+     ]
+    ],
+    "white": []
+   },
+   "moves": [],
+   "markers": [
+    {
+     "label": "△",
+     "x": 9,
+     "y": 14,
+     "coord": "K5"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     914,
+     1066,
+     426,
+     336
+    ],
+    "cell_px": 38.8,
+    "score_x": 0.65,
+    "score_y": 0.644
+   },
+   "stone_conf_min": 0.993,
+   "anomalies": [
+    "marked_stone_K5"
+   ],
+   "group": 16,
+   "figure_no": 3
+  },
+  {
+   "figure": "4圖",
+   "chapter": 1,
+   "section": 2,
+   "book_page": 7,
+   "pdf_page": 34,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.11,
+     "top": 0.09,
+     "bottom": 0.09
+    },
+    "margins_px": {
+     "left": 7.5,
+     "right": 25.5,
+     "top": 28.5,
+     "bottom": 1.9
+    },
+    "hoshi_rel": [
+     [
+      3,
+      5
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      8,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [],
+    "white": [
+     "C4",
+     "E3",
+     "K4"
+    ]
+   },
+   "setup_xy": {
+    "black": [],
+    "white": [
+     [
+      2,
+      15
+     ],
+     [
+      4,
+      16
+     ],
+     [
+      9,
+      15
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "W",
+     "x": 4,
+     "y": 14,
+     "coord": "E5",
+     "ocr_conf": 0.987,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 4,
+     "y": 16,
+     "coord": "E3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     917,
+     1509,
+     425,
+     341
+    ],
+    "cell_px": 38.9,
+    "score_x": 0.65,
+    "score_y": 0.65
+   },
+   "stone_conf_min": 0.9,
+   "anomalies": [
+    "marked_stone_E3"
+   ],
+   "group": 17,
+   "figure_no": 4
+  },
+  {
+   "figure": "5圖",
+   "chapter": 1,
+   "section": 2,
+   "book_page": 8,
+   "pdf_page": 35,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 9.0,
+     "right": 24.0,
+     "top": 23.5,
+     "bottom": 7.7
+    },
+    "hoshi_rel": [
+     [
+      8,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ]
+    ]
+   },
+   "setup": {
+    "black": [],
+    "white": [
+     "C3",
+     "J3"
+    ]
+   },
+   "setup_xy": {
+    "black": [],
+    "white": [
+     [
+      2,
+      16
+     ],
+     [
+      8,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "W",
+     "x": 3,
+     "y": 14,
+     "coord": "D5",
+     "ocr_conf": 0.961,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     927,
+     170,
+     423,
+     345
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.65
+   },
+   "stone_conf_min": 0.9,
+   "anomalies": [],
+   "group": 18,
+   "figure_no": 5
+  },
+  {
+   "figure": "6圖",
+   "chapter": 1,
+   "section": 2,
+   "book_page": 8,
+   "pdf_page": 35,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 8.0,
+     "right": 24.0,
+     "top": 25.5,
+     "bottom": 8.7
+    },
+    "hoshi_rel": [
+     [
+      6,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      7,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C6",
+     "D9"
+    ],
+    "white": [
+     "D4",
+     "F4",
+     "K3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      13
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "white": [
+     [
+      3,
+      15
+     ],
+     [
+      5,
+      15
+     ],
+     [
+      9,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "W",
+     "x": 9,
+     "y": 14,
+     "coord": "K5",
+     "ocr_conf": 0.961,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     930,
+     615,
+     422,
+     348
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.646
+   },
+   "stone_conf_min": 0.95,
+   "anomalies": [],
+   "group": 19,
+   "figure_no": 6
+  },
+  {
+   "figure": "7圖",
+   "chapter": 1,
+   "section": 2,
+   "book_page": 8,
+   "pdf_page": 35,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 19,
+    "offset_x": 0,
+    "offset_y": 0,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     0
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": true,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 11.5,
+     "right": 10.9,
+     "top": 11.0,
+     "bottom": 10.8
+    },
+    "hoshi_rel": [
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      18,
+      9
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      0,
+      14
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "K4",
+     "O4",
+     "Q16",
+     "Q14",
+     "Q10",
+     "Q4"
+    ],
+    "white": [
+     "C17",
+     "C3",
+     "D14",
+     "D9",
+     "K16",
+     "O17"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      9,
+      15
+     ],
+     [
+      13,
+      15
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      15,
+      9
+     ],
+     [
+      15,
+      15
+     ]
+    ],
+    "white": [
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      16
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      13,
+      2
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 8,
+     "y": 9,
+     "coord": "J10",
+     "ocr_conf": 0.971,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     622,
+     1080,
+     720,
+     723
+    ],
+    "cell_px": 38.8,
+    "score_x": 0.47,
+    "score_y": 0.517
+   },
+   "stone_conf_min": 0.9,
+   "anomalies": [],
+   "group": 20,
+   "figure_no": 7
+  },
+  {
+   "figure": "8圖",
+   "chapter": 1,
+   "section": 2,
+   "book_page": 9,
+   "pdf_page": 36,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.11,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 8.0,
+     "right": 9.8,
+     "top": 26.5,
+     "bottom": 8.7
+    },
+    "hoshi_rel": [
+     [
+      0,
+      0
+     ],
+     [
+      18,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      18,
+      3
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      7,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "G3",
+     "K3",
+     "Q3",
+     "R5"
+    ],
+    "white": [
+     "C9",
+     "D5",
+     "D3",
+     "E9",
+     "Q9",
+     "R7"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      6,
+      16
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      15,
+      16
+     ],
+     [
+      16,
+      14
+     ]
+    ],
+    "white": [
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      14
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      15,
+      10
+     ],
+     [
+      16,
+      12
+     ]
+    ]
+   },
+   "moves": [],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     605,
+     163,
+     719,
+     349
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.649
+   },
+   "stone_conf_min": 0.99,
+   "anomalies": [],
+   "group": 21,
+   "figure_no": 8
+  },
+  {
+   "figure": "9圖",
+   "chapter": 1,
+   "section": 2,
+   "book_page": 9,
+   "pdf_page": 36,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.05,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 8.5,
+     "right": 10.3,
+     "top": 25.5,
+     "bottom": 9.7
+    },
+    "hoshi_rel": [
+     [
+      18,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      18,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      18,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      18,
+      7
+     ],
+     [
+      13,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "G3",
+     "K3",
+     "Q3",
+     "R5"
+    ],
+    "white": [
+     "C9",
+     "D5",
+     "D3",
+     "E9",
+     "Q9",
+     "R7"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      6,
+      16
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      15,
+      16
+     ],
+     [
+      16,
+      14
+     ]
+    ],
+    "white": [
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      14
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      15,
+      10
+     ],
+     [
+      16,
+      12
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 9,
+     "y": 14,
+     "coord": "K5",
+     "ocr_conf": 0.994,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 6,
+     "y": 16,
+     "coord": "G3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     607,
+     611,
+     720,
+     349
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.65
+   },
+   "stone_conf_min": 0.978,
+   "anomalies": [
+    "marked_stone_G3"
+   ],
+   "group": 22,
+   "figure_no": 9
+  },
+  {
+   "figure": "10圖",
+   "chapter": 1,
+   "section": 2,
+   "book_page": 9,
+   "pdf_page": 36,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.05,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 8.5,
+     "right": 10.3,
+     "top": 25.5,
+     "bottom": 10.7
+    },
+    "hoshi_rel": [
+     [
+      18,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      18,
+      2
+     ],
+     [
+      18,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      18,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      12,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "G3",
+     "K3",
+     "Q3",
+     "R5"
+    ],
+    "white": [
+     "C9",
+     "D5",
+     "D3",
+     "E9",
+     "Q9",
+     "R7"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      6,
+      16
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      15,
+      16
+     ],
+     [
+      16,
+      14
+     ]
+    ],
+    "white": [
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      14
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      15,
+      10
+     ],
+     [
+      16,
+      12
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 14,
+     "y": 14,
+     "coord": "P5",
+     "ocr_conf": 0.997,
+     "inferred": false
+    },
+    {
+     "n": 2,
+     "color": "W",
+     "x": 10,
+     "y": 15,
+     "coord": "L4",
+     "ocr_conf": 0.988,
+     "inferred": false
+    },
+    {
+     "n": 3,
+     "color": "B",
+     "x": 10,
+     "y": 16,
+     "coord": "L3",
+     "ocr_conf": 0.996,
+     "inferred": false
+    },
+    {
+     "n": 4,
+     "color": "W",
+     "x": 12,
+     "y": 15,
+     "coord": "N4",
+     "ocr_conf": 0.934,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     609,
+     1057,
+     720,
+     350
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.619
+   },
+   "stone_conf_min": 0.884,
+   "anomalies": [],
+   "group": 23,
+   "figure_no": 10
+  },
+  {
+   "figure": "11圖",
+   "chapter": 1,
+   "section": 2,
+   "book_page": 9,
+   "pdf_page": 36,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.05,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 9.5,
+     "right": 10.3,
+     "top": 27.0,
+     "bottom": 10.2
+    },
+    "hoshi_rel": [
+     [
+      18,
+      3
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      18,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      18,
+      6
+     ],
+     [
+      18,
+      7
+     ],
+     [
+      12,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "G3",
+     "K3",
+     "Q3",
+     "R5"
+    ],
+    "white": [
+     "C9",
+     "D5",
+     "D3",
+     "E9",
+     "Q9",
+     "R7"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      6,
+      16
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      15,
+      16
+     ],
+     [
+      16,
+      14
+     ]
+    ],
+    "white": [
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      14
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      15,
+      10
+     ],
+     [
+      16,
+      12
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 12,
+     "y": 15,
+     "coord": "N4",
+     "ocr_conf": 0.994,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     612,
+     1492,
+     721,
+     351
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.547
+   },
+   "stone_conf_min": 0.963,
+   "anomalies": [],
+   "group": 24,
+   "figure_no": 11
+  },
+  {
+   "figure": "12圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 10,
+   "pdf_page": 37,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 19,
+    "offset_x": 0,
+    "offset_y": 0,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     0
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": true,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 12.0,
+     "right": 24.4,
+     "top": 12.5,
+     "bottom": 14.9
+    },
+    "hoshi_rel": [
+     [
+      3,
+      0
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      9,
+      0
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      9,
+      9
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "B14",
+     "C17",
+     "C16",
+     "C14",
+     "D2",
+     "F3",
+     "J14",
+     "J3",
+     "P16",
+     "P14",
+     "P13",
+     "P12",
+     "Q16",
+     "Q14",
+     "Q10",
+     "Q4",
+     "R10",
+     "S12",
+     "S10"
+    ],
+    "white": [
+     "C12",
+     "C6",
+     "D17",
+     "D16",
+     "D15",
+     "D14",
+     "H16",
+     "K16",
+     "O16",
+     "Q13",
+     "Q12",
+     "R15",
+     "R14",
+     "R11",
+     "S11",
+     "T10"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      17
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      16
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      14,
+      5
+     ],
+     [
+      14,
+      6
+     ],
+     [
+      14,
+      7
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      15,
+      9
+     ],
+     [
+      15,
+      15
+     ],
+     [
+      16,
+      9
+     ],
+     [
+      17,
+      7
+     ],
+     [
+      17,
+      9
+     ]
+    ],
+    "white": [
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      13
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      13,
+      3
+     ],
+     [
+      15,
+      6
+     ],
+     [
+      15,
+      7
+     ],
+     [
+      16,
+      4
+     ],
+     [
+      16,
+      5
+     ],
+     [
+      16,
+      8
+     ],
+     [
+      17,
+      8
+     ],
+     [
+      18,
+      9
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 9,
+     "y": 14,
+     "coord": "K5",
+     "ocr_conf": 0.819,
+     "inferred": false
+    },
+    {
+     "n": 2,
+     "color": "W",
+     "x": 10,
+     "y": 11,
+     "coord": "L8",
+     "ocr_conf": 0.997,
+     "inferred": false
+    },
+    {
+     "n": 3,
+     "color": "B",
+     "x": 8,
+     "y": 11,
+     "coord": "J8",
+     "ocr_conf": 0.918,
+     "inferred": false
+    },
+    {
+     "n": 4,
+     "color": "W",
+     "x": 10,
+     "y": 13,
+     "coord": "L6",
+     "ocr_conf": 0.971,
+     "inferred": false
+    },
+    {
+     "n": 5,
+     "color": "B",
+     "x": 10,
+     "y": 14,
+     "coord": "L5",
+     "ocr_conf": 0.999,
+     "inferred": false
+    },
+    {
+     "n": 6,
+     "color": "W",
+     "x": 11,
+     "y": 13,
+     "coord": "M6",
+     "ocr_conf": 0.999,
+     "inferred": false
+    },
+    {
+     "n": 8,
+     "color": "W",
+     "x": 10,
+     "y": 9,
+     "coord": "L10",
+     "ocr_conf": 0.999,
+     "inferred": false
+    },
+    {
+     "n": 9,
+     "color": "B",
+     "x": 8,
+     "y": 9,
+     "coord": "J10",
+     "ocr_conf": 0.99,
+     "inferred": false
+    },
+    {
+     "n": 10,
+     "color": "W",
+     "x": 8,
+     "y": 12,
+     "coord": "J7",
+     "ocr_conf": 0.895,
+     "inferred": false
+    },
+    {
+     "n": 11,
+     "color": "B",
+     "x": 7,
+     "y": 11,
+     "coord": "H8",
+     "ocr_conf": 0.978,
+     "inferred": false
+    },
+    {
+     "n": 12,
+     "color": "W",
+     "x": 10,
+     "y": 7,
+     "coord": "L12",
+     "ocr_conf": 0.928,
+     "inferred": false
+    },
+    {
+     "n": 13,
+     "color": "B",
+     "x": 16,
+     "y": 15,
+     "coord": "R4",
+     "ocr_conf": 0.82,
+     "inferred": false
+    },
+    {
+     "n": 17,
+     "color": "B",
+     "x": 11,
+     "y": 14,
+     "coord": "M5",
+     "ocr_conf": 0.952,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 3,
+     "y": 17,
+     "coord": "D2"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     616,
+     562,
+     734,
+     725
+    ],
+    "cell_px": 38.7,
+    "score_x": 0.475,
+    "score_y": 0.43
+   },
+   "stone_conf_min": 0.802,
+   "anomalies": [
+    "marked_stone_D2",
+    "missing_moves_7,14,15,16"
+   ],
+   "group": 25,
+   "figure_no": 12
+  },
+  {
+   "figure": "1圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 11,
+   "pdf_page": 38,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 7.5,
+     "right": 26.5,
+     "top": 25.0,
+     "bottom": 11.2
+    },
+    "hoshi_rel": [
+     [
+      4,
+      3
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      7,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "D3"
+    ],
+    "white": [
+     "C7",
+     "D4",
+     "K3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      3,
+      16
+     ]
+    ],
+    "white": [
+     [
+      2,
+      12
+     ],
+     [
+      3,
+      15
+     ],
+     [
+      9,
+      16
+     ]
+    ]
+   },
+   "moves": [],
+   "markers": [
+    {
+     "label": "△",
+     "x": 3,
+     "y": 16,
+     "coord": "D3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     905,
+     548,
+     426,
+     350
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.649,
+    "score_y": 0.608
+   },
+   "stone_conf_min": 0.91,
+   "anomalies": [
+    "marked_stone_D3"
+   ],
+   "group": 4,
+   "figure_no": 1
+  },
+  {
+   "figure": "2圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 11,
+   "pdf_page": 38,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 9.5,
+     "right": 27.5,
+     "top": 27.0,
+     "bottom": 10.2
+    },
+    "hoshi_rel": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      5,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [],
+    "white": [
+     "C5",
+     "D3",
+     "K3"
+    ]
+   },
+   "setup_xy": {
+    "black": [],
+    "white": [
+     [
+      2,
+      14
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      9,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 3,
+     "y": 17,
+     "coord": "D2",
+     "ocr_conf": 0.847,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "B",
+     "x": 2,
+     "y": 13,
+     "coord": "C6"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     909,
+     994,
+     427,
+     351
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.62,
+    "score_y": 0.529
+   },
+   "stone_conf_min": 0.886,
+   "anomalies": [],
+   "group": 5,
+   "figure_no": 2
+  },
+  {
+   "figure": "3圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 11,
+   "pdf_page": 38,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 9.5,
+     "right": 28.5,
+     "top": 27.0,
+     "bottom": 12.2
+    },
+    "hoshi_rel": [
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ]
+    ]
+   },
+   "setup": {
+    "black": [],
+    "white": [
+     "C4",
+     "E4",
+     "J3"
+    ]
+   },
+   "setup_xy": {
+    "black": [],
+    "white": [
+     [
+      2,
+      15
+     ],
+     [
+      4,
+      15
+     ],
+     [
+      8,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 2,
+     "y": 16,
+     "coord": "C3",
+     "ocr_conf": 0.788,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     915,
+     1440,
+     428,
+     353
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.549,
+    "score_y": 0.42
+   },
+   "stone_conf_min": 0.845,
+   "anomalies": [],
+   "group": 6,
+   "figure_no": 3
+  },
+  {
+   "figure": "4圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 12,
+   "pdf_page": 39,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.09,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 9.0,
+     "right": 25.0,
+     "top": 25.5,
+     "bottom": 8.7
+    },
+    "hoshi_rel": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [],
+    "white": [
+     "C7",
+     "D4",
+     "K3"
+    ]
+   },
+   "setup_xy": {
+    "black": [],
+    "white": [
+     [
+      2,
+      12
+     ],
+     [
+      3,
+      15
+     ],
+     [
+      9,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 2,
+     "y": 16,
+     "coord": "C3",
+     "ocr_conf": 0.748,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     934,
+     169,
+     424,
+     348
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.636
+   },
+   "stone_conf_min": 0.949,
+   "anomalies": [],
+   "group": 4,
+   "figure_no": 4
+  },
+  {
+   "figure": "5圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 12,
+   "pdf_page": 39,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.22,
+     "top": 0.09,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 8.5,
+     "right": 25.5,
+     "top": 25.0,
+     "bottom": 9.2
+    },
+    "hoshi_rel": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      7,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C4",
+     "D3",
+     "L3"
+    ],
+    "white": [
+     "F3",
+     "J3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      10,
+      16
+     ]
+    ],
+    "white": [
+     [
+      5,
+      16
+     ],
+     [
+      8,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 6,
+     "y": 17,
+     "coord": "G2",
+     "ocr_conf": 0.811,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 3,
+     "y": 16,
+     "coord": "D3"
+    },
+    {
+     "label": "△",
+     "x": 5,
+     "y": 16,
+     "coord": "F3"
+    },
+    {
+     "label": "△",
+     "x": 10,
+     "y": 16,
+     "coord": "L3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     936,
+     617,
+     424,
+     348
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.65
+   },
+   "stone_conf_min": 0.9,
+   "anomalies": [
+    "marked_stone_D3",
+    "marked_stone_F3",
+    "marked_stone_L3"
+   ],
+   "group": 5,
+   "figure_no": 5
+  },
+  {
+   "figure": "6圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 12,
+   "pdf_page": 39,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 9.0,
+     "right": 26.0,
+     "top": 25.5,
+     "bottom": 9.7
+    },
+    "hoshi_rel": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      9,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [],
+    "white": [
+     "C5",
+     "D3",
+     "K3"
+    ]
+   },
+   "setup_xy": {
+    "black": [],
+    "white": [
+     [
+      2,
+      14
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      9,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 8,
+     "y": 15,
+     "coord": "J4",
+     "ocr_conf": 0.953,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 9,
+     "y": 16,
+     "coord": "K3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     938,
+     1062,
+     425,
+     349
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.65
+   },
+   "stone_conf_min": 0.95,
+   "anomalies": [
+    "marked_stone_K3"
+   ],
+   "group": 6,
+   "figure_no": 6
+  },
+  {
+   "figure": "7圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 12,
+   "pdf_page": 39,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.11,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 8.5,
+     "right": 25.5,
+     "top": 26.0,
+     "bottom": 9.2
+    },
+    "hoshi_rel": [
+     [
+      9,
+      5
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      7,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [],
+    "white": [
+     "C6",
+     "D4",
+     "K3"
+    ]
+   },
+   "setup_xy": {
+    "black": [],
+    "white": [
+     [
+      2,
+      13
+     ],
+     [
+      3,
+      15
+     ],
+     [
+      9,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 4,
+     "y": 17,
+     "coord": "E2",
+     "ocr_conf": 0.989,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 3,
+     "y": 15,
+     "coord": "D4"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     946,
+     1509,
+     424,
+     349
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.65
+   },
+   "stone_conf_min": 0.932,
+   "anomalies": [
+    "marked_stone_D4"
+   ],
+   "group": 7,
+   "figure_no": 7
+  },
+  {
+   "figure": "8圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 13,
+   "pdf_page": 40,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 12.0,
+     "right": 12.4,
+     "top": 27.0,
+     "bottom": 12.2
+    },
+    "hoshi_rel": [
+     [
+      18,
+      2
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      8,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "O3",
+     "Q4"
+    ],
+    "white": [
+     "C3",
+     "D5",
+     "K4"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      13,
+      16
+     ],
+     [
+      15,
+      15
+     ]
+    ],
+    "white": [
+     [
+      2,
+      16
+     ],
+     [
+      3,
+      14
+     ],
+     [
+      9,
+      15
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 7,
+     "y": 16,
+     "coord": "H3",
+     "ocr_conf": 0.881,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 9,
+     "y": 15,
+     "coord": "K4"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     578,
+     174,
+     722,
+     353
+    ],
+    "cell_px": 38.9,
+    "score_x": 0.571,
+    "score_y": 0.484
+   },
+   "stone_conf_min": 0.9,
+   "anomalies": [
+    "marked_stone_K4"
+   ],
+   "group": 11,
+   "figure_no": 8
+  },
+  {
+   "figure": "9圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 13,
+   "pdf_page": 40,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 10.0,
+     "right": 10.8,
+     "top": 31.0,
+     "bottom": 14.8
+    },
+    "hoshi_rel": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      18,
+      3
+     ],
+     [
+      9,
+      5
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "O4",
+     "Q4"
+    ],
+    "white": [
+     "D5",
+     "K3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      13,
+      15
+     ],
+     [
+      15,
+      15
+     ]
+    ],
+    "white": [
+     [
+      3,
+      14
+     ],
+     [
+      9,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 8,
+     "y": 14,
+     "coord": "J5",
+     "ocr_conf": 0.992,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 9,
+     "y": 16,
+     "coord": "K3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     585,
+     618,
+     722,
+     358
+    ],
+    "cell_px": 38.9,
+    "score_x": 0.549,
+    "score_y": 0.321
+   },
+   "stone_conf_min": 0.9,
+   "anomalies": [
+    "marked_stone_K3"
+   ],
+   "group": 12,
+   "figure_no": 9
+  },
+  {
+   "figure": "10圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 13,
+   "pdf_page": 40,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 9.5,
+     "right": 11.3,
+     "top": 30.5,
+     "bottom": 14.7
+    },
+    "hoshi_rel": [
+     [
+      0,
+      2
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "O4",
+     "Q4"
+    ],
+    "white": [
+     "K3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      13,
+      15
+     ],
+     [
+      15,
+      15
+     ]
+    ],
+    "white": [
+     [
+      9,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 7,
+     "y": 15,
+     "coord": "H4",
+     "ocr_conf": 0.997,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 9,
+     "y": 16,
+     "coord": "K3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     593,
+     1065,
+     722,
+     359
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.45,
+    "score_y": 0.28
+   },
+   "stone_conf_min": 0.9,
+   "anomalies": [
+    "hoshi_conflict_ignored",
+    "marked_stone_K3"
+   ],
+   "group": 13,
+   "figure_no": 10
+  },
+  {
+   "figure": "11圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 13,
+   "pdf_page": 40,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 12.0,
+     "right": 29.0,
+     "top": 27.5,
+     "bottom": 11.7
+    },
+    "hoshi_rel": [
+     [
+      3,
+      5
+     ]
+    ]
+   },
+   "setup": {
+    "black": [],
+    "white": [
+     "C5",
+     "D3",
+     "K3"
+    ]
+   },
+   "setup_xy": {
+    "black": [],
+    "white": [
+     [
+      2,
+      14
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      9,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 9,
+     "y": 14,
+     "coord": "K5",
+     "ocr_conf": 0.927,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 9,
+     "y": 16,
+     "coord": "K3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     918,
+     1511,
+     429,
+     353
+    ],
+    "cell_px": 38.9,
+    "score_x": 0.442,
+    "score_y": 0.359
+   },
+   "stone_conf_min": 0.874,
+   "anomalies": [
+    "marked_stone_K3"
+   ],
+   "group": 14,
+   "figure_no": 11
+  },
+  {
+   "figure": "12圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 14,
+   "pdf_page": 41,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.05,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 8.0,
+     "right": 6.8,
+     "top": 27.5,
+     "bottom": 7.7
+    },
+    "hoshi_rel": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      17,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      6
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C4",
+     "D5",
+     "E7",
+     "E6",
+     "O4",
+     "Q8",
+     "Q6",
+     "Q4",
+     "R3"
+    ],
+    "white": [
+     "D8",
+     "D7",
+     "J2",
+     "R9",
+     "R8",
+     "R6",
+     "R5",
+     "S4"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      15
+     ],
+     [
+      3,
+      14
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      4,
+      13
+     ],
+     [
+      13,
+      15
+     ],
+     [
+      15,
+      11
+     ],
+     [
+      15,
+      13
+     ],
+     [
+      15,
+      15
+     ],
+     [
+      16,
+      16
+     ]
+    ],
+    "white": [
+     [
+      3,
+      11
+     ],
+     [
+      3,
+      12
+     ],
+     [
+      8,
+      17
+     ],
+     [
+      16,
+      10
+     ],
+     [
+      16,
+      11
+     ],
+     [
+      16,
+      13
+     ],
+     [
+      16,
+      14
+     ],
+     [
+      17,
+      15
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 8,
+     "y": 15,
+     "coord": "J4",
+     "ocr_conf": 0.898,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 8,
+     "y": 17,
+     "coord": "J2"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     613,
+     176,
+     716,
+     349
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.645,
+    "score_y": 0.65
+   },
+   "stone_conf_min": 0.95,
+   "anomalies": [
+    "marked_stone_J2"
+   ],
+   "group": 37,
+   "figure_no": 12
+  },
+  {
+   "figure": "13圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 14,
+   "pdf_page": 41,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.05,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 8.0,
+     "right": 6.8,
+     "top": 24.0,
+     "bottom": 9.2
+    },
+    "hoshi_rel": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      12,
+      4
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      10,
+      8
+     ],
+     [
+      12,
+      8
+     ],
+     [
+      13,
+      8
+     ],
+     [
+      14,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "K3",
+     "Q3",
+     "R5"
+    ],
+    "white": [
+     "D4",
+     "G3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      9,
+      16
+     ],
+     [
+      15,
+      16
+     ],
+     [
+      16,
+      14
+     ]
+    ],
+    "white": [
+     [
+      3,
+      15
+     ],
+     [
+      6,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "W",
+     "x": 11,
+     "y": 16,
+     "coord": "M3",
+     "ocr_conf": 0.841,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 9,
+     "y": 16,
+     "coord": "K3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     614,
+     625,
+     716,
+     347
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.65
+   },
+   "stone_conf_min": 0.95,
+   "anomalies": [
+    "marked_stone_K3"
+   ],
+   "group": 38,
+   "figure_no": 13
+  },
+  {
+   "figure": "14圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 14,
+   "pdf_page": 41,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.05,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 9.5,
+     "right": 8.9,
+     "top": 26.5,
+     "bottom": 9.7
+    },
+    "hoshi_rel": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      18,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      18,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      18,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      18,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      18,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      18,
+      7
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      9,
+      8
+     ],
+     [
+      12,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "K4",
+     "Q3",
+     "R5"
+    ],
+    "white": [
+     "D4",
+     "G3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      9,
+      15
+     ],
+     [
+      15,
+      16
+     ],
+     [
+      16,
+      14
+     ]
+    ],
+    "white": [
+     [
+      3,
+      15
+     ],
+     [
+      6,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "W",
+     "x": 11,
+     "y": 15,
+     "coord": "M4",
+     "ocr_conf": 0.78,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 9,
+     "y": 15,
+     "coord": "K4"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     616,
+     1069,
+     716,
+     350
+    ],
+    "cell_px": 38.9,
+    "score_x": 0.65,
+    "score_y": 0.647
+   },
+   "stone_conf_min": 0.95,
+   "anomalies": [
+    "marked_stone_K4"
+   ],
+   "group": 39,
+   "figure_no": 14
+  },
+  {
+   "figure": "15圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 15,
+   "pdf_page": 42,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.05,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 8.5,
+     "right": 5.7,
+     "top": 31.5,
+     "bottom": 9.7
+    },
+    "hoshi_rel": [
+     [
+      4,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      15,
+      5
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "K5",
+     "K3",
+     "Q9",
+     "Q3",
+     "R5"
+    ],
+    "white": [
+     "D5",
+     "D3",
+     "H3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      9,
+      14
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      15,
+      10
+     ],
+     [
+      15,
+      16
+     ],
+     [
+      16,
+      14
+     ]
+    ],
+    "white": [
+     [
+      3,
+      14
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      7,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "W",
+     "x": 11,
+     "y": 14,
+     "coord": "M5",
+     "ocr_conf": 0.535,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 9,
+     "y": 14,
+     "coord": "K5"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     622,
+     170,
+     719,
+     355
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.65,
+    "score_y": 0.381
+   },
+   "stone_conf_min": 0.9,
+   "anomalies": [
+    "marked_stone_K5"
+   ],
+   "group": 40,
+   "figure_no": 15
+  },
+  {
+   "figure": "16圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 15,
+   "pdf_page": 42,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 7.5,
+     "right": 6.7,
+     "top": 26.5,
+     "bottom": 8.7
+    },
+    "hoshi_rel": [
+     [
+      9,
+      2
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      10,
+      8
+     ],
+     [
+      12,
+      8
+     ],
+     [
+      14,
+      8
+     ],
+     [
+      15,
+      8
+     ],
+     [
+      16,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C8",
+     "D5",
+     "D4",
+     "D3",
+     "E7",
+     "K3",
+     "O6",
+     "O4",
+     "O3"
+    ],
+    "white": [
+     "B6",
+     "C6",
+     "C4",
+     "C3",
+     "P3",
+     "Q6",
+     "Q4"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      11
+     ],
+     [
+      3,
+      14
+     ],
+     [
+      3,
+      15
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      13,
+      13
+     ],
+     [
+      13,
+      15
+     ],
+     [
+      13,
+      16
+     ]
+    ],
+    "white": [
+     [
+      1,
+      13
+     ],
+     [
+      2,
+      13
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      2,
+      16
+     ],
+     [
+      14,
+      16
+     ],
+     [
+      15,
+      13
+     ],
+     [
+      15,
+      15
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "W",
+     "x": 9,
+     "y": 13,
+     "coord": "K6",
+     "ocr_conf": 0.929,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "A",
+     "x": 9,
+     "y": 12,
+     "coord": "K7"
+    },
+    {
+     "label": "△",
+     "x": 9,
+     "y": 16,
+     "coord": "K3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     620,
+     622,
+     719,
+     349
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.65,
+    "score_y": 0.605
+   },
+   "stone_conf_min": 0.948,
+   "anomalies": [
+    "marked_stone_K3"
+   ],
+   "group": 41,
+   "figure_no": 16
+  },
+  {
+   "figure": "17圖",
+   "chapter": 1,
+   "section": 3,
+   "book_page": 15,
+   "pdf_page": 42,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 6.5,
+     "right": 6.7,
+     "top": 25.5,
+     "bottom": 8.7
+    },
+    "hoshi_rel": [
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      13,
+      8
+     ],
+     [
+      16,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C9",
+     "D4",
+     "K3",
+     "O4",
+     "O3",
+     "P7",
+     "P4"
+    ],
+    "white": [
+     "P3",
+     "Q3",
+     "R6",
+     "R4"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      15
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      13,
+      15
+     ],
+     [
+      13,
+      16
+     ],
+     [
+      14,
+      12
+     ],
+     [
+      14,
+      15
+     ]
+    ],
+    "white": [
+     [
+      14,
+      16
+     ],
+     [
+      15,
+      16
+     ],
+     [
+      16,
+      13
+     ],
+     [
+      16,
+      15
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "W",
+     "x": 8,
+     "y": 13,
+     "coord": "J6",
+     "ocr_conf": 0.933,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 9,
+     "y": 16,
+     "coord": "K3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     619,
+     1069,
+     718,
+     348
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.65,
+    "score_y": 0.65
+   },
+   "stone_conf_min": 0.9,
+   "anomalies": [
+    "marked_stone_K3"
+   ],
+   "group": 42,
+   "figure_no": 17
+  },
+  {
+   "figure": "18圖",
+   "chapter": 1,
+   "section": 4,
+   "book_page": 16,
+   "pdf_page": 43,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 9.5,
+     "right": 6.3,
+     "top": 29.0,
+     "bottom": 9.2
+    },
+    "hoshi_rel": [
+     [
+      0,
+      2
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      15,
+      5
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "D3",
+     "K3",
+     "Q8",
+     "Q5",
+     "Q3"
+    ],
+    "white": []
+   },
+   "setup_xy": {
+    "black": [
+     [
+      3,
+      16
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      15,
+      11
+     ],
+     [
+      15,
+      14
+     ],
+     [
+      15,
+      16
+     ]
+    ],
+    "white": []
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 3,
+     "y": 14,
+     "coord": "D5",
+     "ocr_conf": 0.651,
+     "inferred": false
+    },
+    {
+     "n": 2,
+     "color": "W",
+     "x": 9,
+     "y": 11,
+     "coord": "K8",
+     "ocr_conf": 0.0,
+     "inferred": true
+    },
+    {
+     "n": 3,
+     "color": "B",
+     "x": 3,
+     "y": 11,
+     "coord": "D8",
+     "ocr_conf": 0.714,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 15,
+     "y": 11,
+     "coord": "Q8"
+    },
+    {
+     "label": "△",
+     "x": 3,
+     "y": 16,
+     "coord": "D3"
+    },
+    {
+     "label": "△",
+     "x": 9,
+     "y": 16,
+     "coord": "K3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     610,
+     168,
+     717,
+     352
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.406
+   },
+   "stone_conf_min": 0.83,
+   "anomalies": [
+    "marked_stone_D3",
+    "marked_stone_K3",
+    "marked_stone_Q8",
+    "move2_inferred_K8"
+   ],
+   "group": 1,
+   "figure_no": 18
+  },
+  {
+   "figure": "1圖",
+   "chapter": 1,
+   "section": 4,
+   "book_page": 17,
+   "pdf_page": 44,
+   "board_size": 19,
+   "crop": {
+    "nx": 19,
+    "ny": 19,
+    "offset_x": 0,
+    "offset_y": 0,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     0
+    ],
+    "edges": {
+     "left": true,
+     "right": true,
+     "top": true,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 10.0,
+     "right": 10.8,
+     "top": 14.5,
+     "bottom": 10.7
+    },
+    "hoshi_rel": [
+     [
+      7,
+      1
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      15,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      18,
+      10
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      18,
+      12
+     ],
+     [
+      18,
+      13
+     ],
+     [
+      0,
+      14
+     ],
+     [
+      3,
+      15
+     ],
+     [
+      9,
+      15
+     ],
+     [
+      15,
+      15
+     ],
+     [
+      11,
+      18
+     ],
+     [
+      12,
+      18
+     ]
+    ]
+   },
+   "setup": {
+    "black": [],
+    "white": []
+   },
+   "setup_xy": {
+    "black": [],
+    "white": []
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 15,
+     "y": 3,
+     "coord": "Q16",
+     "ocr_conf": 0.988,
+     "inferred": false
+    },
+    {
+     "n": 2,
+     "color": "W",
+     "x": 3,
+     "y": 3,
+     "coord": "D16",
+     "ocr_conf": 0.993,
+     "inferred": false
+    },
+    {
+     "n": 3,
+     "color": "B",
+     "x": 15,
+     "y": 16,
+     "coord": "Q3",
+     "ocr_conf": 0.977,
+     "inferred": false
+    },
+    {
+     "n": 4,
+     "color": "W",
+     "x": 2,
+     "y": 15,
+     "coord": "C4",
+     "ocr_conf": 0.999,
+     "inferred": false
+    },
+    {
+     "n": 5,
+     "color": "B",
+     "x": 15,
+     "y": 10,
+     "coord": "Q9",
+     "ocr_conf": 0.545,
+     "inferred": false
+    },
+    {
+     "n": 6,
+     "color": "W",
+     "x": 5,
+     "y": 16,
+     "coord": "F3",
+     "ocr_conf": 0.998,
+     "inferred": false
+    },
+    {
+     "n": 8,
+     "color": "W",
+     "x": 3,
+     "y": 9,
+     "coord": "D10",
+     "ocr_conf": 0.855,
+     "inferred": false
+    },
+    {
+     "n": 9,
+     "color": "B",
+     "x": 5,
+     "y": 2,
+     "coord": "F17",
+     "ocr_conf": 0.977,
+     "inferred": false
+    },
+    {
+     "n": 10,
+     "color": "W",
+     "x": 11,
+     "y": 15,
+     "coord": "M4",
+     "ocr_conf": 1.0,
+     "inferred": false
+    },
+    {
+     "n": 11,
+     "color": "B",
+     "x": 15,
+     "y": 14,
+     "coord": "Q5",
+     "ocr_conf": 0.804,
+     "inferred": false
+    },
+    {
+     "n": 12,
+     "color": "W",
+     "x": 16,
+     "y": 5,
+     "coord": "R14",
+     "ocr_conf": 0.845,
+     "inferred": false
+    },
+    {
+     "n": 13,
+     "color": "B",
+     "x": 1,
+     "y": 10,
+     "coord": "B9",
+     "ocr_conf": 0.725,
+     "inferred": false
+    },
+    {
+     "n": 15,
+     "color": "B",
+     "x": 13,
+     "y": 3,
+     "coord": "O16",
+     "ocr_conf": 0.997,
+     "inferred": false
+    },
+    {
+     "n": 16,
+     "color": "W",
+     "x": 15,
+     "y": 8,
+     "coord": "Q11",
+     "ocr_conf": 1.0,
+     "inferred": false
+    },
+    {
+     "n": 17,
+     "color": "B",
+     "x": 10,
+     "y": 12,
+     "coord": "L7",
+     "ocr_conf": 0.958,
+     "inferred": false
+    },
+    {
+     "n": 18,
+     "color": "W",
+     "x": 5,
+     "y": 3,
+     "coord": "F16",
+     "ocr_conf": 0.999,
+     "inferred": false
+    },
+    {
+     "n": 19,
+     "color": "B",
+     "x": 6,
+     "y": 3,
+     "coord": "G16",
+     "ocr_conf": 0.731,
+     "inferred": false
+    },
+    {
+     "n": 20,
+     "color": "W",
+     "x": 5,
+     "y": 4,
+     "coord": "F15",
+     "ocr_conf": 1.0,
+     "inferred": false
+    },
+    {
+     "n": 22,
+     "color": "W",
+     "x": 2,
+     "y": 3,
+     "coord": "C16",
+     "ocr_conf": 0.937,
+     "inferred": false
+    },
+    {
+     "n": 23,
+     "color": "B",
+     "x": 3,
+     "y": 2,
+     "coord": "D17",
+     "ocr_conf": 0.985,
+     "inferred": false
+    },
+    {
+     "n": 25,
+     "color": "B",
+     "x": 4,
+     "y": 1,
+     "coord": "E18",
+     "ocr_conf": 0.646,
+     "inferred": false
+    },
+    {
+     "n": 26,
+     "color": "W",
+     "x": 4,
+     "y": 3,
+     "coord": "E16",
+     "ocr_conf": 0.997,
+     "inferred": false
+    },
+    {
+     "n": 27,
+     "color": "B",
+     "x": 6,
+     "y": 2,
+     "coord": "G17",
+     "ocr_conf": 0.928,
+     "inferred": false
+    },
+    {
+     "n": 28,
+     "color": "W",
+     "x": 5,
+     "y": 1,
+     "coord": "F18",
+     "ocr_conf": 0.992,
+     "inferred": false
+    },
+    {
+     "n": 29,
+     "color": "B",
+     "x": 3,
+     "y": 1,
+     "coord": "D18",
+     "ocr_conf": 0.743,
+     "inferred": false
+    },
+    {
+     "n": 30,
+     "color": "W",
+     "x": 6,
+     "y": 4,
+     "coord": "G15",
+     "ocr_conf": 0.959,
+     "inferred": false
+    },
+    {
+     "n": 31,
+     "color": "B",
+     "x": 7,
+     "y": 4,
+     "coord": "H15",
+     "ocr_conf": 0.998,
+     "inferred": false
+    },
+    {
+     "n": 32,
+     "color": "W",
+     "x": 7,
+     "y": 5,
+     "coord": "H14",
+     "ocr_conf": 0.999,
+     "inferred": false
+    },
+    {
+     "n": 33,
+     "color": "B",
+     "x": 8,
+     "y": 4,
+     "coord": "J15",
+     "ocr_conf": 0.999,
+     "inferred": false
+    },
+    {
+     "n": 34,
+     "color": "W",
+     "x": 8,
+     "y": 5,
+     "coord": "J14",
+     "ocr_conf": 0.843,
+     "inferred": false
+    },
+    {
+     "n": 35,
+     "color": "B",
+     "x": 6,
+     "y": 6,
+     "coord": "G13",
+     "ocr_conf": 0.999,
+     "inferred": false
+    },
+    {
+     "n": 36,
+     "color": "W",
+     "x": 6,
+     "y": 5,
+     "coord": "G14",
+     "ocr_conf": 0.998,
+     "inferred": false
+    },
+    {
+     "n": 37,
+     "color": "B",
+     "x": 1,
+     "y": 9,
+     "coord": "B10",
+     "ocr_conf": 0.947,
+     "inferred": false
+    },
+    {
+     "n": 38,
+     "color": "W",
+     "x": 2,
+     "y": 8,
+     "coord": "C11",
+     "ocr_conf": 0.991,
+     "inferred": false
+    },
+    {
+     "n": 39,
+     "color": "B",
+     "x": 1,
+     "y": 8,
+     "coord": "B11",
+     "ocr_conf": 0.994,
+     "inferred": false
+    },
+    {
+     "n": 41,
+     "color": "B",
+     "x": 1,
+     "y": 7,
+     "coord": "B12",
+     "ocr_conf": 0.799,
+     "inferred": false
+    },
+    {
+     "n": 44,
+     "color": "W",
+     "x": 2,
+     "y": 11,
+     "coord": "C8",
+     "ocr_conf": 1.0,
+     "inferred": false
+    },
+    {
+     "n": 46,
+     "color": "W",
+     "x": 2,
+     "y": 12,
+     "coord": "C7",
+     "ocr_conf": 0.999,
+     "inferred": false
+    }
+   ],
+   "markers": [],
+   "grid": {
+    "bbox": [
+     595,
+     182,
+     722,
+     730
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.62,
+    "score_y": 0.474
+   },
+   "stone_conf_min": 0.76,
+   "anomalies": [
+    "missing_moves_7,14,21,24,40,42,43,45",
+    "number_unread_B8_B",
+    "number_unread_C12_W",
+    "number_unread_C14_B",
+    "number_unread_C17_B",
+    "number_unread_C9_W",
+    "number_unread_E17_W",
+    "number_unread_K16_B",
+    "number_unread_Q14_W",
+    "number_unread_R15_B"
+   ],
+   "group": 44,
+   "figure_no": 1
+  },
+  {
+   "figure": "1圖",
+   "chapter": 1,
+   "section": 5,
+   "book_page": 18,
+   "pdf_page": 45,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 10,
+    "offset_x": null,
+    "offset_y": 9,
+    "offset_uncertain": true,
+    "offset_candidates_x": [
+     0,
+     6
+    ],
+    "offset_candidates_y": [
+     9
+    ],
+    "edges": {
+     "left": false,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 41.0,
+     "right": 29.0,
+     "top": 0.5,
+     "bottom": 0.2
+    },
+    "hoshi_rel": [
+     [
+      3,
+      6
+     ],
+     [
+      9,
+      7
+     ]
+    ]
+   },
+   "setup": {
+    "black": [],
+    "white": [
+     "r3c5",
+     "r3c7",
+     "r5c8"
+    ]
+   },
+   "setup_xy": {
+    "black": [],
+    "white": [
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      4,
+      7
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 4,
+     "color": "W",
+     "x": 5,
+     "y": 7,
+     "coord": "r6c8",
+     "ocr_conf": 0.999,
+     "inferred": false
+    },
+    {
+     "n": 5,
+     "color": "B",
+     "x": 3,
+     "y": 7,
+     "coord": "r4c8",
+     "ocr_conf": 0.901,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 2,
+     "y": 4,
+     "coord": "r3c5"
+    },
+    {
+     "label": "△",
+     "x": 2,
+     "y": 6,
+     "coord": "r3c7"
+    },
+    {
+     "label": "△",
+     "x": 4,
+     "y": 7,
+     "coord": "r5c8"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     897,
+     739,
+     460,
+     350
+    ],
+    "cell_px": 38.8,
+    "score_x": 0.588,
+    "score_y": 0.366
+   },
+   "stone_conf_min": 0.754,
+   "anomalies": [
+    "caption_guided_box",
+    "edge_conflict_top_bottom",
+    "marked_stone_r3c5",
+    "marked_stone_r3c7",
+    "marked_stone_r5c8",
+    "missing_moves_1,2,3",
+    "offset_uncertain"
+   ],
+   "group": 45,
+   "figure_no": 1
+  },
+  {
+   "figure": "2圖",
+   "chapter": 1,
+   "section": 5,
+   "book_page": 18,
+   "pdf_page": 45,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 8.0,
+     "right": 26.0,
+     "top": 25.5,
+     "bottom": 7.7
+    },
+    "hoshi_rel": [
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C7",
+     "D4"
+    ],
+    "white": [
+     "K3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      12
+     ],
+     [
+      3,
+      15
+     ]
+    ],
+    "white": [
+     [
+      9,
+      16
+     ]
+    ]
+   },
+   "moves": [],
+   "markers": [
+    {
+     "label": "△",
+     "x": 2,
+     "y": 12,
+     "coord": "C7"
+    },
+    {
+     "label": "△",
+     "x": 3,
+     "y": 15,
+     "coord": "D4"
+    },
+    {
+     "label": "△",
+     "x": 9,
+     "y": 16,
+     "coord": "K3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     928,
+     1452,
+     424,
+     347
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.629
+   },
+   "stone_conf_min": 0.927,
+   "anomalies": [
+    "marked_stone_C7",
+    "marked_stone_D4",
+    "marked_stone_K3"
+   ],
+   "group": 46,
+   "figure_no": 2
+  },
+  {
+   "figure": "3圖",
+   "chapter": 1,
+   "section": 5,
+   "book_page": 19,
+   "pdf_page": 46,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 8.0,
+     "right": 14.0,
+     "top": 23.5,
+     "bottom": 20.7
+    },
+    "hoshi_rel": [
+     [
+      9,
+      5
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C7",
+     "D4"
+    ],
+    "white": [
+     "B6",
+     "C3",
+     "D2",
+     "F3",
+     "K3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      12
+     ],
+     [
+      3,
+      15
+     ]
+    ],
+    "white": [
+     [
+      1,
+      13
+     ],
+     [
+      2,
+      16
+     ],
+     [
+      3,
+      17
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      9,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "W",
+     "x": 1,
+     "y": 17,
+     "coord": "B2",
+     "ocr_conf": 0.954,
+     "inferred": false
+    },
+    {
+     "n": 2,
+     "color": "B",
+     "x": 3,
+     "y": 16,
+     "coord": "D3",
+     "ocr_conf": 0.987,
+     "inferred": false
+    },
+    {
+     "n": 3,
+     "color": "W",
+     "x": 2,
+     "y": 15,
+     "coord": "C4",
+     "ocr_conf": 0.99,
+     "inferred": false
+    },
+    {
+     "n": 4,
+     "color": "B",
+     "x": 2,
+     "y": 14,
+     "coord": "C5",
+     "ocr_conf": 0.981,
+     "inferred": false
+    },
+    {
+     "n": 5,
+     "color": "W",
+     "x": 1,
+     "y": 14,
+     "coord": "B5",
+     "ocr_conf": 0.993,
+     "inferred": false
+    },
+    {
+     "n": 7,
+     "color": "W",
+     "x": 3,
+     "y": 14,
+     "coord": "D5",
+     "ocr_conf": 0.942,
+     "inferred": false
+    },
+    {
+     "n": 8,
+     "color": "B",
+     "x": 2,
+     "y": 13,
+     "coord": "C6",
+     "ocr_conf": 0.994,
+     "inferred": false
+    },
+    {
+     "n": 10,
+     "color": "B",
+     "x": 4,
+     "y": 17,
+     "coord": "E2",
+     "ocr_conf": 0.999,
+     "inferred": false
+    },
+    {
+     "n": 12,
+     "color": "B",
+     "x": 3,
+     "y": 18,
+     "coord": "D1",
+     "ocr_conf": 0.998,
+     "inferred": false
+    },
+    {
+     "n": 13,
+     "color": "W",
+     "x": 2,
+     "y": 17,
+     "coord": "C2",
+     "ocr_conf": 0.942,
+     "inferred": false
+    },
+    {
+     "n": 15,
+     "color": "W",
+     "x": 1,
+     "y": 15,
+     "coord": "B4",
+     "ocr_conf": 1.0,
+     "inferred": false
+    },
+    {
+     "n": 16,
+     "color": "B",
+     "x": 4,
+     "y": 14,
+     "coord": "E5",
+     "ocr_conf": 0.999,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 2,
+     "y": 12,
+     "coord": "C7"
+    },
+    {
+     "label": "△",
+     "x": 3,
+     "y": 15,
+     "coord": "D4"
+    },
+    {
+     "label": "△",
+     "x": 9,
+     "y": 16,
+     "coord": "K3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     906,
+     181,
+     414,
+     358
+    ],
+    "cell_px": 39.1,
+    "score_x": 0.641,
+    "score_y": 0.547
+   },
+   "stone_conf_min": 0.731,
+   "anomalies": [
+    "edge_conflict_left_right",
+    "marked_stone_C7",
+    "marked_stone_D4",
+    "marked_stone_K3",
+    "missing_moves_6,9,11,14",
+    "number_unread_B6_W",
+    "number_unread_C3_W",
+    "number_unread_D2_W",
+    "number_unread_F3_W"
+   ],
+   "group": 2,
+   "figure_no": 3
+  },
+  {
+   "figure": "4圖",
+   "chapter": 1,
+   "section": 5,
+   "book_page": 19,
+   "pdf_page": 46,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 8.0,
+     "right": 24.0,
+     "top": 25.0,
+     "bottom": 7.8
+    },
+    "hoshi_rel": [
+     [
+      9,
+      5
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C7",
+     "D4",
+     "D3",
+     "K3"
+    ],
+    "white": [
+     "B5",
+     "C5",
+     "C4",
+     "C3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      12
+     ],
+     [
+      3,
+      15
+     ],
+     [
+      3,
+      16
+     ],
+     [
+      9,
+      16
+     ]
+    ],
+    "white": [
+     [
+      1,
+      14
+     ],
+     [
+      2,
+      14
+     ],
+     [
+      2,
+      15
+     ],
+     [
+      2,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 2,
+     "y": 13,
+     "coord": "C6",
+     "ocr_conf": 0.986,
+     "inferred": false
+    },
+    {
+     "n": 2,
+     "color": "W",
+     "x": 3,
+     "y": 17,
+     "coord": "D2",
+     "ocr_conf": 0.993,
+     "inferred": false
+    },
+    {
+     "n": 3,
+     "color": "B",
+     "x": 4,
+     "y": 17,
+     "coord": "E2",
+     "ocr_conf": 0.992,
+     "inferred": false
+    },
+    {
+     "n": 4,
+     "color": "W",
+     "x": 2,
+     "y": 17,
+     "coord": "C2",
+     "ocr_conf": 1.0,
+     "inferred": false
+    },
+    {
+     "n": 5,
+     "color": "B",
+     "x": 5,
+     "y": 16,
+     "coord": "F3",
+     "ocr_conf": 0.876,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 2,
+     "y": 12,
+     "coord": "C7"
+    },
+    {
+     "label": "△",
+     "x": 2,
+     "y": 14,
+     "coord": "C5"
+    },
+    {
+     "label": "△",
+     "x": 3,
+     "y": 15,
+     "coord": "D4"
+    },
+    {
+     "label": "△",
+     "x": 3,
+     "y": 16,
+     "coord": "D3"
+    },
+    {
+     "label": "△",
+     "x": 9,
+     "y": 16,
+     "coord": "K3"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     907,
+     626,
+     424,
+     345
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.635,
+    "score_y": 0.621
+   },
+   "stone_conf_min": 0.732,
+   "anomalies": [
+    "marked_stone_C5",
+    "marked_stone_C7",
+    "marked_stone_D3",
+    "marked_stone_D4",
+    "marked_stone_K3"
+   ],
+   "group": 3,
+   "figure_no": 4
+  },
+  {
+   "figure": "5圖",
+   "chapter": 1,
+   "section": 5,
+   "book_page": 19,
+   "pdf_page": 46,
+   "board_size": 19,
+   "crop": {
+    "nx": 11,
+    "ny": 9,
+    "offset_x": 0,
+    "offset_y": 10,
+    "offset_uncertain": false,
+    "offset_candidates_x": [
+     0
+    ],
+    "offset_candidates_y": [
+     10
+    ],
+    "edges": {
+     "left": true,
+     "right": false,
+     "top": false,
+     "bottom": true
+    },
+    "edge_extension_frac": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "margins_px": {
+     "left": 7.5,
+     "right": 26.5,
+     "top": 25.0,
+     "bottom": 8.8
+    },
+    "hoshi_rel": [
+     [
+      9,
+      5
+     ],
+     [
+      4,
+      8
+     ]
+    ]
+   },
+   "setup": {
+    "black": [
+     "C7",
+     "D5",
+     "D4"
+    ],
+    "white": [
+     "C4",
+     "C3"
+    ]
+   },
+   "setup_xy": {
+    "black": [
+     [
+      2,
+      12
+     ],
+     [
+      3,
+      14
+     ],
+     [
+      3,
+      15
+     ]
+    ],
+    "white": [
+     [
+      2,
+      15
+     ],
+     [
+      2,
+      16
+     ]
+    ]
+   },
+   "moves": [
+    {
+     "n": 1,
+     "color": "B",
+     "x": 9,
+     "y": 16,
+     "coord": "K3",
+     "ocr_conf": 0.813,
+     "inferred": false
+    },
+    {
+     "n": 2,
+     "color": "W",
+     "x": 1,
+     "y": 14,
+     "coord": "B5",
+     "ocr_conf": 0.853,
+     "inferred": false
+    },
+    {
+     "n": 3,
+     "color": "B",
+     "x": 3,
+     "y": 16,
+     "coord": "D3",
+     "ocr_conf": 0.878,
+     "inferred": false
+    }
+   ],
+   "markers": [
+    {
+     "label": "△",
+     "x": 2,
+     "y": 12,
+     "coord": "C7"
+    },
+    {
+     "label": "△",
+     "x": 3,
+     "y": 14,
+     "coord": "D5"
+    },
+    {
+     "label": "△",
+     "x": 3,
+     "y": 15,
+     "coord": "D4"
+    }
+   ],
+   "grid": {
+    "bbox": [
+     909,
+     1070,
+     426,
+     346
+    ],
+    "cell_px": 39.0,
+    "score_x": 0.65,
+    "score_y": 0.622
+   },
+   "stone_conf_min": 0.808,
+   "anomalies": [
+    "marked_stone_C7",
+    "marked_stone_D4",
+    "marked_stone_D5"
+   ],
+   "group": 4,
+   "figure_no": 5
+  }
+ ]
+}

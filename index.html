@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>圍棋打譜 Apps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9edf1; --panel:#fbfcfd; --panel2:#eef2f5; --ink:#17212b; --muted:#5d6b78;
+  --line:#ccd5de; --accent:#0d6e63; --accent-ink:#fff; --seal:#b3402a; --gold:#9a6a1f;
+  --chip:#e3ebef; --good:#177245; --warn:#9a5a12; --shadow:0 12px 32px rgba(23,33,43,.12);
+  --board:#dcb36c; --board2:#c99b4e; --board-line:#543d20;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f141a; --panel:#18212b; --panel2:#202b38; --ink:#edf2f6; --muted:#a8b5c2;
+    --line:#2d3a48; --accent:#35b8a6; --accent-ink:#05231f; --seal:#e0785c; --gold:#d9a94f;
+    --chip:#243442; --good:#55c98a; --warn:#e0aa4e; --shadow:0 12px 32px rgba(0,0,0,.38);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:"Noto Serif TC","Noto Sans TC",serif;line-height:1.3;margin:0}
+p{line-height:1.75}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.searchbox{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:42px}
+.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px}
+main{max-width:1240px;margin:0 auto;padding:16px 14px 48px}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:9px 14px;min-height:42px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.seal{background:var(--seal);color:#fff;border-color:var(--seal)}
+.btn.small{min-height:36px;padding:6px 10px;font-size:14px;border-radius:10px}
+.btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.pill.warn{color:var(--warn)} .pill.good{color:var(--good)} .pill.seal{color:var(--seal)}
+.hero{border-radius:22px;padding:24px 22px;color:#f4f7f8;background:linear-gradient(135deg,#123b36 0%,#1d3348 62%,#6d4a16 135%);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-44px;top:-44px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#cfd6da 42%,#69737c 100%);opacity:.34;z-index:0}
+.hero:before{content:"";position:absolute;right:92px;bottom:-72px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a4a4a 0 18%,#171717 55%,#000 100%);opacity:.5;z-index:0}
+.hero h1{font-size:clamp(27px,5vw,44px);max-width:720px;position:relative;z-index:1}
+.hero p{max-width:720px;color:#d7e5e8;position:relative;z-index:1;margin:10px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:10px 14px;min-width:112px}
+.stat b{display:block;font-size:23px}.stat span{font-size:13px;color:#d7e5e8}
+.progressline{height:9px;background:var(--chip);border-radius:999px;overflow:hidden;margin-top:8px}
+.progressline i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .25s}
+.bookgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
+.bookcard,.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.bookcard h2{font-size:27px;margin:6px 0}
+.muted{color:var(--muted)} .smalltext{font-size:14px}
+.chapterbtn{width:100%;text-align:left;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:12px}
+.chapterbtn:hover{border-color:var(--accent)}
+.chapterbtn h3{font-size:20px;margin:4px 0}
+.chaptermeta{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.toolbar .spacer{flex:1}
+.sectionlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px}
+.sectioncard{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:14px}
+.sectioncard.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sectioncard h3{font-size:17px;margin-bottom:5px}
+.sectioncard p{margin:0;color:var(--muted);font-size:14px}
+.diagramgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;margin-top:14px}
+.diagramcard{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;display:block;width:100%}
+.diagramcard:hover{border-color:var(--accent)}
+.diagramcard canvas{width:100%;height:auto;aspect-ratio:240/150;display:block;border-radius:10px;background:var(--board)}
+.diagramcard h3{font-size:18px;margin:10px 0 3px}
+.cardmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.donebadge{color:var(--good);font-weight:900}
+.empty{padding:28px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:16px;margin-top:14px}
+.playerlayout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.boardwrap{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.boardhead{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-bottom:10px}
+.boardhead h1{font-size:clamp(23px,4vw,34px);margin:3px 0}
+.boardhead .spacer{flex:1}
+#boardCanvas{width:100%;display:block;border-radius:12px;touch-action:manipulation;background:var(--board)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.controls .btn{flex:1 1 auto}
+.steprow{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:8px;align-items:center;margin-top:10px}
+.steprow input[type=range]{width:100%;accent-color:var(--accent)}
+.statusbox{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;line-height:1.65}
+.movelist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:220px;overflow:auto;padding-right:2px}
+.movechip{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:5px 9px;font-size:13px;font-weight:700;min-height:32px}
+.movechip.current{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.movechip.inferred{border-style:dashed}
+.sidepanel{display:grid;gap:14px}
+.sidepanel .panel{padding:16px}
+.sidepanel h2{font-size:20px;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:86px 1fr;gap:7px 10px;font-size:14px;line-height:1.55}
+.kv dt{color:var(--muted);font-weight:700}.kv dd{margin:0}
+select{min-height:42px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:8px 10px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:#17212b;color:#fff;border-radius:999px;padding:10px 16px;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:80;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.setuptools{display:none;gap:8px;flex-wrap:wrap;margin-top:12px}
+.setuptools.show{display:flex}
+.footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px;line-height:1.7}
+@media (max-width:900px){
+  .bookgrid,.playerlayout{grid-template-columns:1fr}
+  .sidepanel{order:2}
+  main{padding:12px 10px 42px}
+  .hero{padding:20px 16px}.hero:after{right:-125px;opacity:.22}.hero:before{right:18px;bottom:-118px;opacity:.34}
+  .diagramgrid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+  .boardwrap{padding:10px}
+  .steprow{grid-template-columns:auto 1fr auto}
+  .steprow .hideMobile{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.topbar,.controls,.steprow,.toolbar,.toast{display:none!important}body{background:#fff}main{max-width:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="btn small" id="homeBtn" type="button">書庫</button>
+  <label class="searchbox" aria-label="搜尋棋圖">
+    <span aria-hidden="true">⌕</span>
+    <input id="searchInput" type="search" placeholder="搜尋圖號、頁碼、章節（繁簡都得）" autocomplete="off">
+  </label>
+  <span class="pill" id="progressPill">進度 0 / 1117</span>
+  <button class="btn small" id="soundBtn" type="button" aria-pressed="true">落子聲：開</button>
+</header>
+<main id="app" aria-live="polite"></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const FIGURES = ["1圖", "2圖", "3圖", "4圖", "5圖", "6圖", "7圖", "8圖", "", "10圖", "11圖", "12圖", "13圖", "14圖", "9圖", "15圖", "16圖", "17圖", "18圖", "19圖", "20圖", "21圖", "22圖", "23圖", "24圖", "25圖", "26圖", "27圖", "28圖", "29圖", "30圖", "31圖", "32圖", "33圖", "34圖", "35圖", "36圖", "37圖", "38圖", "39圖", "40圖", "41圖", "42圖", "43圖", "44圖", "45圖", "46圖", "47圖", "48圖", "49圖", "50圖", "51圖", "52圖", "53圖", "54圖", "基本圖", "常型1", "變化圖1", "變化圖2", "變化圖3", "變化圖4", "常型3", "變化圖5", "變化圖6", "變化圖7", "變化圖8", "變化圖9", "變化圖10", "常型2", "常型4", "常型5", "變化圖11", "經過圖", "變化圖.2", "變化圖12", "常型6", "常型7", "常型8", "常型9", "變化圖13", "變化圖14", "變化圖15", "變化圖16", "變化圖17", "變化圖18", "變化圖19", "變化圖.1", "圖1-1", "圖1-2", "圖1-3", "圖1-4", "圖1-5", "圖1-6", "圖1-7", "圖1-8", "圖1-9", "圖1-10", "圖1-11", "圖1-12", "圖1-13", "圖1-14", "圖1-15", "圖1-16", "圖1-17", "圖1-18", "圖1-19", "圖1-20", "圖1-21", "圖1-22", "圖1-23", "圖1-24", "圖1-25", "圖1-26", "圖1-27", "圖1-28", "圖1-29", "圖1-30", "圖1-31", "圖1-32", "圖1-33", "圖1-34", "圖1-35", "圖1-36", "圖1-37", "圖1-38", "圖1-39", "圖1-40", "圖1-41", "圖1-42", "圖1-43", "圖1-44", "圖1-45", "圖1-46", "圖1-47", "圖1-48", "圖1-49", "圖1-50", "圖1-51", "圖1-52", "圖1-53", "圖1-54", "圖1-55", "圖1-56", "圖1-57", "圖1-58", "圖1-59", "圖1-60", "圖1-61", "圖1-62", "圖1-63", "圖1-64", "圖1-65", "圖1-66", "圖1-67", "圖1-68", "圖1-69", "圖1-70", "圖1-71", "圖1-72", "圖1-73", "圖1-74", "圖1-75", "圖1-76", "圖1-77", "圖1-78", "圖1-79", "圖1-80", "圖1-81", "圖1-82", "圖1-83", "圖1-84", "圖1-85", "圖1-86", "圖1-87", "圖1-88", "圖1-89", "圖1-90", "圖1-91", "圖1-92", "圖1-93", "圖1-94", "圖1-95", "圖1-96", "圖1-97", "圖1-98", "圖1-99", "圖1-100", "圖1-101", "圖1-102", "圖1-103", "圖1-104", "圖1-105", "圖1-106", "圖1-107", "圖2-1", "圖2-2", "圖2-3", "圖2-4", "圖2-5", "圖2-6", "圖2-7", "圖2-8", "圖2-9", "圖2-10", "圖2-11", "圖2-12", "圖2-13", "圖2-14", "圖2-15", "圖2-16", "圖2-17", "圖2-18", "圖2-19", "圖2-20", "圖2-21", "圖2-22", "圖2-23", "圖2-24", "圖2-25", "圖2-26", "圖2-27", "圖2-28", "圖2-29", "圖2-30", "圖2-31", "圖2-32", "圖2-33", "圖2-34", "圖2-35", "圖2-36", "圖2-37", "圖2-38", "圖2-39", "圖2-40", "圖2-41", "圖2-42", "圖2-43", "圖2-44", "圖2-45", "圖2-46", "圖2-47", "圖2-48", "圖2-49", "圖2-50", "圖2-51", "圖2-52", "圖2-53", "圖2-54", "圖2-55", "圖2-56", "圖2-57", "圖2-58", "圖2-59", "圖2-60", "圖2-61", "圖2-62", "圖2-63", "圖2-64", "圖2-65", "圖2-66", "圖2-67", "圖2-68", "圖2-69", "圖2-70", "圖2-71", "圖2-72", "圖2-73", "圖2-74", "圖2-75", "圖2-76", "圖2-77", "圖2-78", "圖2-79", "圖2-80", "圖2-81", "圖2-82", "圖2-83", "圖2-84", "圖2-85", "圖2-86", "圖2-87", "圖2-88", "圖2-89", "圖2-90", "圖2-91", "圖2-92", "圖2-93", "圖2-94", "圖2-95", "圖2-96", "圖2-97", "圖2-98", "圖2-99", "圖2-100", "圖2-101", "圖2-102", "圖2-103", "圖2-104", "圖2-105", "圖2-106", "圖2-107", "圖2-108", "圖2-109", "圖2-110", "圖2-111", "圖2-112", "圖2-113", "圖2-114", "圖2-115", "圖2-116", "圖2-117", "圖2-118", "圖2-119", "圖2-120", "圖2-121", "圖2-122", "圖2-123", "圖2-124", "圖2-125", "圖2-126", "圖2-127", "圖2-128", "圖2-129", "圖2-130", "圖2-131", "圖2-132", "圖2-133", "圖2-134", "圖2-135", "圖2-136", "圖2-137", "圖2-138", "圖2-139", "圖2-140", "圖2-141", "圖2-142", "圖2-143", "圖2-144", "圖2-145", "圖2-146", "圖2-147", "圖2-148", "圖3-1", "圖3-2", "圖3-3", "圖3-4", "圖3-5", "圖3-6", "圖3-7", "圖3-8", "圖3-9", "圖3-10", "圖3-11", "圖3-12", "圖3-13", "圖3-14", "圖3-15", "圖3-16", "圖3-17", "圖3-18", "圖3-19", "圖3-20", "圖3-21", "圖3-22", "圖3-23", "圖3-24", "圖3-25", "圖3-26", "圖3-27", "圖3-28", "圖3-29", "圖3-30", "圖3-31", "圖3-32", "圖3-33", "圖3-34", "圖3-35", "圖3-36", "圖3-37", "圖3-38", "圖3-39", "圖3-40", "圖3-41", "圖3-42", "圖3-43", "圖3-44", "圖3-45", "圖3-46", "圖3-47", "圖3-48", "圖3-49", "圖3-50", "圖3-51", "圖3-52", "圖3-53", "圖3-54", "圖3-55", "圖3-56", "圖3-57", "圖3-58", "圖3-59", "圖3-60", "圖3-61", "圖3-62", "圖3-63", "圖3-64", "圖3-65", "圖3-66", "圖3-67", "圖3-68", "圖3-69", "圖3-70", "圖3-71", "圖3-72", "圖3-73", "圖3-74", "圖3-75", "圖3-76", "圖3-77", "圖3-78", "圖3-79", "圖3-80", "圖3-81", "圖3-82", "圖3-83", "圖3-84", "圖3-85", "圖3-86", "圖3-87", "圖3-88", "圖3-89", "圖3-90", "圖3-91", "圖3-92", "圖3-93", "圖3-94", "圖3-95", "圖3-96", "圖3-97", "圖3-98", "圖3-99", "圖3-100", "圖3-101", "圖3-102", "圖3-103", "圖3-104", "圖3-105", "圖3-106", "圖3-107", "圖3-108", "圖3-109", "圖3-110", "圖3-111", "圖3-112", "圖3-113", "圖3-114", "圖3-115", "圖3-116", "圖3-117", "圖3-118"];
+const RAW = "0|1|1|1|0|c90ai|1|3738|21232o|045g|T37T38;0|1|2|2|1|c90ai|x|2n3738|1h1j242o|055g0a4c0c4b|T37T38;0|1|3|2|2|c90ai|1|38|1k21|044w|T38;0|1|4|3|3|c90ai|0|2n3738|1h1j242o|045f|;0|1|5|3|4|c90ai|0|2n3738|1h1j242o|044w|;0|1|6|3|5|c90ai|w|2n3738|1h1j242o|05600a4w|;0|1|7|4|6|j90am|0|1i244c8r|5g|067o086k|;0|1|8|4|7|jj00u|w|||04170a230c8s0i8q0k9a0q990s9b0y8p107o1694188f1e2b1g2a1m2u1o1q1u2v1w19227a24912a8d2c7d2i6r2l962q8l2s8n|;0|1|0|5|8|j90am|8|23|8r|043s|;0|1|1|5|9|j90am|0|23|8r|045g|;0|1|2|5|10|j90am|1|1j|8r|042o|T1j;0|1|3|5|11|j90am|3l|1j4w8r|||T1jT4w;0|2|12|6|12|j90am|0|1i24|8r|045g|;0|2|13|6|13|j90am|0|2224|8r|045g|;0|2|14|7|0|b90ai|0|1i245g||045e|;0|2|15|7|1|b90ai|0|1i245g||065e|;0|2|16|7|2|b90ai|1|1j2n5e5g|||T5e;0|2|17|7|3|b90ai|1||1j2o5f|062m|T2o;0|2|18|8|4|b90ai|0||1k4w|0622|;0|2|19|8|5|b90ai|0|1h1y|23375g|065e|;0|2|20|8|6|jj00u|0|5f7n8f8h8l8r|161k1t1y537a|044p|;0|2|21|9|7|j90am|0|3s5g8s9a|1e22242i8m98||;0|2|22|9|14|j90am|1|3s5g8s9a|1e22242i8m98|045e|T3s;0|2|23|9|9|j90am|0|3s5g8s9a|1e22242i8m98|04860a5z0c600i73|;0|2|24|9|10|j90am|0|3s5g8s9a|1e22242i8m98|0473|;0|3|25|10|11|jj00u|3|0p16171925384l4w7v7x7y7z8f8h8l8r959n9p|1b1h1q1r1s1t3z537b8i8j9091949oa9|045e0a5v0c4r0i5x0k5y0q6h0y5t104p164s18471e5r1g9b1w6i|T25;0|3|4|11|0|b90ai|1|24|1g235g||T24;0|3|5|11|1|b90ai|0||1i245g|0425|B1h;0|3|6|11|2|b90ai|0||1j2n4w|041k|;0|3|4|12|3|b90ai|0||1g235g|041k|;0|3|5|12|4|b90ai|1|1j2460|384w|043t|T24T38T60;0|3|6|12|5|b90ai|1||1i245g|044v|T5g;0|3|7|12|6|b90ai|1||1h235g|042p|T23;0|3|11|13|7|j90am|1|7o8r|1k225f|044c|T5f;0|3|12|13|14|j90am|1|7n8r|225g|044u|T5g;0|3|13|13|9|j90am|3l|7n8r|5g|044b|T5g;0|3|14|13|10|b90ai|1||1i245g|045e|T5g;0|3|37|14|11|j90am|1|1j222k2l7n8n8p8r9c|1z204x9697999a9v|044v|T4x;0|3|38|14|12|j90am|1|5g8s9a|233s|066k|T5g;0|3|39|14|13|j90am|1|5f8s9a|233s|066j|T5f;0|3|40|15|15|j90am|1|5e5g8m8s9a|22244c|066i|T5e;0|3|41|15|16|j90am|1|1f2223242k5g7l7n7o|0x1h1j1k888p8r|065d|A5cT5g;0|3|42|15|17|j90am|1|1e235g7n7o8487|888s999b|064t|T5g;0|4|1|16|18|j90am|x|245g8n8q8s||04220b5b0c1z|T8nT24T5g;0|4|44|17|0|jj00u|2|||048f0a1r0c8s0i1j0k8m0q380y1x102u166j188q1e911g0u1o7b1u8k1w5w222v243f2a2w2i172k1q2s292y2b303e362t381p3e3g3g403m413o4k3u4l3w3i423h440t4a1c4c0s4k0r4y1f561g|;0|5|45|18|0|ba00h|5j||181a2f|0i2z0k1v|T18T1aT2f;0|5|46|18|1|b90ai|1|1g23|5g||T1gT23T5g;0|5|2|19|2|b90ai|1v|1g23|0x1k25385g|061108240e1j0g1i0m0y0u220w1h142p1c261i1l1q0z1s2m|T1gT23T5g;0|5|3|19|3|b90ai|1|1g23245g|0y1i1j1k|041h0a250c2p0i1l0k38|T1gT1iT23T24T5g;0|5|4|19|4|b90ai|1|1g2223|1j1k|045g0a0y0c24|T1gT22T23;1|1|1|22|0|b90ai|0|1g4w|1i233s|042p|;1|1|2|22|1|b90ai|1|1g3t4w|1i233s|042p0a2o0c390i250k380q37|T3t;1|1|3|22|2|b90ai|0|1e1h4w|1j233s|042o|;1|1|4|23|3|b90ai|1|1e1h4w|1j233s|042o0a2n0c380i3r0k370q360s3t0y4d1039164c181l1e3q1g101m0z1o2l1u2m|T1e;1|1|5|23|4|b90ai|y|1h1i23242p5g||071k0e1j0m0y0u0x0w1g12251a1l1c38|;1|1|6|24|5|jj00u|1d|1r1x2353717b7w8f8i8l8q99|747c7u7v7x8e8s8y919a9b|060o080n0e170g160n0m0u1s0w2b122c142v1a1c1c1d1i1w1k2g1q2f1s2z1y30202h262e283j2e0t2g0u2m0s2o1f|T1rT53T1xT71T23;1|1|7|24|6|jj00u|2|384748494v5g6d6q6r6v6w6y707c7e7h7i7w8687898f8o8q8s8z9293949598|010l151q1v213r585b5m5r5t686b6c6f6s6u7b8h8i8j8k8r91|04160a170c1p0q2a0s290y2u102t163e1e0n1o3s1u4b1w4c224u|;1|1|8|25|7|jj00u|x|0n16195d5f5h8f8h8l8p8r9b9c|1h1r232u4c5n6j7a7o898s9d|0693088j0e920g8i0m950o960u940x9q129k148y1a8k1c801i9p1k9j1q901s8g1y91|T7aT5n;1|1|9|25|14|jj00u|1|161t53858f999q9v|1x234v717n8m8r9c|041l0a240c1j0i1i0k0y0q1h0s0x0y1g1025162p181k1e38|T1xT4v;1|1|10|26|9|jj00u|j|1p1q1x23292u2v374n5f5r7j81|0m1516191b1r2a2b484p4u5n5t7a7n8f8r9c|082f|T15T1pT29T1qT2uT2vT7jT4uT37T5fT8rT9c;1|1|11|26|10|jj00u|1t|151p1q1x23292f2u2v374n4u5f5r7j7n818r|1b484p5t9c|0634081i|T15T1pT29T1qT7jT5fT7nT8rT9c;1|1|12|27|11|jj00u|3|151j1p1q1x23292f2u2v374n4u5f5r7j7n818r9c|0m16191b1r2a2b484p5c5n5t7a8f8n96999v|061k0e250g390m0z120y|T1qT2vT2fT1xT81T7jT1jT23T5fT7n;1|1|13|27|12|jc07m|1|1x232f374n4u5f5r7j7n818r9c|1b484p5c5t8n96999v|061j081i0e0y0g1k0m0z0o1h0u0x0w1g1210141l1a111c241i0w1k0v1q12|T2fT9c;1|1|13|28|8|ja007|4v|171a1t8w8z9l|1v2y4m6x7d7h7y8h9295|047e0a550c680i690k5p0q5o0s6t0y6s106a1667185q1e8j1h6u1o7c1u7x1w54244n2a432c572i422k7z2s7g|T7y;1|1|14|28|15|ja09m|0|1h1k2396999v|25384w7n8r9c|04600a5f0c6i0i740k5z0q5e0s6g|;1|1|15|28|16|jj00u|0|1h1x21222f3f3z4a4j666h7b7m7v878f8l8r8z9b9j|181b1i1j1r242u383e3y6j797a7o888e8s8y9c9i||;1|1|16|29|17|jj00u|1|1h1x21222f3f3z4a4j666h7b7m7v878f8l8r8z9b9j|181b1i1j1r242u383e3y6j797a7o888e8i8s8y9c9i|066d087h0e6b0g590m7g0o800u7f0w6x1269146s1a56|B58T4jT8fT8zT8i;1|1|17|30|18|j90am|1|22243s8p8r9b|4w7o8t9c|046k|T4w;1|1|18|30|19|j90am|0|1i24748r|3860|044w|;1|1|19|30|20|j90am|1|6k879b|1i245g|044c|T5g;1|1|20|31|21|j90am|0|8s9a|1i245g74|044c|;1|1|21|31|22|jj00u|x|1b1g1h2023242o374w5g5h5y606j737m7n888f8n8s8t8u9195969b9d9r9v9yaeaf|1i1j1k1r21222l2n525z616m757o7p828586898m97989a9s9u|061d091w0e1x0g2h0m2i0o1y0u0r0w0q121z142k1a1e1c341i3m|B2jT1b;1|1|22|32|23|jj00u|0|18232w373z4j4v535n5v85888f8l8m8n|0z1h1q1w3e3y4i525x5z74949697989b||;1|1|23|32|24|jj00u|1|18232w373z4j4v535n5v85888f8l8m8n|0z1h1q1w3e3y4i525x5z74949697989b|041y0a1k0c30|T1w;1|1|24|33|25|j90am|w|2123748r|385g|044c0a4b0c4v0i4w0k3r0q4d0t4a0y3s|;1|1|25|33|26|j90am|1|1i21232434748r|2m2n2o5g|043r0a3q0c4v|T34;1|1|26|33|27|j90am|0|1i21232434748r|2m2n2o5g|043r0a3t|;1|1|27|34|28|j90am|0|1k23374w8o8s9b|0z1h607o97||;1|1|28|34|29|j90am|1|1k23374w7p8o8s9b|0z1e1h607o97|04750a740c6l0i6k|T7p;1|1|29|35|30|j90am|1|1e22244c|1k23255g8s9a||T1eT1kT25T23;1|1|30|35|31|j90am|1|1e2224374c|5c5g8s9a|061k081j0e250g1l0m4b0o3r0u4a0w4w125f|T5cT37;1|1|31|35|32|j90am|x|1e1j1l22243r4c4w|1k254a4b5f5g8s9a|072o08230e3s|T1kT25;1|1|32|36|33|j90am|i|1e22244c|5e5g8s9a|064b083r0e4a0g4w0m5f0u1k0w1j1225142o|;1|1|33|36|34|j90am|w|1e22244c|5g8s9a|061k091j0e250g2o0m5e|;1|1|34|36|35|j90am|0|1e22244c|5g8s9a|061k08250e5e|;1|1|35|37|36|jj00u|5t|164m4s4t595b5r5u666e6j6s6t6u6v6z7h7j7u818395|0l1d1q1s2h4n5356585f5o8q8s8z9b9d9v9w9x|045z|B1rT8zT6sT6tT5rT6vT7hT81T95T6eT5bT6zT7jT83T8qT5fT6jT9bT8sT16T4t;1|1|36|37|37|jj00u|2b|164m4s595b5r5u666e6s6t6u6v7h7u81|1q1s4n565f5z6j6z7j83868788898q8r8s8t8z959a9b9d9e9t9u9v9x9yafagah|044t0a170c2a0k2b0s4i2y1r|T7uT8zT6tT7hT81T95T5uT6eT5bT6zT7jT83T4sT9b;1|1|37|38|38|j90am|1f|1y23|5g898r8s9a9c9d|098t|T8rT9c;1|1|38|38|39|j90am|w|1y23|5g8s9a|058t0a880c38|;1|1|39|38|40|j90am|1|1y23|5g8r8s9a|048t0a9c0c4c0i5e0k4a|B88T8r;1|1|40|38|41|j90am|w|1y23|5g8s9a|048t0a890c880i9d0l8r0q9c0s7p0y8u104c|;1|1|41|39|42|j90am|0|1y23|5g8s9a|048t0a9d0c4c0i5e0k8r0q9c0s7n|;1|1|42|39|43|jj00u|0|171h1q1w2i7u85888k8n8q8r8z9a9v|1e232u3s4i667n878p8s9b9c9d9w|069j08900e680g9k0m1x0o2h0u1c|;1|1|43|40|44|jj00u|x|171h1q1w2i7u85888k8n8q8r8z9a9v|1e232u3s4i667n878p8s9b9c9d9j9w|079j08900e680g1y0m9k0o9i0u910w93127x|T9j;1|1|44|40|45|j90am|h|1e2123257k7m83858m8p9a|385f71727l86878n8s|044c0a5h|;1|1|45|41|46|j90am|1|1e2123254c7k7m83858m8p9a|385f5h71727l86878n8s|063r084b0e4a0g39|T4c;1|1|46|41|47|j90am|1|1e2123257k7m83858m8p9a|385f71727l86878n8s|063r|T21;1|1|47|41|48|j90am|0|1e2123257k7m83858m8p9a|385f71727l86878n8s|044c0a4b0c4w0i4v0k5g0q3s0s740y7o1073167n1875|;1|1|48|42|49|j90am|1|1e2123257k7m83858m8p9a|385f71727l86878n8s|044c0a5h0c3r|T38;1|1|49|42|50|jj00u|1|191u1x2b2v3f3z4a4b4c4w535g687c7i7l7n7u7w8d8e8f8m8s90959k|171j1q1s1t1z2a2w383y4i4s4u4v515z666h6v7a7t7v7x8k91949l|069c089d0e8r0g880m9a0o9w0u9v0w9b123n|T2bT6hT4uT4vT5zT4s;1|1|50|43|51|j90am|1|384b5g|236k8r|064c08360e210g4v|T38T5gT4b;1|1|51|43|52|jj00u|2|1r385g5m8g8z|6k8i8l8r|08360g4v0o4b0u9a|;1|1|52|44|53|jj00u|w|16171e1f1g1i232a2b3f3g3s404j5m5o7c818g8n8o8y8z929596999h9o|0n0o1a1d1x1y1z2u3e3y3z515l6r7b7h7t7z80838c8e8f8l8m8s8x949b|062o09240e4c0g4b0m3r0o3t0u4d0w2p1237142n1a5g1c4a1i5e1k3p1q7m|;1|1|53|44|54|jj00u|3n|161f1w1y2h2i3035373l3q44494b4u595f6i6s7d898f8h8l8r8s8y8z9a9h|181d1h1q1r1v1x21232f2g2j2u2z383r3s4c535h5z67686k7b7u888e8x|064v0e4a0m95|T4bT5z;1|2|54|46|0|b90ai|w||1g235g|041k0a240c1j0i1i0k0y0q0x0s220y1h1125162p18111e261g1l1m381o0z1u2m|;1|2|55|46|1|j90am|h|22243s6k8p8r9c|4w7o8t||T6k;1|2|56|47|2|j90am|1d|5g8s9a|1e22244c|041k0a1j0c250i1l0k4b0q3r0t4a0y4w105f1637185c|;1|2|57|48|3|j90am|h|22248p8r969b|384w7o8t9c|046k|;1|2|58|48|4|j90am|1|22243s8p8r969b|4w7o8t9c|046k|T4w;1|2|59|48|5|j90am|h|22243s8p8r969c|4w7o8t|046k|;1|2|60|49|6|ja09m|h|6k8s9a|1i245g|044c0a5e0c4a|T5g;1|2|60|49|8|j90am|1k|8s9a|1i245g74|054c0a4u|;1|2|61|50|14|jj00u|z|0n16195d5f5h8f8h8l8p8r9b9c|1r2u5n7a909p|0694088j0e920g8i0m950o960w9q158y1a8k1c801k9j1s8g1y91|T8rT9bT9cT5h;1|2|62|50|9|jj00u|3n|1h20383r738f8g8h8l8r9a9i|161j1k1r1t5394|0693088j0e920g8i0m950o960w9q1i8k1k801q9p|B2aT9iT8fT20T1hT1jT3rT1kT38;1|2|63|52|10|j90am|x|2n37385g|1h1j242o8r|074c084b0e4w0h4v0m5h0o600u610w6k126l1474|T5g;1|2|64|52|11|j90am|43|2n37385g|1h2o8r|066k0e4c0g4b0m4w0o4v0u5h0w5f1261|T5g;1|2|65|52|12|j90am|0|242n7374757n88898s9b9d|1e7m7o7p879a9c|064b08490e3q0g210m1h0o200u1g0w3p|;1|2|66|53|13|j90am|2|242n7374757n88898s9b9d|1e1i7m7o7p878r9a9c9w|062l0e4b0g360m49|;1|2|67|53|15|j90am|w|242n7374757n88898s9b9d|1e1i7m7o7p878r9a9c9w|064b08490e3q0h210m3p0o1h0u3n|;1|2|68|53|16|j90am|w|242n7374757n88898s9b9d|1e1i7m7o7p878r9a9c9w|062l091j0e0y0g4b|;1|2|69|54|17|j90am|0|4c888n8o8p8q|239697989a9b|061g|;1|2|70|54|18|j90am|0|1k23375f888p8q|0z1e1h989a9b|0697|;1|2|71|54|19|j90am|0|1y5g88|1g23388m8q9b|064c0873|;1|2|72|55|20|jj00u|2|384u5f6w728f8h8j8l8r9c|1h1r233f7a7c7e8d|065w0e4c0g4b0m4v0u4w0w3r125g145z1a75|;1|2|73|55|21|jj00u|0|385f6w8f8h8j8l8r9c|1h1r233f7a7c7e|064c084b0e4v0g4w0m4u0o4d|;1|2|74|56|22|jj00u|0|2n3738525g848f8q8r8s97|181j1q22242o999b9c9t|065o08670e8y|;1|2|75|56|23|jj00u|0|2n3738525g848f8q8r8s97|181j1q22999b9c9t|065o083e0e67|;1|3|76|58|0|b90ai|g||235g|041k0a240c1j0i1i0k0y0q1h0s0x0y1g1025162p181l1e38|;1|3|77|58|1|b90ai|w||1h235g|041k0a240c1j0i1i0l250q2p0s110y26101m|;1|3|78|58|2|b90ai|0||1h235g|042p0a240c4c|;1|3|79|58|3|b90ai|h||1h23255g|042p0a380c390i3s0k1k|T25;1|3|80|59|4|b90ai|w||21235g|05240a1k0c2o0i1l0k2n0q220s4c|;1|3|81|59|5|b90ai|0||21235g|04240a2o0c1k0i2p0k0y0q0x0s1i0y1h1022162m181j1e2n1g25|;1|3|82|59|6|b90ai|0|1e1h4w|1j233s|042o0a2n0c380i370k3t0q3r0s2p0y25|;1|3|83|59|7|b90ai|1d|1e1h4w|0z1j233s|042o0a2n0c380i3r0k370q360s3t0y4d1039164c181l1e3q1g101o2l1u2m|T0z;1|3|84|60|14|jj00u|1|1a3s4p4q4r4s4t4u595f5r5s7o7u8187898q8s8z959b9d|1d1j1p1q1s2e2h2o53585a5b5c5t6c6e6q|04170a180c1r0i2b0k160q2a0s0o0y0p100n1619180l1e9j|T1pT87T8sT9dT9b;1|3|85|61|9|j90am|3l|1k21238r8s98|2536385f5g7m7o|046k|T5g;1|3|86|61|10|j90am|3k|1k21238r8s98|2536385f7m7o|046k0a6i0c7p0i890k7n|;1|3|87|61|11|j90am|3l|1k21238r8s98|2536385f747m7o|046k0a5g0c6i0i6l|T74;1|3|88|62|12|j90am|3k|1k21238r8s98|2536385f7m7o|046k0a730c4c|;1|3|89|62|13|jj00u|0|191d1s1t25384w888f8y919b|17181h1k1q232u677a8d9598|0452|B65;1|3|90|63|15|jj00u|0|191d1s1t25384w888f8y919b|17181h1k1q232u677a8d9598|04520a540c650i7v0k3y0q8g0s900y8e108z163g183d|;1|3|91|63|16|j90am|3k|0z1e1h4w7n8r9c|1k233896999v|066j085f0e730g7m0m6h0o5d0u6f|;1|3|92|63|17|j90am|0|0z1e1h4w7n8r9c|1k233896999v|066k085z0e6j0g6i|;1|3|93|64|18|jj00u|1|1a1d2o366i6j7o7v8f8n8s8z90939k|1f1j1r224a6z71727a8e8q8y919i9j||T4a;1|3|94|64|19|j90am|0|2o366i6j7o8n8s|1f1j226z71728q|064a08340e4c0g2m0m60|;1|3|95|64|20|j90am|0|2o366i6j7o8n8s|1f1j226z71728q|064a084c0e3r0g3s0m37|;1|3|96|65|21|j90am|0|2o366i6j7o8n8s|1f1j226z71728q|064b0849|;1|3|97|65|22|j90am|0|2o366i6j7o8n8s|1f1j226z71728q|0649084a|;1|3|98|66|23|ja09m|1|22243s8p8r969b|4w7o8t9c||T4w;1|3|99|66|24|j90am|1|22243s8p8r969b|4w7o8t9c|0460|T4w;1|3|100|66|25|j90am|1|22243s6k8p8r969b|7o8t9c|064w|T6k;1|3|101|66|26|j70cm|0|22243s8p8r9c|4w7o8t|046k|;1|3|102|67|27|jj00u|0|1j1q1v2n2o2u2z4w7o94|1h1s1y2l3g3s8f8p8r|0660089c0e8s0g8t0m890o9d0u880w9u123q|;1|3|103|68|28|j90am|0|1e21232o8r8t99|37385z7o|044v0a350c4t0i5x0k4r0q330s5v|;1|3|104|68|29|j90am|0|1e21232o8r8t99|37385z7o|044w0a4u|;1|3|104|69|8|jj00u|9|4p4v7n8f8h8l8r|161k1t1y536y7a||T8hT4pT8lT4vT6y;1|3|105|70|31|jj00u|2p|4p4v7n8f8h8l8r|1t1y|075c08480e5e0g5f0m5a0o4q0u49|T8fT8hT8lT8r;1|3|106|70|32|jj00u|x|0s181a1j1k1z2d2e2o2u2w3g4041425f5m657h7v7w7x838g8i8z91|0z1v2c2v2x3f3h3z4k5o738l8r97|065c086i0e6j0h5y0m48|T83T5f;1|3|107|71|33|jj00u|2|1h1x21222f3f3z4a4j666h6x7b7h7m7v80878f8l8r8z9b9j|181b1i1j1r242u383e3y6j797a7o888e8s8y9c9i|066d0e6b0g590m7g0u7f1269146s1a56|;1|3|108|72|34|j90am|0|1h242l5f7o|1f8p8r||;1|3|109|72|35|j90am|x|1h242l5f7o9c|1f8p8r|076k085g0e73|T9c;1|3|110|72|36|j90am|w|1h242l5f7o|1f8p8r|064c084w0e4a0h4d0m3s0o3t|B4tA4b;1|3|111|72|37|j9007|3o|171u2b557e|158f8h|061v082f0e2e0g1b0m1t0o1a0u2z0w1w123g|;1|4|112|73|38|j90am|0|1h242l5f7o|1f8p8r|0625082p0e2o0g390m6k0o5g0u8t|;1|4|113|73|39|j90am|w|1h242l5f7o|1f8p8r|0625082o0e2p0h1l0m38|;1|4|114|74|55|b90ai|0|235g|||;1|4|115|75|56|b90ai|y|235g||061k08240g1i0m0y0o1h0u0x0w1g1225152p1a1l1c381i1j|;1|4|115|75|57|b90ai|w|1h1i23245g|0y1j1k|0625092p0e1l0g0x0m2o0o39|;1|4|115|75|58|b900h|5|1617181t1u56|070n0o191a1c|041v0a1b0c0m|T07;1|4|115|75|59|b90ai|0|1g1h1i23242p5g|0x0y1j1k1l25|062o08390e4w|;1|4|115|76|8|b900h|18|1t56||061a081u0e190g180m0o0o0n0v170w1s120m141r1a031c16|;1|4|115|76|57|b900h|l|16181r1s1t1u56|030m0o17191a|0615080n|T16;1|4|115|76|58|b900h|4|16181q1r1s1t1u56|030m0o1517191a|040n|;1|4|115|76|59|b900h|6|0n181s1t1u56|0m0o17191a1b|080p0e030g0q0m1r|;1|4|115|77|60|b900h|6|0n181s1t1u56|0m0o17191a|041r0c0p0i030k0q|;1|4|116|77|61|b90ai|1|235g|10|061k08240e1j0g1i0m0y0o0x0u250w2p122o14221a391c1l1i2q1k111q4c|D5fB4wT5g;1|4|116|77|57|b90ai|2|0x1i23242p5g|0y1j1k25|082n0e110g210m380o39|;1|4|116|78|58|b90ai|4h|235f||061k08240e1j0g1i0m0y0p0x0u250w2p122o142n1a1l1c211i381k391q3s1s3t1y4c204d264w284x2e5g2g5h2m60|T5f;1|4|116|78|59|b90ai|3k|0x1i23242n2p5f|0y1j1k1l252o|04380a1h0c220i0w|;1|4|116|78|60|b900h|7|0p1t56|05|061a081u0e190g180m0o0u0q0w0n1417|T05T0p;1|4|116|78|62|b90ai|0|235g||061k08240e1j0g1i0m0y0o0z0u0x0w10121l14111a251c2p1i221k1h1q2o1s2n1y1g|;1|4|116|79|63|b90ai|0|235g||061k08240e1j0g220m0x|C0w;1|4|116|79|64|b90ai|w|235g||061k08240e1j0h1h0m0x|A1i;1|4|116|79|65|b90ai|2|1i1l2223245g|1j1k|060y0e1h0m0w0o11|;1|4|116|79|66|b9003|12|181t1u56|191a|060o091b0e0r0g0n0m1v0o2f0w1s|;1|4|116|80|67|b90ai|2|235g||061k08240g1l0m110o250w22|;1|4|117|80|55|b90ai|1s|1g235g|||;1|4|118|80|56|b90ai|y|1g235g||061k09240e1j0g1i0o0x0u220w1h1225142p1c261i1l1k381q0z1s2m|;1|4|118|80|57|b900h|6|0n1617181t1u56|0o191a1s1v|042f0a1b0c2y0k2c|;1|4|118|81|58|b90ai|w|1g1i23245g|1j1k|060y081h0e250h2p0m1l0o38|;1|4|118|81|59|b90ai|1|1g235g|1l202538|061k08240e1j0g220m0y|T25T20T38T1l;1|4|118|81|60|b90ai|x|1g2223245g|0w1j1k|05220a1i0c1h0i250k2p0q1l0s38|T22;1|4|118|81|62|b90ai|x|1g23245g|0w1j1k|05220a0x0c1h0j0w0k1f0q250s2p0y1l1038|T0w;1|4|119|82|68|b90ai|y|1g235g||061k08240e1j0g1l0m1h0p210u220w2m121i14201c251i0w1k0v1q0d1s35|;1|4|119|82|57|b90ai|w|1g1l23245g|1j1k|061108250e1h0g210m220p2m0u1i0w0w|;1|4|119|82|58|b900h|4|0l161b1q1r1t1u1v2c2v56|030m0r1718191a1s28|040s0a070c010i05|;1|4|119|82|8|b90ai|b|1g235g|21|08240g1l0m1h0o1i0w22140z1a0w1c101i35|T1g;1|4|119|83|60|b900h|12|0m161b1q1t1u56|17191a|041r0a180c1s0i0r0k1v0r0q0s0l0y15160k181p1e14|;1|4|119|83|62|b90ai|h|1g235g||061k08240e1j0g250m1h0o210u220w2m121i140w1a1l1c2l1i0x|;1|4|120|83|61|b90ai|x|1g235g|24|0724081k0e2o0g1l0m360o220u4c|T24;1|4|120|83|8|54009|2n||010n1p|0a0l|T01;1|4|120|83|57|b90ai|w|1g1k1l235g|242o|0736082n0e370g380m3s0o390u220w1j123t142p1a4a|;1|4|120|84|58|b90ai|1d|1g1k1l235g|242o36|083s0e220g1j0m2n0o2l0v2m0w0x|T36;1|4|120|84|59|b90ai|h|1g235g|24|041k0a2n|;1|4|120|84|60|b90ai|h|1g234c5g|24|041k0a2n0c220i2p0k1l|T4c;1|4|120|84|62|b90ai|1d|1g1l235g||041k0a1j0c1i0i0z0l4c0q250s100y2n1022|;1|4|121|85|69|b90ai|2|1g232o2p5g||06240e1k0m0y0o21|;1|4|121|85|57|b900h|6|0l161t2e2f56|1a1u|0a190c1s0i0n0k170q0m0y181002160418151e1v1g2x|;1|4|121|85|58|b90ai|y|1g235g||0624092o0e1k0g2n0o210u2p0w391225|;1|4|122|85|70|b90ai|w|1g235g||0624082o0e2p0h2n0m250o390u1j0w1i120z14111a1l1c3s|;1|4|122|86|57|b90ai|i|10111g1i232n2o393s5g|0y0z1j1k1l24252p|042q0a120k0h0q260s0f100x160e183a|;1|4|122|86|58|b90ai|1|111g1i232n2o393s5g|0z1j1l24252p|040y0a100c0e|T11T1l;1|4|122|86|59|b90ai|i|1g1h1i232n2o393s5g|0z1j24252p|04110a0y0c0x0i220q1l|;1|4|122|86|60|b90ai|3|0h111g1l232n2o4d5g|0y243t|062p081k0e250g380m1j0o0z0u1i1239143s1c4c1i221s1026122e0f2g1m2m0e|T0yT11T4d;1|4|122|87|62|b90ai|2|1g21232o5g|24|062p0e1k0g1l0m1j0o220u390w11121i1a4w1c25|;1|4|122|87|63|b90ai|z|235g|1l24|082o0e2p0g2n0m1k0p390u0y0w25142q1a211c1h1i1i1k221q201s1z1y34201e261j2832|B1fA1gT24;1|4|122|87|64|b90ai|2|1g235g||0624082o0e2p0m1l0o390u1j0w1i120y140z1a1k1c1h1i101k2n|;1|4|122|87|65|b900h|3p|0p16181t2d2e2z56|0o191a1b1u2f43|040n0a2y0c2g0i1v0k3j0q1s0s040y3i1042162c182x1e3h1g2w1m41|T56T43;1|4|123|88|55|b90ai|g|1h235g|||;1|4|124|88|56|b90ai|i|1h1i232p5g|1m|061k08240e1j0m250u110w26|;1|4|124|88|57|b900h|6|171r1t1u56|021a|0619081b0e0r0g1v0m180o1s0u0n0w0m12161a031c151i0s|;1|4|124|88|58|b90ai|3m|0z1h1i235g|102226|061k08240e1j0m250o2p0u11140y1a1m|;1|4|124|89|59|b90ai|0|1h235g||061k08240e0z0g1j0m110o0y0u250w2p121m140f1a10|;1|4|124|89|60|b90ai|2|0w1h1l235g|1i|061k08240e0z0g1j0m110u100w25120x1a0y1c12|A1g;1|4|124|89|62|b90ai|2|0w1h232o2p5g||061k0e250m1j0o0y0u1i|;1|4|125|89|68|b90ai|x|1h235g|39|062p09240e4c|T39;1|4|125|90|57|b90ai|1f|1h2325375e5g||072p08240e4c0o1l0u110w1k|;1|4|125|90|58|b90ai|i|1h2324384w5g||062p0e4c0m390o3s0u3t0w4b144v1a5h|;1|4|125|90|59|b90ai|0|1h2324383s5g|2p393t4c|044x0a4d0c4a|;1|4|125|90|8|ba042|p|1b1x1y5a|2j3p46|04320a440c330i58|T3p;1|4|126|91|61|b90ai|0|1h235g||062p08250e240g1k0m2o0o1l0u4c|;1|4|126|91|57|b90ai|0|1h1k1l23255g|242o2p3r4c|042n0a4a|;1|4|126|91|58|b90ai|2|1h1k1l23255g|1j242o2p|08220e4c|;1|4|126|91|59|b90ai|2|1h235g||081k0g1l0m360o220u4c|;1|4|127|92|69|b90ai|1e|1h235g|3s|062p08250e240g2o0m1k0o1l0u2n0w38121j15221a391c111k371q3r1s361y3q|;1|4|127|92|57|b90ai|h|111h1l2223252o37385g|1j1k242n2p393s4c4d4v|063q08360e350g3r0m4b0o2m|T4vT4cT4d;1|4|127|92|58|b90ai|1d|1h23252o5g|1k242p|08390e2n0g380m1l0o1j0u260w36|T1k;1|4|127|92|8|ba003|f|0p17181t1v2c2e2z56|0o1u2f3l45|061a0e2d0g2g0m2y0u1s0w191c0q|T0pT2f;1|4|127|93|60|b900h|10|171b1t1v2e56|1a1u2f|0719082d0e180g1r0m0r0o2z0u1c0w2g1206|;1|4|127|93|62|b90ai|w|1h235g||062p08250e220h1i0m240o1k0u2o0w1l122n141j1a4c|;1|4|127|93|63|b90ai|z|1h1i23255g|22242p|042o0d2n0k390s3s|T1iT22;1|4|127|93|64|b90ai|0|1h235g||062p08250e220g2m|;1|4|127|94|65|b900h|m|04171t2d56|152b2e2f|081v0e1s0g2c0m1u0o1a0w1b12191a181c1r1i0n1q0q1s05|;1|4|128|94|70|b90ai|4y|1h1i232o3738395g||062p0e250o3t0u1j120z|B11;1|4|128|94|57|b90ai|w|1h232o395g|252p|063809370e3s0g3t0m4d0o4c0u3r0w4x124b144w1a1j1c1i1i0z1k2l|;1|4|128|94|58|b90ai|i|1h1i232o393s3t5g|252p|06380e370m1j0o1k0u240w0z122n|;1|4|128|95|59|b90ai|w|1h232o393s3t5g|1j252p3738|041k0a100c0z0i1i0k220q0y0t240y1l1011160f18121e21|;1|4|128|95|60|b90ai|0|1h235g||062p082o0e390g250m4c|;1|4|128|95|62|b90ai|x|1h235g|10|062p08380e390h3s0m1k0o240u250w1j|T10;1|4|129|95|55|b90ai|0|21235g|||;1|4|130|96|56|b900h|10|1r1t56||061a091u0e0p0g190m0r0o0o0u1v0w2f|;1|4|130|96|57|b900h|4|0o191r1t1u2f56|0p0r1a1v|041w0a1c|;1|4|130|96|58|b90ai|1|21235g||061k08240e1j0g1i0m250o2p0u110w26121m|A1hT21;1|4|130|96|8|b9003|18|191r1t1u56|0p1a|070o081b0e0q0g1v0m0n0o0m0u170w16120s|;1|4|131|97|68|b90ai|0|21235g||061k08240e0z0g0x0m250o2p0u110w26121l|;1|4|131|97|57|b900h|4|0n1r1t1u1w2f56|0p0r1a1b1v|04060a070c050i0o0k040q170s160y18100m161s|;1|4|132|97|61|b90ai|0|21235g||0624081k0e2o0g1l0m2n0o220u4c|;1|4|132|97|57|b90ai|0|1k1l21235g|242n2o|042m0a4c0c5e0i1j0k220q250s1i|;1|4|132|98|58|b90ai|h|1k1l2021235g|242o|062n083s0e220g1i0m1j0o0z0u2l|T20T23;1|4|132|98|59|b90ai|43|1i1l21235f||0624081k0e2o0m2n0o4b0u220w1j122l1a2m1c20|T1iT5f;1|4|132|98|60|b90ai|w|21235g||0624091k0e2o0g1l0m4c0o2n|;1|4|132|98|8|00001|24||||;1|4|132|99|63|b90ai|x|1j1k21235g|24|072n082o0e250g2p0m220p1j0u370w1i1239141l1a381c26|T1j;1|4|132|99|64|b90ai|1|1j1k21232o2p5g|2224252n|0637083s0e3r0g4c0m1i0o0y0u1h0w0x121g|T5g;1|4|132|99|65|b90ai|x|1k21232o5g|0z1022242n|0625091l0e2p0g380m39|T0zT10;1|4|132|99|66|b90ai|2|21235g||0624081k0g1j0m2o0o110u4c|;1|4|132|100|67|b90ai|i|1j21235g||0624081k0e1l0g2o0m250o0z0u2p0w381239143s1a101i11|;1|4|133|100|69|b90ai|i|1h21232l2o5g||06240e1k0g2p0m0y0o0x0u1i1222142m1a1j1c2n1i25|;1|4|133|100|57|b90ai|i|0x1h1m21232m2o2p375g|0y1i1j1k2224|0c2n0k38|;1|4|133|100|58|b90ai|1e|1g1j21232o2p5g|1k24|060y0g220m25|;1|4|133|101|59|b90ai|x|21232o5g|24|072q082n0e0y0g0x0m1i0o1h0u2p0w391225155g1a1k|T5g;1|4|133|101|60|b90ai|0|21235g|24|042o0a1j0c2n0i1i0k1k0q100s250y0w1011|;1|4|133|101|62|b90ai|x|21235g||0624082o0e2p0g2n0m250o390u1j0w1i120z14111b211c3s|T21;1|4|133|101|63|b9003|4|1r1t2e56|1u2f|042d0a1a0c2z0i0o0k1v0q1b0s2g0y16|;1|4|133|102|64|b90ai|j|21232o395g|1l24|062p081k0e250g380m100o1j0w0z143s1a11|T1l;1|4|133|102|65|b90ai|i|0z111k21232o385g|24252p|0610081l0e1j0m1i|;1|4|133|102|66|b900h|m|051a1r1t2e2y3i56|071u1v2f|061908180e0p0g0q0m0r0o0o0u1b122z1a3j1c43|;1|4|133|102|67|b90ai|g|21235g||062p08250e240g1k0m2o0o1l0u2n0w2m124c|;1|4|134|103|55|b90ai|0|23375g|1h||;1|4|135|103|56|b90ai|x|23375g|1h|061k081j0e0z0g0y0n1h0o1i0u2p0w21|T1h;1|4|135|103|57|b90ai|0|0y1i1j2123375g|0z101h1k2p|04390a2o0c380i2n0k2m0q24|A2q;1|4|135|103|58|b90ai|2|0y1i1j21233738395g|0z101h1k2o2p|042q0a260c120i240k3a0s250y1l101m160h|;1|4|136|104|68|b90ai|i|232o36375g|1h2n|061k081j0e0z0g0y0m100o1i0u2p0w3914381c2m1i24|;1|4|136|104|57|b90ai|h|0y1i1j232m3738395g|0z101h1k2n2o2p36||T36;1|4|136|104|58|b900h|6|030o18191t1u2c2x2y2z56|0p0q171a2d2e2f|062w0e1v0g2b0m0n0o1s0u020w0412051a2g1c3f|;1|4|136|104|59|b9003|5|0o18191t2c2x2y2z56|0p0q171a1c2d2e2f|062w081u0e1v0g2g0m2b0o1s0u1b0w1r|T1c;1|4|136|105|60|b90ai|0|0y1i1j212223242m2q3738395g|0z101h1k1m252l2n2o2p36|043a0a0h0c1l0i110k26|;1|4|137|105|61|b900h|l|1t2x56|172z|061a08190e0p0g0o0m0r0o050u0q0w18141r|T2z;1|4|137|105|57|b900h|10|050o18191r1t2x56|0p0q0r171a2z|053j0a2f0c3i|;1|4|138|105|69|b90ai|1|23375g|1h|061k081j0e0z0g240m110o1l0u10|T1h;1|4|138|106|57|b90ai|1e|23375g|1h1k26|0610081j0e240g2o0m0z0o0y0w1i122p1539|;1|4|139|106|55|b90ai|h|1i23375g|1h21||;1|4|140|106|56|b90ai|3n|101i23375g|1h21|061k080y0e2o0g2n0m380o240u250w3s123t141l1a4c1c3r1i2p1q4w1s5f|T1hT21T10;1|4|140|106|57|b9052|w|0t0v1d1g1y1z2i323m3n5a5b|1c1f1w202j2k333o474r|071h080w0e5c0g5w0m4s|;1|4|140|107|58|b90ai|0|0y1i23242n373s5g|1h1k21252o383t|041l0a4w0c4c0i4v0k4d0q4x0s2p|;1|4|140|107|59|b90ai|3k|0y1i1l23242n373s5g|1h1k21252o383t4w|045f0a3r0c2p0i4c|;1|4|140|107|60|b900h|10|0o181t2d2x3i56|171a1r2e2y3j|041u0a1v0c430i2z0l420q2v|;1|4|140|107|62|b90ai|0|0y1i23242n375g|1h1k21252o38|043s0a110c3t0i2q0k3a0q2p|;1|4|140|108|63|b90ai|w|1i23375g|1h21|061k080y0e2o0g380m2n0o2m0u2p0w24122514101a111c1j1i1l1l221q0g|;1|4|140|108|64|b90ai|h|1i23375g|1h1k21|080y0e2o0g2n0m240o380u390w3t123a|T1k;1|4|141|108|68|b90ai|3|0z1i2324375g|1h21|061k0e0y0m1j0o100u220w1l|T1hT21T0z;1|4|141|108|57|ba09i|h|1i1y23375g|1h1k21|08240e0y0g0z0m1j0o100u1d|T1yT1k;1|4|142|109|61|b90ai|0|1i23375g|1h21|061k08240e0y0g1j0m0z0o10|;1|4|142|109|57|b90ai|0|1i1j2324375g|0y1h1k21|060w|;1|4|142|109|58|b90ai|x|0w101i1j2324375g|0y0z1e1h1k21|051e0a0x0c1f0i1z0k0u|T1eT0wT1j;1|4|142|109|59|b90ai|1|1i1j2324375g|0y1e1h1k21|040w0a0x0c1f0i1z0k0u0q10|T1e;1|4|142|110|60|b90ai|h|1i23375g|1h21|061k081j|;1|4|142|110|62|b90ai|h|1i23375g|1h1k21|0610081j0e250g240m110o2p0u0z0w0y121m140f|T1k;1|4|142|110|63|b90ai|h|1i1j23375g|1h1k21|064c|T1k;1|4|142|110|64|b90ai|j|1i23375g|1h1k21|080z0e2p0g0x0m3s|T1hT21;1|4|142|111|65|b900h|4|181t2x56|171r|061a080n0e0m0g1u0m0o0o0p0u030w0q|B3i;1|4|143|111|55|b90ai|g|1i2338|1h21||;1|4|144|111|56|b90ai|0|1i2338|1h21|061k080y0e2p0g390m2o0o2n0u110w3q120z|;1|4|144|111|57|b90ai|2|0y1i232o38|1h1k213s|0e2p0m390o250u240w1l|;1|4|144|112|58|b90ai|h|1i2338|1h21|061k0824|;1|4|145|112|55|b90ai|h|1i233s|1g242p384w||T2pT24T38;1|4|146|112|56|b90ai|1d|1i233s|1g4w|062p082o0e390g250m380p370u3t|;1|4|146|112|57|b90ai|h|1i233s|1g4w|062p082o0e250g1k0m390o3t|;1|4|146|113|58|b90ai|0|1i233s|1g4w|062p082o0e1k0g250m240o390u0y0w0x120z141h1a1l1c2q1i11|;1|4|146|113|59|b90ai|0|1i233s|1g4w|062p08380e2o0g2n0m100o1l0u1k0w2412251411|;1|4|146|113|60|b900h|5|0r181b1t1u2d2y3i|0q161a1v2e2f4m|060s081c0e07|T0r;1|4|146|113|62|b900h|4|0r181b1t1u2d2y3i|0q161a1v2e2f4m|0607080s0e060g2z0m0o|;1|4|146|114|63|b900h|4|0r0s181b1t1u2d2y2z3i|06070o0q161a1v2e2f4m|040n0a170c0p0i190k040q1s|;1|4|146|114|64|b90ai|i|1i1m232n383a3s|1g2o2p4w|061k08240e250g100m110o0z0u390w3t120h1a2q|;1|4|147|114|68|b90ai|1d|1i233s|1g3r4w|062o082n0e380h370m3t0o24|T3r;1|4|147|114|57|b90ai|1d|1i232n3s|1g2o384w|044c0a370c360i3t0k4d0q390t3r0y1k|;1|4|147|115|58|b90ai|0|1i232n3s|1g2o384w|04370a240c1k0i1l0k39|;1|4|147|115|8|b90ai|1l|1i233s|1g4w|062o08240e250g2n0m380p370u3t0w1l122p|;1|4|147|115|57|b90ai|1|1i233s4c|1g4w|062o08240e38|T4c;1|4|147|115|58|b90ai|2|1i23242n3r3s|1g2o384w|04360a3t0c4d0i2m0q370y3q1035164c|;1|4|147|116|59|b90ai|h|1i233s|1g3r4w|0638|T3r;1|4|147|116|60|b90ai|h|1i233s|1g384w|082o0e390g370m2p0o250u3t|T38;1|4|147|116|62|b90ai|h|1i233s|1g1k4w|0624|B1kT1k;1|4|147|116|63|b90ai|2|0x1i232o2p3s|1g4w|06240e1k0m0y0u0z0w1h12111420|;1|4|147|117|64|b90ai|1|1i233s|1g4w|0624081k0e2o0g1l0m2n|T3s;1|4|147|117|65|b90ai|w|1i233s|1g4w|061k08240e0z0g0y0m250p2p0u110w26121m|;1|4|147|117|66|b90ai|w|1i233s|1g4w|061k08240e0z0g0y0m250o110u1l0w2p1212140h1b0e1c0d1i0f1k0w1q261s1f|;1|4|147|117|67|b90ai|1|1i233s|1g4w|061k08240e0y0g0z0m0x0o10|T1g;1|4|147|118|71|b90ai|2|0x1h1i233s|1g4w|061k0e0y0m0z0u250w2p121l14201c24|;1|4|148|118|55|b90ai|h|1j233s|1e1h4w||;1|4|149|118|56|b90ai|0|1j233s|1e1h4w|062o082n0e380g370m3t0o3r0u2p|;1|4|149|118|57|b90ai|h|1j232n373r3s|1e1h2o2p383t4w|04250a240c1l|;1|4|150|119|68|b90ai|w|1j233s|1e1h4w|062o082n0e380g3r0m370o360u3t0w4d1239144c1a1l1c3q1j101k0z1q2l1s2m|;1|4|150|119|57|b90ai|0|1j232n363r3s4c4d|1e1h1l2o3738393t4w|04100a3q|;1|4|150|119|58|b90ai|0|0z1j232m2n363q3r3s4c4d|101e1h1l2l2o3738393t4w|040g0a250c110i2q|;1|4|150|119|59|b9003|4|0p191t2c2d2w3g3h3i4243|0q14171b2b2e2x2y2z3j4m|04060a070c1v0i1u0k1a0q0r0s2g0y2f101c|;1|4|151|120|61|b90ai|i|1j232j2l373o3s4c4v|1e1h3q4w|062o082n0e380g3r0o360u3t0w4d12391i1l1q101s0z1y4a205g|;1|4|151|120|57|b90ai|1d|1j232n363r3s4c4d|1e1h2o3738393t4w|063q094a0e3p0g240m4x0o3u0u350w2m124v144b1a4t|;1|4|152|120|69|b90ai|1d|1j233s|1e1h4w|062o092n0e380g3r0m100o0z0u370w36123t144d1a391c4c1i111k3q1q2l1s2m|;1|4|152|120|57|b90ai|0|0z1j232m2n363q3r3s4c4d|10111e1h2l2o3738393t4w|040f0a24|;1|4|152|121|58|b90ai|1|0f0z1j232m2n363q3r3s4c4d|10111e1h2l2o3738393t4w|04250a240c0h0i0g0k1k0q1l0s1m0y0i102q|T0f;1|4|152|121|59|b90ai|i|1j23243r3s|1e1h4w|062o0e380m3t0o4d0u2m|;1|4|152|121|60|b90ai|w|1j233s|1e1h4w|062o08370e2p0h2n0m100o0z0u1l0w3t123a|;1|4|152|121|62|b90ai|0|0z1j232n373s3t|101e1h1l2o2p4w|064x082q0e260g240m250o120u39|;1|4|152|122|63|b90ai|h|1j233s|1e1h4w|043q|;1|4|152|122|64|b90ai|1|1j233q3s|1e1h374u4w|062o08380e2p0g24|T4uT3qT37;1|4|153|122|70|b90ai|h|1j233s|1e1h4w|063808370e3t0g2o0m390o3r0u2p0w25|;1|4|153|122|57|b90ai|1e|1j233s|1e1h2p4w|063808370e2o0g3t0m100o0z0u1l0w251224151k1c11|;1|4|154|123|55|j90am|h|1h1j242o748r|2n383r60||;1|4|154|123|72|j90am|w|1j8r||062n092o0e380g240m3r0o1h0u600w74|;1|4|155|123|56|j90am|w|1h1j242o748r|2n383r60|054c0a3t0c5f0i5g0k4w0q4x0s4d0y4e105h164y185z1e611g6k1m6l1o751u4a|;1|4|155|124|57|j90am|4g|1h1j242o4c5f748r|2n383r3t60|064x085g0e5h0h5z0m6k0o6j0u750w7p|;1|4|155|124|58|j90am|x|1h1j242o4c5f748r|2n383r3t60|065g085h0e5e0g4u0m4v0o4b0v5z0w4w|T5f;1|4|156|124|68|j90am|3|1h1j242o4c748r|0z2n383r5g5y60|046l0a3t0c5h0i220k1i0q4v0s5f104w164u18611e6k|T0z;1|4|156|125|57|j90am|4j|1h1j242o61748r|3r4v5e5g60|046l0c5h0k5f0s4w0y4b114c166k|T24T61;1|4|156|125|73|j90am|h|1h1j242o4c4u748r|2n383r3t5g5z|045h0a61|T4uT8rT2oT5gT5zT74;1|4|156|125|59|j90am|3k|1h1j242o4c748r|3r60|045h0a5g0c4w0i4u0k61|;1|4|156|125|60|j90am|j|1h1j242o4c4x748r|2n383r|0a3t0c5g0i5f0k4v0q5h|T8rT4cT74T4x;1|4|156|126|62|j90am|3k|1h1j242o4c4v4x5g748r|2n383r3t5f5h60|064u|;1|4|156|126|63|j90am|2|1h1j242o4d6l748r|2n383r60|04390a5f0c4v0i4u0k610s5h0y6k103t184w1e4b1g4y1m49|;1|4|156|126|64|j90am|h|1h1j242o5h748r|2n383r60|045g0a5f0c610i4w|T5h;1|4|157|127|55|j90am|0|234c7m7n8p8r8s|5g737o88||;1|4|157|127|72|j90am|2|238r||067o087n0e730g7m0m880o8s0u5g0w8p144c|;1|4|158|127|56|j9007|6|1t425s6a7c7d8f8h8i|566t7e7y|0a6b0c5r0i5q0k6v0q6u0s690y6c1668185p1e541g6s1m551o6w|;1|4|158|127|57|j80bm|42|234c5z61626j6k7275767m7n8p8r8s|5e5f5g606i73747o88|066l0e5y0g6m0m5h0o890u38|;1|4|158|128|58|j90am|0|234c7m7n8p8r8s|5g737o88|046k0a6l|;1|4|158|128|59|j90am|41|234c7m7n8p8r8s|5g737o88|046k0a6j0c600i5z0k5h0q5f0s4x|;1|4|158|128|60|j90am|41|234c7m7n8p8r8s|5g737o88|046k0a740c600i5f0k5h0q4x0s6i|;1|4|158|129|62|j90am|0|234c7m7n8p8r8s|5g737o88|046k0a740c600i5h0k5y0q6l|;1|4|158|129|63|j90am|4g|234c7m7n8p8r8s|5g737o88|05600a6k0c610i5z0k5h0q5f|;1|4|158|129|8|j90am|4p|234c6k7m7n8p8r8s|5g737o88|04600a610d6k0i6l0k5f0q4w0s4v0y4d|T6k;1|4|159|130|55|j90am|h|5g7n7o87|234c888s999b||;1|4|159|130|72|j90am|2|5g7o|239b|04870a880i8s0k7n0q990y4c|;1|4|160|130|56|j90am|z|5g7n7o87|234c4x6k6l888s999b|096j0e600g5z0m5h0o5f0u4w|T6k;1|4|160|130|57|j90am|2|5g6h7l7n7o87|234c888s999b|066k086j0e600g5f0m5z0o5y0u6i127214731a5h|;1|4|160|131|58|j90am|0|5f5g5y6j7n7o87|234c5z606k888s9b|065e085x0e5h0g4u|;1|4|160|131|59|j90am|w|5g7n7o87|234c888s999b|066k096j0e5z0g600m6i0o730u6l0w75125f|;1|4|160|131|60|j90am|x|5g606j7n7o87|234c5z6k888s999b|066l08740e6i0h730m5f|T5z;1|4|160|132|62|j90am|4g|5g606j7n7o87|234c5z6k888s9b|066l086i0e5f0g4v0m5x0p4w0u7p|;1|4|160|132|63|j90am|0|5g7n7o87|234c888s999b|066k086j0e6l0g5z0m7p|;1|4|160|132|64|j90am|3l|5g7n7o87|234c888q8s9b|066k088r0e9c0g6j|B9aT8q;1|4|160|132|65|j80bm|42|5g7n7o87|234c888q8s9bag|066k088r0e9a0g9c0m9d0o9w0u9x0w7p1260148t1c891k5f1q6i|B99;1|4|160|133|66|j90am|0|5g7n7o87|234c888s999b|066k085z0e6j0g6i0m6l|;1|4|161|133|68|j90am|w|5g7n7o87|234c888s999b|066k096l0e750g6j0m7p0o74|;1|4|161|133|57|j90am|4g|5g7n7o87|234c|064v086l0e600g610m5f0o4w0v6k0w4d|;1|4|161|134|58|j90am|2|5g7n7o87|234c888s999b|066k086l0e750g6j0m740o7p0u600w5z145f1a611c7l|;1|4|161|134|59|j90am|3n|5g6j6l7n7o87|234c|0a600c5z0k740q610s5h105f|T6j;1|4|161|134|60|j90am|x|5g6l7n7o87|6k757p888s999b|046j0b7p0c60|T7p;1|4|161|134|62|j9007|4|566b7d7e7x|7y8i8z|066v086u0e690g7f0m5r0o6w|;1|4|161|135|63|j90am|0|5g7n7o87|234c888s999b|066l086k|;1|4|162|135|55|j90am|0|1k23375f7n7o87|1e888q8s9b||A6l;1|4|162|135|72|j90am|3m|23||04870a880c7o0k7n0q8q0s5f0y1h1037160z181k1e1e|;1|4|163|135|56|j90am|4g|1k23375f7n7o87|0z1e1h888q8s|066l086k0e600g5z0m740o6j0v7p0w731275145g|;1|4|163|136|57|j90am|0|1k235f6k7n7o87|0z1e1h606l888q8s9b|045z0a5g0c4w0i4x0k4d0q740s6j0y7p10731675185h1e61|;1|4|163|136|58|j90am|w|1k23374d4w5f5z6j6k7n7o87|0z1e1h4x5g606l74888q8s9b|064c084v0e3t0h5h0m4e0o610u380w3r122o142n1a25|;1|4|163|136|59|j90am|0|1k23375f7n7o87|0z1e1h888q8s9b|066l0875|;1|4|163|136|60|j90am|1|1k23375f757n7o87|0z1e1h6l888q8s9b|066j086i0e4w|T75;1|4|163|137|8|jj00u|4b|2n3437385f8f8m8n8p8q8s8t|1j1r22242o739798999p9v|064d083t0e600g5z0m6k0o4x0u720w6j147p1a8o1c841i851k741q8r1s871y9a209b267l|A9cT8t;1|4|163|137|62|j90am|0|1k23375f7n7o87|0z1e1h888q8s9b|066l08600e7p|;1|4|164|138|68|j90am|4h|1k23375f7n7o87|0z1e1h6k888s|076k085g0e6i0g7l|T6k;1|4|164|138|57|j90am|x|1k23375f7n7o87|0z1e1h6k888q8s9b|076k086j0e6l|T6k;1|4|165|138|55|j90am|h|1k23374w8s9b|0z1e1h607o||;1|4|165|138|72|j90am|0|1k23379b|0z1e1h|067o088s0e600g4w|;1|4|166|139|56|j90am|0|1k23374w8s9b|0z1e1h607o|04750a740c6l0i6k0k7p|;1|4|166|139|57|j90am|1|1k23374w6l757p8s9b|0z1e1h60747o|065y086k0e6j|T7p;1|4|166|139|58|j90am|3|1k23374w75888s9b|0z1e1h60|0a740c7p0i6l0q7m|T88T75;1|4|166|139|59|j90am|4x|1k23374w6l758s9a9b|0z1e1h606k|08610e5g0g5h0m4v0o4c|T9bT6kT8sT9a;1|4|167|140|68|j90am|1|1k23374w8s9b|0z1e1h60727o|04750a7p0c610i740k6k0q6j0s6l|T72;1|4|167|140|57|j90am|3l|1k23374w61758s9b|0z1e1h607o7p|066k086l0e7m|T1k;1|4|167|140|58|j90am|1|1k23374w8s9b|0z1e1h607o|04750a7p0c6k0i610k740q4c|T9b;1|4|167|140|59|j90am|x|1k23374w6l8s9b|0z1e1h607o|056l0a6k0c750i5g0k7p0q4v0s4c0y5x|T6l;1|4|168|141|55|j90am|3l|234c8r|7o||T23;1|4|168|141|72|j90am|h|238r||065g084c|T8r;1|4|169|141|56|j90am|3n|234c6k8r|6j98|0e990m8t|T8rT6k;1|4|169|141|57|j90am|4x|234c6j6k8r8t99|5g|0a6i0c5y|T99T6jT8rT8t;1|4|169|142|8|jj00u|2j|1d1w878f8s96|0n2d2o5f73|0m19121v|T8fT2dT1wT1d;1|4|169|142|58|j90am|0|234c8r|5g7o|046k0a7m0c6i0i8p0k990q980s9a0y8o108t|;1|4|169|142|59|j90am|0|234c8r|5g7o|046k0a7m0c990i8t0k5z|;1|4|170|143|68|j90am|0|234c8r|5g|046k0a7m0c8p0i5z0k880q7p|;1|4|170|143|57|j90am|x|234c5e6k888p8r|5g5z7m7o7p|046j0a6i0c5y0i6h0l5e0q600s6l0y4w104b1661|T5e;1|4|170|143|58|j90am|3l|234c5e5h5y6j6k888p8r|5g5z606h6i7m7o7p|046l0a4v0c4w0i5f|T5h;1|4|170|144|59|j90am|3n|234c5y6j6k888p8r|4w5e5g5z6i7m7o7p|0a6h0i6l0k600q610s5h0y4x165i185f|T5eT5y;1|4|170|144|60|j90am|w|234c6j6k888p8r|5g5z6i7m7o7p|055y0a5e0c720i5x0k6h|;1|4|170|144|62|j90am|0|234c6h6j6k72888p8r|5e5g5x5z6i7m7o7p|0671085y|;1|4|170|145|63|j90am|1|234c6j6k72888p8r|5e5g5x5z6g6i7m7o7p|046h0a5y0c7n0i710k73|T6g;1|4|170|145|64|j90am|3|234c6h6j6k72888p8q8r|5e5g5x5z6i7m7o7p|068708860e7n0g7l0m730o5y0u8s129b1a9w|T8pT6iT8q;1|4|170|145|65|j8007|3r|1s416668696r6u6v7x8e8g|53555l5m5o677b7d7e7f|067w088h0e6q0g5n0m650o420u790w52144j1a541c4k1i5q1k6a1q4m1y6b265r|T6r;1|4|170|145|8|j90am|b|234c6h6j6k72888r99|5e5g5x5z6i7m7o7p|068708860e7n0g5y0o9a0w71128s148p1c5w1k731q5c1s5v1y4a|T99T6iT4cT88;1|4|170|146|8|jj00u|q|2n37385f84858f8r97|1h1j1r242o9195|04930a7x0c7b0i8k0k900q9l0s8j0y7z10801681187y1e7g1g7f1m991u9b1w9c228s249d2a9v2c882i8q2k872s86307l3e7k3g6w3o8h3w6v429n|;1|4|170|146|67|j90am|0|234c8r|5g7o|046k0a7m0c8p0i8t0k5z0q9c0s9b0y74106l|;1|4|170|147|71|j90am|1|234c5z6k7p8p8r9b|5g7m7o8t9c|048s0a9x0c9w0i9d0k7n0q73|T7p;1|4|170|147|74|j90am|x|234c8r|5g757o|056k0a6l|T75;1|4|171|147|61|j90am|w|234c8r|5g7o|056k0a6l0c8p0i6j0k880q7n0s7p0y75|;1|4|171|147|57|j90am|1|234c8r|5g7n7o|048p0a6j0c88|T7n;1|4|171|148|58|j90am|5f|234c8p8r|5g7o|0a8t0c6k|T8pT23;1|4|171|148|59|j90am|1|234c8r|7o|048p0a8t0c9c0i6j|T4c;1|4|171|148|60|j90am|41|234c8r|5g7o|046k0a6l0c8p|B61T23;1|4|172|148|69|j90am|2|234c8r|5g7o|046k0a6l0c610i600k750q6j0s740y73107n167p186m1e7q1g761o881u7m1w872271|;1|4|172|149|57|j90am|1|234c616k74757n8r|5g606j6l737o7p|0687087m0e86|T7p;1|4|173|149|70|j90am|w|234c8r|5g7o|046k0a6l0c610i600k750q6j0s740y73107n167p186m1e8s1g871n9c1o5h1u9u|;1|4|173|149|57|j90am|0|234c5h616k6m74757n878r|5g606j737o7p8s9c9u|0499|;1|4|174|150|75|j90am|w|234c8r|5g7o|056k0a6l0c750i740k610q6j0s600y5z105h167m188p|;1|4|174|150|8|jj00u|8|60878f979b|1r233s9195|04930a9n0c9m0i920k9o0q8j0s940y8k109p167x187a1e1x|;1|4|174|151|57|j90am|x|234c5h60616k758r|5g5z6j6l747o9t|067p088t0e990g860m720o8o0u970w9u139t149a|T9t;1|4|174|151|58|j90am|0|234c5h60616k758r|5g5z6j6l747o|068p08860e9c0g7p0m9b0o850u8o0w841283147j1a8n1c7i|A8s;1|4|174|151|59|j90am|1|234c5h60616k758r|5g5z6j6l72747o|068p08850e840g860m7k0o8o0u8n0w981297149t1a9s1c99|T72;1|4|175|151|76|j90am|w|234c8r|5g7o|046k0a6l0c750i740k610q7p0t600y9c108s168t189b1e9x1g9w1m9d1o97|;1|4|175|152|57|j90am|0|234c616k758r|5g6l747o|067p086m0e6j0g600m5z0o5h0u7m|;1|4|175|152|58|j90am|w|233s616k758r|5g6l747o|067p086j0e760h600m9c|;1|4|175|152|59|j9007|5|1t425r6a6v8h|566b6u7e|067f088j0e5q0g6c0m690o57|T6b;1|4|175|152|60|j90am|0|234c616k758r8t|5g6l747o7p|066j08600e5z0g5h|;1|4|176|153|77|j90am|3n|234c758r9d|5g7o|046k0a6l0i740k610q7p0s600y9c108s169b1e8q1g9a1m9u1o991u8t1w86229x|T9d;1|4|176|153|57|j90am|x|234c60616k758r8s|5g6l747o7p9b9c|079b089d0e8q0g860m8p0o870u850w72129x148t1a711c73|T9b;1|4|176|153|58|j90am|4g|234c60616k7586878r8s9d|5g6l747o7p8p8q9b9c|066j08850e8o0g840m8n0o700v720w5z125y146h1a6i1c5c1i5f1k5h1q4t|;1|4|176|153|59|j90am|2|234c60616k7586878r8s9d|5g6l747o7p8p8q9b|065y08850g8t0m6j0o5z0w8o|;1|4|177|154|78|ja09m|3|234c8r9a|5g8s8t959b9u9v9w|046k0a6l0c750i740k610q7p0s60109c1g881w86227n|T9aT9u;1|4|177|154|57|j80bm|2|234c60616k7275878r9a9c|5g6l747o7p8s9b9v|0a8t0c8p0i9w|;1|4|177|154|58|j90am|3k|234c8r|5g7o|046k0a9c0c8s0i9b0k8q0q8t0s890y9d107p1699|B8p;1|4|177|154|59|j80bm|3k|234c8r|5g7o|046k0a6l0c600i610k5f|;1|4|177|155|60|j90am|4j|234c8r|393s4d4w757o|047n0a6l0c600k5f0s4v1074196k1g4b|T23T4c;1|4|177|155|8|jj00u|2j|0r181d1q1z2y8f|1a1t1x1y2a2b2c2e2v2x303h8s9a|0a230c2g0i1r0q5f0s2d0y1f101s161b1e1c1g0s1o1e1u191w0v220w2a1g2c1w2i1v2q2i2s2f2y1u|T1qT8fT18T2cT3hT0r;1|4|178|155|55|j90am|1|234c8r99|||T99T8r;1|4|178|156|72|j90am|1|238r|6k|066l084c0e7o0g99|T6k;1|4|179|156|56|j9007|11|1t428h8z|56697e|046a0a6b0c5r0i5q0k6v0r8z0t6u0y6t107d167f186c1e7g1g6w1m571o7y1u7c1w7x2254|T8zT69;1|4|179|156|57|j90am|3|234c616k6m74757n858r99|5g606j737o7p|0687087m0e860m880o8q0u9c|T99;1|4|180|157|68|j90am|x|234c6m8r99|5g7o|046k0a6l0c610i600k750q6j0s740y73107n167p196m1e8s1g871m9c1o5h|T6m;1|4|180|157|57|j90am|2|234c6k8r99|5g6l7o|0g61|;1|4|180|157|58|j90am|z|234c616k8r8t999b|5g7o|0673089c0e600g750m6j0o740v8s0w5h12871a8q1i7p1k6m1q5e|T8t;1|4|180|157|60|j90am|43|234c616k8r99|5g6l7o858p8s8t|068q089c0e9b0g880m87126014751a6j1c741i9a1k861s7m|T99;1|4|180|158|60|j90am|0|234c616k8r99|5g6l7o|068s089c0e600g880m6j|;1|4|180|158|8|jj00u|q|171h232a5m7a8d9599|1a1d387o8f8r8y9197|069s089r0e9q0g9b0o9c0u8q0w9t1283|;1|4|181|158|61|j90am|w|234c8r99|5g7o|046k0a6l0c750i740k610q7p0s600y9c108s168t18891e9d1g881n8a1o6m1u9b1w8q2272|A7q;1|4|181|159|57|j90am|1|234c60616k758r8s99|5g6l747o7p9c|068t089b0e9x0g9w0m9d|T99;1|4|181|159|58|j90am|3k|234c8r99|5g7o|046k0a6l0c750i740k610q6j0s600y5z105h167m|B8t;1|4|181|159|59|j90am|w|234c8r99|5g7o|056k0a6l0c750i740k610q7p0s8t0y60106m176j185h|;1|4|182|160|55|j90am|1|234c8p8r|5g7o||T8p;1|4|183|160|56|j90am|3|234c616k7p8p8r|5g7o9c|0a6l0i600k750q6j0s74107n186m1e8s1g871o5h2273|T8pT7p;1|4|183|160|57|j90am|x|234c616k74757m8p8r|5g606j6l737o|047n0a7p0c6m0i870l7m0q860s850y8s108q1688185h|T7m;1|4|183|160|58|j8007|11|1s418e8g|557d|047w0a6a0c5q0i5p0k6u0q680s6t0y6s107c167e186b1e7f1g6v1m561o7x1u7b1x692253|T8e;1|4|183|161|59|j90am|1|234c8p8r|5g7o|046k0a6l0c610i8s|T8p;1|4|184|161|68|ja09m|w|234c8p8r|5g7o|046k0a6l0c750i740k610q7p0s600y9c108s168t189b1e9x1g9w1n9d1o95|;1|4|184|161|57|j80bm|4j|234c6i8p8r|5g7o89|046k0a9c0c8s0l880q9d|T8pT6iT89;1|4|184|161|58|j90am|0|234c8p8r|5g7o|046k0a5e0c8s|;1|4|184|162|59|j90am|3|234c8p8r|5g7o|046k0a5e0c6i0i380y8s|T8p;1|4|185|162|55|j90am|41|385f7n8r9a|1h23708p99||T5fT38;1|4|185|163|57|j90am|3k|385f7n8r9a|1h23708p99|064c085g0e370g2n0m2m0o2o0u240w3r1236143s1a3q1c4b|;1|4|185|163|58|j90am|w|385f7n8r9a|1h23708p99|074c084b0e4v0g4u0m4w0o3r0u5g|;1|4|185|163|8|jj00u|p|385f6w8f8h8j8l8r9c|1r3f7a7c7e8d|065w0872|T9c;1|4|185|164|8|jj00u|b|385f6w728f8h8j8l8r9c|1h1r233f4c5w607a7c7e|084b0e4v0g4u0m4w0o3r0u5g0w5z14491a741c4p|T5wT72;1|4|185|164|59|jj00u|h|385f6w8f8h8j8l8r9c|1r3f7a7c7e8d|084b0e4v0g4w0m4u0o4d|T5f;1|4|185|165|60|jj00u|69|385f6w728f8h8j8l8r9c||075w084b0e4v0g4w0m4u0o4d0u4c0w3s124x|T8fT8hT8jT72;1|4|185|165|8|jj00u|61|0x1h1j1k2u4i8f9a|8s||T0xT1hT9aT1jT1kT8s;1|4|185|166|8|jj00u|9|0x1h1j1k2u4i8f8s9a|1f2223242k5f7o97|046k0a6j0c600i5z0k5g0q4w0s740y73107p167n184x1e4c1g891m55|A76T8sT97;1|4|185|166|62|j90am|3l|234c8p8r|5f7o|046k0a6j0c5z|A60T4c;1|4|185|166|63|j90am|3m|234c8p8r|5f7o|046k0a6j0c5z0i600k5y0q6l0s5g0y741061185h|;1|4|185|167|64|j90am|4h|234c5y5z6k8p8r|5f606j7o|066i086h0e6l0g5g0m740o610v6k0w5x|T6k;1|4|185|167|65|j90am|3l|234c5g5z6k8p8r|5f6j7o|065y08600e73|T5zT5g;1|4|185|167|66|j90am|4g|234c8p8r|5f7o|046k0a6j0c600i5z0l5g0q740s4v0y4x104w168t189c1e7m|B4u;1|4|185|168|8|jj00u|p|191j1s1u203s8r|17182u4w738f|0460|;1|4|185|168|67|jj00u|x|191j1s1u203s6k8r|17181q2u4w738f|04600a5z0c6j0i6i0l740q5f|T6k;1|4|185|169|8|jj00u|p|191j1s1u203s8r|17181q2u4w738f|04600a5z0c6j0i6i0k6k0q870s880y8q107n1686187o1e9b1g8s1m7m|;1|4|185|169|71|j90am|0|60879b|233s8m98|0674|;1|4|185|170|74|j90am|j|60879b9u|233s888m98999c|067408730e7o0g6j0m7n0o7m0w9x14861c9w1i6l1k611q8s289a|T99T88;1|4|185|170|79|j90am|0|60879b|233s8m98|0674086j0e8s0g8r0m880o9c0u730w721261145h1a6l1c5g1i7p1k6h|;1|4|185|170|80|j90am|1|60879b|233s8m98|067n|T9b;2|1|1|172|0|j90am|1|3435375f6j8q8s96|1k222j2k|066k|T6j;2|1|2|173|1|j90am|h|3435375f8q8s96|1k222j2k|066i|;2|1|3|173|2|j90am|i|3435374v5f6k8q8s96|1k222j2k|066i0e5e0m5v|;2|1|4|173|3|j90am|j|3435375f8q8s96|1k222j2k|086i0g720m6e|T5f;2|1|5|174|4|j90am|h|3s5g8q8s96|1i24|065z08600e6j0g4u0m5w|T5g;2|1|6|174|5|j90am|1|1j214w8s99|4u||T4wT4u;2|1|7|175|6|j90am|1|1f2223242k5g7l7n7o|0x1h1j1k888p8r|065d|T5g;2|1|8|175|7|j90am|h|1e235g7n7o8487||064t|T5g;2|1|9|175|14|j90am|h|1e235g7n7o8487||064t08370e4v0g4w0m5f0o600u3o|;2|1|10|175|9|j90am|3m|1e235g7n7o8487|1l888s|064t084b0e1k0g240m1j0o1i0w1h120x141g1c2p1k38|;2|1|11|176|10|j90am|0|1h1y748r|23375g|043r|;2|1|12|176|11|j90am|w|1h1y748r|23375g|053r0a3s0c4c0i4b0k3q0q4a0s380y3t103p163918491e5e|;2|1|13|176|12|j90am|3k|1h1y748r|23375g|043r0a360c4v0i5f0k4t0q5e0s4u|;2|1|14|177|13|j90am|0|5e5g8m8s9a|1e22244c|066i086k0e86|;2|1|15|177|15|j90am|0|5e5g8m8s9a|1e22244c|066i084b0e3s0g5w|;2|1|16|178|16|j90am|0|4b5e5g5w8m8s9a|1e22243s4c6i|066k|;2|1|16|178|8|j90am|8|5e5g8m8s9a|1e22244c|066k086i|;2|1|17|178|18|jj00u|0|171d1h1t2l2x3z606y7d7o7u7v7w828t8z95969o|0z15232a2v383x6t7e7x7y8g8p8r919394989c|062h081w|;2|1|18|179|19|jj00u|x|171d1h1t2l2x3z606y7d7o7u7v7w828t8z95969o|0z151b232a2v383x6t7e7x7y8g8p8r919394989c|062h083l0e2e0g2d0m1c0o0s0v1b0w0r122j141e1a31|T1b;2|1|19|180|20|j90am|0|1z22245g8n8q8s|||;2|1|20|180|21|j90am|0|1z22245g8n8q8s||065e085c|;2|1|21|180|22|j90am|0|1z22245g8n8q8s||065d085b|;2|1|22|180|23|j90am|0|1z22245g8n8q8s||065c085a|;2|1|23|181|24|j90am|1|1z22245g8n8q8s||065b085d|T1zT8n;2|1|24|182|25|jj00u|3l|31555f5u6s72878f8g8l8r90979a9b9l9u|1r1x232v3r537o7t8s8y999c9k9v9w|0659085t0e57|T55T5u;2|1|25|182|26|jj00u|3m|3135555f5u6s7274878f8g8l8r90979a9b9l9u|1r1x232v3r537o7t8s8y8z999c9k9v9w|06590e7p0g3q0m36|;2|1|26|183|27|j90am|0|5g8m8r|1i24|069c|;2|1|27|183|28|j90am|1|5g8m8r|1i245z||T5z;2|1|28|184|29|j90am|2|5g8m8r9v|1i249c|089b0e8s0g880m890o7o0u7p0w74149u1c99|;2|1|29|184|30|j90am|0|5g8m8r|1i24|065z085f0e5y0g6l0m5e0o730u4a|;2|1|30|184|31|jj00u|1|1j2o607p87888f98|171d2b52898s8t9b|04300a1w0c33|T1d;2|1|31|185|32|jj00u|1t|1j2o30607p87888f|1d|04980a2h0c310i2i0k3n|T88T7pT30T87T60;2|1|32|185|33|jj00u|2p|30313n8f98|0h0i171j2b2o52607p8788|071v0854|T8fT98T1jT87T2oT60T88T7p;2|1|33|186|34|jj00u|1|181g1s20212m35373g3k3r4b537b80818f8m8n8p8q8r8s90959b9k9l9p|0x171c1h1j1k1q22242g2n383e3s4x5f6t7y83858687888k949a|045d|T1cT2g;2|1|34|186|35|j90am|h|1g20212m35373r4b6j8m8n8p8q8r8s9b|0x1h1j1k22242n383s4x5f83858687889a|045d|T6j;2|1|35|187|36|jj00u|z|181g1s20212m35373g3k3r3x4b535d7b80818f8m8n8p8q8r8s90959b9k9l9p|1c2g4x5f7y83858687888k949o|0a5x0c5w0i5y0k0w0q2y0s2x0y2v102d1630183i1e3l1g441n1y1o321u31|T1cT2g;2|1|36|187|37|jj00u|3|0w181g1s20212m35373g3k3r444b537b80818f8m8n8p8q8r90959b9k9l9p|1q1y30313e6t7y8h8k|048s0a2y0c2x0i2v0k2d0s3i0y3l18321g3x|T0wT1gT21T2mT37T4b;2|1|37|188|38|jj00u|0|2b2e2n2u2v37384i525m747b7p888f8p8r94|17191j1q20232a2o2p3o4b535n5p606u7o|0681|;2|1|38|188|39|jj00u|0|2b2e2n2u2v37384i525m747b7p888f8p8r94|17191j1q20232a2o2p3o4b535n5p606u7o|0681088m0e820g8n0m8j|;2|1|39|189|40|ii00a|5f|2b2e2u2v37384i525m747b7p888f8p8r94|2n6u|087f0e950g8k0m8l0o6v0w9o129814991a6y1c5s|T2uT4iT2bT2vT8fT2eT2nT37T38T74;2|1|40|189|41|jj00u|1v|161g1p1x1y202122292a2b2d2k2w323g3h3i3j4h4i515k5m66696p8f8h8q969a|121i1m2324262y5g6a6t748d|047e0s2j|T5kT6pT8dT16T20T1iT8qT23T24T5gT74;2|1|41|190|42|jj00u|0|161g1i1p1x1y2021222324292a2b2d2j2k2w323g3h3i3j4h4i515g5k5m66696p748d8f8h8q969a|0d0m0u0w0x0y15181f1h1j1k1q1r1s1z2c2g2h2i2x2y2z333n4r52535l5o656a6q6s6t7a878s9b9v|047e0a8l0c950i8k0k940q8j0s930y3r103t168i18921e7x1g7w1m7d|;2|2|41|191|57|j90am|1|5g8q8s96|1i24|065z|T5g;2|2|41|192|58|j90am|h|5g8q8s96|1i244a|065z085f0e5y0g6l0m5e|;2|2|41|192|59|j90am|h|4q5g8q8s96|1i24|065z085f0e5y0g5e0m5x0o4s0u5v|T4q;2|2|41|192|60|j90am|i|5f5g606k8q8s96|1i24|065z0e5y0m730u7l|;2|2|41|192|62|j90am|w|5g8q8s96|1i24|065z085f0e5x0h5y0m6i0o5e0u6h|B4s;2|2|41|193|63|j90am|0|5g8q8s96|1i24|065z085f0e5x0g5e0m5y0o4s0u5v0w4q|;2|2|41|193|64|j90am|h|5g8q8s96|1i24|065z085f0e5x0g6j0m6i0o6k|A5y;2|2|41|193|65|j90am|0|5g8q8s96|1i24|065z085f0e5x0g6j0m6i0o600u730w5y126k|;2|2|41|193|66|j90am|w|5g8q8s96|1i24|075z08600e6j0g6k0m73|;2|2|41|194|67|j90am|h|3s5g8q8s96|1i24|065z08600e6j0g4u0m5w|T3s;2|2|41|194|71|j90am|h|5g8q8s96|1i2472|065z08600e730g6j0m6i0o6k|T72;2|2|41|194|74|j90am|1d|5g8q8s96|1i24|065z09600e730g6k0m71|;2|2|41|194|79|j90am|h|5g8q8s96|1i24|065z08600e730g5y|;2|2|41|195|80|j90am|0|5g8q8s96|1i24|065z08600e730g5y0m6i0o5f0u5x0w6j126k|;2|2|41|195|81|j90am|h|5g8q8s96|1i244v|065z08600e730g5y0m5f0o6j0u6i0w6k125x145e|T4v;2|2|41|195|82|j90am|0|5g8q8s96|1i24|065z08600e730g5y0m710o6j|;2|2|41|195|83|j90am|1d|3s5g8q8s96|1i24|065z095d0e5f0g4w0m5x0o5w0u6h|T3s;2|2|41|196|84|jj00u|g|1h202l8f8s9a|1i2122235g|044v0a4w0c4b0i4c0k3r0q3s0s380y2o|;2|2|41|196|85|jj00u|0|0x1f1g1j1p242u4i6v7k7u8j8k8p8z92999c9t9v9w9x9y|16191h1r2l384s4w717n8183848l8r8s8t94979b9d9s|065308520e5n0g400m55|;2|3|42|197|55|j90am|1|5g8m8r|1i24||T5g;2|3|43|198|56|j90am|h|5g8m8r|1i24|065z085f0e5y0g6l0m5e|;2|3|43|198|57|j90am|h|5f5g6l8m8r|1i245e5y5z|0473|C4a;2|3|43|198|58|j90am|0|5f5g6l8m8r|1i245e5y5z|0674086k0e72|;2|3|43|198|59|j90am|0|5g8m8r|1i24|065z085f0e5y0g5e0m5x0o4s0u5v0w4q|;2|3|43|199|60|j90am|0|5g8m8r|1i24|065z085f0e5y0g600m730o6k0u7l0w8p|;2|3|43|199|62|j90am|1|5f5g606k8m8r|1i245y5z738p||T8p;2|3|44|199|68|j90am|0|5g8m8r|1i24|065z085f0e5x0g5y0m6i0o5e0u6h|;2|3|44|200|86|j90am|0|5e5f5g5y8m8r|1i245z6h6i|0474|;2|3|44|200|58|j90am|0|5e5f5g5y8m8r|1i245x5z6h6i|0674|;2|3|44|200|59|j90am|0|5g8m8r|1i24|065z085f0e5x0g5e0m5y|B5v;2|3|44|200|60|j90am|0|5e5f5g8m8r|1i245x5z|0671088p|;2|3|44|201|62|j90am|0|5g8m8r|1i24|065z085f0e5x0g600m6j0o5e0u700w8p|;2|3|44|201|63|j90am|0|5e5f5g608m8r|1i245x5z6j|068p|;2|3|45|201|61|j90am|0|5g8m8r|1i24|065z085f0e5x0g6j0m6i0o6k|;2|3|45|201|57|j90am|g|5g8m8r|1i24|065z085f0e5x0g6j0m600o5y0u6i0w5e|;2|3|45|202|58|j90am|h|5f5g6j8m8r|1i245x5z6i|04600a730c5y0i6k0k6h0s5e0y71106g1670186f1e8p|T5z;2|3|45|202|59|j90am|h|5g8m8r|1i24|065z08600e6j0g6k0m730o740u7n0w89|;2|3|45|202|60|j90am|0|5g8m8r|1i24|065z08600e6j0g5f0m5x0o5e0u8p|;2|3|45|202|62|j90am|h|5g8m8r|1i24|065z08600e730g6j0m6i0o6k0u72|;2|3|45|203|63|j90am|0|5g608m8r|1i245z6j73|046k0a71|;2|3|45|203|64|j90am|2|5g8m8r|1i245z|08600e730g5y0m6i0o5f0u5x0w6j126k146h1c5e1i711k6g1q701s6f1y8p|;2|3|45|203|65|j90am|w|5g8m8r|1i24|065z08600e730h5y0m5f0o6j0u6i0w6k125x145e1a4v|;2|3|46|204|69|j90am|1|5g8m8r|1i24|065y083s0e6j|T5g;2|3|46|204|57|j90am|0|5g8m8r|1i24|065y086j|;2|3|46|204|58|j90am|0|5g8m8r|1i24|065y086j0e9c0g9b0m8s0o880u890w7o127p|;2|3|46|204|59|j90am|1c|5g8m8r||065y086j0e9c0g8s0m9b0o9a0u9u0w99129t14981c891i9d1k7o|D98;2|3|46|205|60|j90am|h|5g8m8r98|1i24|065y083s0e9c0g8s0m9b0o9a0u9u0w9t1299148q1a9s1c8p1iad|T98;2|3|46|205|62|j90am|0|5g8m8r|1i24|065y085e|;2|3|46|205|63|j90am|h|608m8r|1i24|066i085y0e5x0g6h0m5z0o5e0u6j0w5f126k145g|;2|3|46|206|64|j90am|0|5e5y606h8m8r|1i245x5z6i|0672085f|;2|3|46|206|65|j90am|w|608m8r||076i085y0e5z0g5f0m6j0o5g0u6g|;2|3|46|206|66|j90am|0|5g8m8r||065y085e0e5f0g5z0m4v0o60|;2|3|46|206|67|j90am|g|5g8m8r||065y085e0e5z0g5f0m5x|;2|3|46|207|71|j90am|0|5g8m8r||065y084v|;2|3|46|207|74|j90am|2o|5g8m8r||075y085z|;2|3|46|207|8|j90am|20|5g8m8r||065x087n|;2|3|46|207|57|j90am|1t|5g8m8r|5x|045z0a9c|T5g;2|3|47|208|75|j90am|1|5g8m8p8r|1i24|065x085e0e5d0g4u0m48|T8p;2|3|47|208|57|j90am|0|5e5g8m8r|1i245d5x|045y0a4t0c6h0i6g|;2|3|47|208|58|j90am|2|5g5y6h8m8r|1i24|065x085e0e6j0m6i|;2|3|47|209|59|j90am|0|5g8m8r|1i24|065e084b|;2|3|48|209|55|j90am|h|5g7n8r|233s8m99||;2|3|48|209|57|j90am|2|5g7n8r9b9d|233s8m99|069c0e9v0g8s0m9x0u9w0w5e|;2|3|48|209|58|j90am|0|5g7n8r|233s8m99|066k085z|;2|3|49|210|56|j90am|2|5g7n8r|233s6h718m|067308740g6j0m720o6i0u7o0w75147p1c5e|;2|3|49|210|57|j90am|0|5g7n8r|233s8m99|0673087o0e71|;2|3|49|210|58|j90am|3k|5g7n8r|233s8m99|067308740e6k0g6j0m5z0o720u600w5y125f|;2|3|49|210|59|j90am|3k|5g6j72747n8r|233s5z6k7k8m99|066i08730e600g5y0m6h0o5x|B70;2|3|49|211|60|j90am|0|5g7n8r|8m99|067308740e6k0g6j0m720o7o0u5z0w6l126i1460|;2|3|49|211|62|j90am|w|5g6j747n7o8r|6k72738m99|075z086i0e5y0g6h0m600o71|;2|3|49|211|63|j90am|j|5g6j7n7p8r|233s6k737m7o878s|0a740q6l0y7516881u9c|;2|3|49|212|64|j90am|2|5g6j747n8r|233s6k72|047m0a5z0c6i0k600q6l|;2|3|49|212|65|j90am|0|5g6i6j74757n8r|233s6k72737o8m99|0687087m0e860g710m8s|;2|3|49|212|66|j90am|0|5g6i6j747n8r|233s6k727399|0660085z0e5h0g710m7m0o850u7o0w75|;2|3|49|212|67|j90am|h|5g7n8r|233s8m99|0673087m0e5z0g5f0m5x0o5e0u5y|T3s;2|3|49|213|71|j90am|0|5g7n8r|233s8m99|067308720e6j0g7m0m6i0o5e0u6g|;2|3|49|213|74|j9007|4|567d8h|1t3i8c8z|066t086u0e6a0g690m6s0o680u7e0w6v127y147x1a6b1c6r1i7c1k7b1q7w1s8f1y7f207v266w|;2|3|49|213|79|j90am|0|5e5g6i6j74757n7p8r|233s6h6k7172737o8m99|068808870e6l0g8s0m5h|;2|3|50|214|55|j90am|0|5g8s99|2224||;2|3|51|214|56|j90am|1|5g8s99|22248q|067m089a0e8r0g9b0m880o8t|A8pT8q;2|3|51|214|57|j90am|0|5g8s99|2224|068q089a0e8r0g9c0m880o890u7o0w7p126k|;2|3|51|215|58|j90am|0|5g8s999a9c|2224888q8r|04870a7o|;2|3|51|215|59|j90am|h|5g8s999a9c|2224888q8r|04740a9b0c9v0i9w0k9x0q8p0s980y8o|;2|3|52|215|68|j90am|2|5g8s99|229r9t|068508870e9b0g9c0m980o9s0w9u128p149a1cad1i8n|;2|3|52|215|57|j90am|0|5g878s99|859b|048q|;2|3|52|216|58|j90am|j|5g8s999s|22248p|08870e9b0g9c0m980u9t0w97129a148o1i861k7n1q84|T9sT8p;2|3|52|216|59|j90am|i|5g8s99|2224|068508870e9b0g9c0m980o9s0u9t0w9u128p14ad1a9a1i97|;2|3|52|216|60|j90am|1c|5g878s999c9s9t9uad|2224858p97989a9b|079v088q0e9w0g9x0mah0o9y0u9r|;2|3|52|216|62|j90am|0|5g8s99|2224|068508870e9b0g9c0m980o8o0u8p0w9a1297|;2|3|52|217|63|j90am|1|5g8s99|22249s9t|0685088r0e7n|T9sT9t;2|3|52|217|64|j90am|0|5g8s99|2224|0685088p0e860g8r0m7o|;2|3|52|217|65|j90am|w|5g8s99|2224|0785088p0e860g7n0m83|;2|3|52|217|66|j90am|0|5g8s99|2224|0685088p0e840g86|B87;2|3|52|218|67|j90am|1f|5g8s99|22248q9a9b9u|097n0g88|T99T8qT9bT8s;2|3|52|218|71|j90am|j|5g8s999c|22249a9uad|0c7n0q9s|T99TadT9u;2|3|52|218|74|j90am|i|5g8s99|2224|088n|;2|3|52|218|79|j90am|j|5g8s999b|222485|068o088n0e9a0g8q0m8p0w9u|T9b;2|3|52|219|80|j90am|2|5g8n8q8s99|22858p9a|04860a980c9t0k9u0q8m0s7l0y83|;2|3|53|219|55|j90am|h|5e5g8s99|4c||;2|3|54|219|56|j90am|0|5e5g8s99|224c|067m089a0e8r0g9b0m880o8t|;2|3|55|219|68|j90am|3|5e5g8s999a|22244c6i8q8t9b|086k0m8r127m|T99T9aT8s;2|3|55|220|57|j90am|w|5e5g8s99|22244c|076i085w0e6k|;2|3|56|220|61|j90am|w|5e5g8s99||066i086k0e850h8r0m6g|;2|3|57|220|69|jb08m|z|5e5g6k8s99|22|0b950i870q9c0y981697|T99T8s;2|3|57|220|57|j80bm|0|5e5g6k878s999c|6i859b|0698|;2|3|57|221|58|j90am|2|5e5g6k878s999c|22244c6i859b|0698089s0e9t0g970m8o0o9u0wad|;2|3|57|221|59|j90am|i|5e5g6k878s999c9s|22244c6i85989b9t|04970a9a0c8o0i8p0q860s7j|;2|3|57|221|60|j90am|1|5e5g6k878s999c|22244c6i859b|0698088o0e8p0g9a0m970o8n|T85T6i;2|3|57|222|62|j90am|0|5e5g6k878s999c|22244c6i859b|0698088o0e8p0g970m9s0o9a0u8n0w84129614831a8m|B6g;2|3|57|222|63|j90am|i|5e5g8s99|22244c85|08870e6i0g6k|;2|3|57|222|64|j90am|2|5e5g8s99|22244c|08870e6i0g7l|;2|3|57|222|65|j90am|i|5e5g8s99|224c85|08870e9b0g9c0m98|;2|3|57|223|66|j90am|1|5e5g8s99|22244c85|0671088p0e860g840m8r0o9b0u880w8t127k1483|T85;2|3|57|223|67|ja09m|i|5e5g8s99|22244c85|088n0e9a0g8q0m8p0o9b0u980w9u129t1a8o1c961i831k821q7j1s7i1y6z206y266f2872|;2|3|57|223|71|j90am|w|5e5g8s99|22244c|0785088n0e7n0g8r0m71|;2|3|58|224|55|j90am|0|5g8s9a|1y23||;2|3|58|224|57|j90am|h|5g8s9a|1y23|068t08880e38|;2|3|59|224|55|j90am|1|5e5g8s9a|1j2n4c86||T86;2|3|60|225|56|j90am|0|5e5g8s9a|1j2n4c|066i086k0e8p0g990m8n|;2|3|60|225|57|j90am|0|5e5g8s9a|1j2n4c|066i085w0e6k|;2|3|60|225|58|j90am|0|5e5g8s9a|1j2n4c|066i086k0e8p0g8q0m850o9s0u6g|;2|3|61|225|68|j90am|0|5e5g8s9a|1j2n4c|068t089d0e8p0g8q0m880o890u7l|;2|3|61|226|57|j90am|x|5e5g8s9a9d|1j2n4c8t|079a088r|T9a;2|3|61|226|58|j90am|w|5e5g8s9a|1j2n4c|068t089d0e8p0g990m9c0o9w0u880w9b1386148o1a841c8n1i6k|;2|3|61|226|59|j90am|1|5e5g8s999a9d9w|1j2n4c888p8t9c|048r0a9e0c9x0i6k0k6i0q720s710y7m106j1674187l1e7p|T9w;2|3|61|226|60|j90am|2|5e5g8s9a|1j2n4c7286|068t08890e880g9d0m8r0o9c0w8u|;2|3|61|227|62|j90am|w|5e5g8s9a|1j2n4c|068t08890e880g870m7o0o7p0u8r0w9c127415751a6k1c6l1i861k8q1q851s8o|;2|3|61|227|63|j90am|0|5e5g7p87898s9a9c|1j2n4c7o888r8t|067n08740e860g9b0m730o6k0u84|;2|3|61|227|64|j90am|0|5e5g7p87898s9a9c|1j2n4c7n7o888r8t|04860a750c9d0i7m0k850q5z0s5f0y7l|;2|3|61|228|65|j90am|3|5e5g8s9aag|1j2n4c879d9x|068t089c0e6k0g6i0m880u7o0w7n1c9b1q611s5h1y75|T9aT87;2|3|61|228|66|j90am|2|5e5g8s9a|1j2n4c5z|089c0e6k0g7o0m5h0o4x0u4w0w61125f14601c6j1i6i1k731q5y1s4d1y3s|;2|3|61|228|67|j90am|0|5e5g7o8s9a9c|1j2n4c5h6k8t|04610a600c4x0i5f0k4w0q4v0s4d0y5z103s164b|;2|3|61|228|71|j90am|2|5e5g8s9a|1j2n4c|088r0e7o0g890m7m|;2|3|61|229|74|j90am|0|5e5g8s9a|1j2n4c|068t0888|;2|3|62|229|61|j90am|j|5e5g8s9a|1j2n4c8698|087n0e7m0g730m990o9t0u9u0w9v128q14ae1a9b1k8r|T86;2|3|62|229|57|j90am|0|5e5g737n8s9a9t9vae|1j2n4c7m868q999b|04980a9c|;2|3|62|230|58|j90am|1t|5e5g737n8s9a9t9vae|1j2n4c7m868q9b|04980a9u0c9c|T9t;2|3|62|230|59|j90am|j|5e5g8s9a|1j2n4c8698|087n0e7m0g730m990o9t0u9u0w9v128q14ae1c8r|T86;2|3|62|230|60|j90am|h|5e5g737n8s9a9t9u9vae|1j2n4c7m868q98999bac|069c088r0e9x0g9w0m9d0o8t|Tac;2|3|62|230|62|j90am|0|5e5g737n8r8s9a9t9u9vae|1j2n4c7m868q98999b9c9x|049d0a9w0c8t0i9s0k9y0qag|;2|3|62|231|63|j90am|0|5e5g8s9a|1j2n4c|0686087n0e7m0g730m990o9t0u9u0w9v128q149b1a9s1cae1i8o|;2|3|63|231|55|jc07m|1|5g8l8s9a|235z||T5z;2|3|64|231|56|jc07m|1|5g8l8s9a|86|067k088p0e8r0g9b0m880o8t|T86;2|3|64|232|57|jc07m|w|5g8l8p8s8t9a9b|237k86888r|05730a850c8o|;2|3|64|232|58|jc07m|1d|5g8l8p8s8t9a9b|237k8688|04850a7l0c7m0i720l7n0q730s7o0y74107p165e|;2|3|64|232|59|jc07m|2|5g8l8p8r8s9a|23|06860e880m870o73|;2|3|65|233|68|jc07m|h|5g7n8l8s9a9b|99||T9aT7nT9bT8sT99;2|3|65|233|57|jc07m|z|5g8l8s9a|99ai|0b7n0i8p0q9b|T8lT99T9aT8s;2|3|65|233|58|jc007|5h|597g8e8i8l939m||04910a94|A92T9mT59;2|3|65|234|59|jc07m|3|5g858l8q8s9a|239t|0686087n0e990m8p0u840w7l129u149v|T9t;2|3|65|234|8|jc07m|q|5g8l8s9a9t|23|0686087n0e990m9u0o9v0u8q0wae129b1a981c8r|;2|3|65|234|57|jc07m|w|5g7n8l8s9a9t9u9vae|23868q98999b|069c098r0e870g880m9x0o9w0u9d0w8t127o|;2|3|65|235|58|jc07m|x|5g8l8s9a9v||069s087n0e990g9t0m9u0o8q0v860w8p1298|T9v;2|3|65|235|59|jc07m|x|5g7n898l8s9a9t||048q0b9d0c9s0i9c0k8r0q8t|T89T5g;2|3|65|235|60|jc07m|3n|5g7n8l8s9a9t|99|04980a9b0c8p0i8q0q8r|T5g;2|3|66|236|69|jc07m|2|5g878l8s999a|23|06860e8q0m7n0o8r0u72|B84;2|3|66|236|57|jc07m|1d|5g8l8s9a|237naf|068609870e7m0g8q0m83|T7nTaf;2|3|66|236|58|jc07m|3|5g858l8s8t9a|237l|0686088q0e880m7m0w84|A87T7l;2|3|67|237|70|jc07m|2|5g85868l8s9a|23|068p088q0e7l0m840u7k|;2|3|67|237|57|jc07m|w|5g8l8s9a|23|068p098q0e7l0g860m6z|;2|3|67|237|58|jc07m|0|5g8l8s9a|23|068p088q0e7l0g8o0m840o980u73|;2|3|67|238|59|jc07m|1d|5g8l8s9a|23|068p08990e8o0h980m8n0o9q0u870w881273|;2|3|67|238|60|jc07m|h|5g7l8l8s9a|23|068p|T7l;2|3|67|238|62|jc07m|w|5g8l8s9a|23|068708880e7n0g750m8p0p990u8n|;2|3|67|239|63|jc07m|h|5g8l8s9a|2387|08880e7n0g8p|B7lT87;2|3|67|239|64|jc07m|0|5g8l8s9a|23|068708880e730g85|C7o;2|3|67|239|65|jc07m|j|5g8l8s9a||08850g8t|D8pT8lT9a;2|3|68|240|55|jc07m|h|1i6k818q8s95|242n5g93||;2|3|69|240|56|jc07m|2|1i6k818q8s95979b9d|242n5g93|06830e9c0m8t0u6j|;2|3|69|240|57|jc07m|w|1i6k818q8s95979b|242n5g838t939c|05880a5e|;2|3|69|241|58|jc07m|w|1i6k818q8s95|242n5g93|069708830e9u0g9w0m9p0o9o0u8m0w8l129q14941a9s1d991i9t1k8j1q9b1s8r|;2|3|70|241|55|jc07m|0|5g8187959b|1h243s93||;2|3|71|241|56|jc07m|0|5g8187959b|1h3s|068308970e5z|;2|3|71|242|57|jc07m|h|5g8187959b|1h243s93|068308970e5z0g600m6j0o6k0u5f0w731272144v1a4w1c4u1i741k7n1q5x1s751y4x|;2|3|71|242|58|jc07m|j|5g8187959b|1h6y83|066j08970e6k0g5z0m720o7o0w5x1270145v|T6y;2|3|71|242|59|jc07m|43|5g8187959b|1h5z70|08600e6j0g5f0o5e0w84126k|B5xT5zT87T9b;2|3|72|243|55|jc07m|g|385g838q8s97|21238195||;2|3|73|243|56|jc07m|w|385g838q8s97|21238195|065z085f0e5y0g5e0m5x0p6l0u5d|;2|3|73|243|57|jc07m|1|3s5g838q8s97|1i248195|065z085f0e5y0g6l0m5e|T3s;2|3|74|244|68|jc07m|1|385g73838q8s97|8195|065y086j0e6i|T73;2|3|74|244|57|jc07m|g|385g838q8s97|21238195|065y085e0e5f0g4v0m5z0o600u730w4u125w146k1a7l|;2|3|74|244|58|jc07m|0|1i1x245g828q8s96|||;2|3|74|245|59|ja09m|w|60879b|233s9598|067n08860e6j0h5z0m6i0o5y0u6h|;2|3|74|245|60|ja09m|1|60879b|233s709598|067n087m0e730g860m720o5y|T70;2|3|74|245|62|j80bm|x|60879b|233s8898|067n087o0e740g730m7m0o720v880x7p127l14891a711c5y|T88;2|3|74|245|63|j80bm|1f|60879b|233s7298|067n097o0e740g7p0m860o8r0w75|;3|0|0|2|87|jj00u|0|375f7d888h8r8y959b9w|181k1q1y21527b979u9v||A81B83;3|0|0|3|88|jj00u|0|375f7d888h8r8y959b9w|181k1q1y21527b979u9v|049s0a9r0c980i8o0k990q82|;3|0|0|4|89|jj00u|0|375f7d888h8r8y959b9w|181k1q1y21527b979u9v|04990a9t0c980i9s0k9q0q9r0s84|A83;3|0|0|5|90|jj00u|0|375f7d888h8r8y959b9w|181k1q1y21527b979u9v|04820a8p|;3|0|0|6|91|jj00u|1|375f7d888h8r8y959b9w|181k1q1y21527b979u9v|04830a8m0c7h0i8l0k94|T7dT8h;3|0|0|7|92|jj00u|0|375f7d888h8r8y959b9w|181k1q1y21527b979u9v|04830a8p0c850i8o0k840q9q0s9p0y9s103n|;3|0|0|8|93|jj00u|0|21232n2o37393s4b4d4w5g5m66676z747b7j7p84858687888f8p8r8y|161y363q3r4i535f5n7i8183898n8o8q8s8t9194999a9b9j||;3|0|0|9|94|jj00u|3k|21232n2o37393s4b4d4w5g5m66676z747b7j7p84858687888f8p8r8y|161y363q3r4i535f5n7i8183898n8o8q8s8t9194999a9b9j|042j0a2i0c320i310k1z0q1e0s3l0y30103k162z183m1e3j|B4n;3|0|0|10|95|jj00u|1|21232n2o37393s4b4d4w5g5m66676z747b7j7p84858687888f8p8r8y|161y363q3r4i535f5n7i8183898n8o8q8s8t9194999a9b9j|041w0a320c300i460k440q4p0s4o0y5t1058166e181r|T1y;3|0|0|11|96|jj00u|0|0n191c384w6j737n828f8h8s8y969d9r9x|161e1k1r222v5m70727a848d8q989b9c|068l088m0e8j|;3|0|0|12|97|jj00u|0|0n191c384w6j737n828f8h8m8s8y969d9r9x|161e1k1r222v5m70727a848d8j8l8q989b9c|047d0a6w|;3|0|0|13|98|jj00u|3k|0n191c384w6j737n828f8h8m8s8y969d9r9x|161e1k1r222v5m70727a848d8j8l8q989b9c|047f0a7y0c7b0i6r0k6s0q7c0s7d0y7v107x|A6q;3|0|0|14|99|jj00u|0|0n191c384w6j737n828f8h8m8s8y969d9r9x|161e1k1r222v5m70727a848d8j8l8q989b9c|047f0a7g0c800i7z0k6w0q7h0s810y7e106v167x186y|;3|0|0|15|100|jj00u|0|171a1c1q1x2v3z8f8l|181i1s242d2f5g8r98||;3|0|0|16|101|jj00u|0|171a1c1q1x2v3z8f8l|181i1s242d2f5g8r98|04300a420c440i56|;3|0|0|17|102|jj00u|0|171a1c1q1x2v3z8f8l|181i1s242d2f5g8r98|04420a3j0c4o0i3l0k1g|;3|0|0|18|103|jj00u|0|171a1c1j1q1x2o2v3z5f|181s2d2f6k6q8f8q8s95|04300a420c440i560k58|;3|0|0|19|104|jj00u|0|0f0o0y10181c1h1j1r1v2124252c2w3e3z4c5254738283878g8j8s8z979d9r9x|0n0w0x1a1f1i1l1q222a2b2k2m2o2v373f3g5z667j7k7u848p8x989a9c9w||;3|0|0|20|105|jj00u|0|0f0o0y10181c1h1j1r1v2124252c2w3e3z4c5254738283878g8j8s8z979d9r9x|0n0w0x1a1f1i1l1q222a2b2k2m2o2v373f3g5z667j7k7u848p8x989a9c9w|066k08740e6l0g750m4a|;3|0|0|21|106|jj00u|0|0f0o0y10181c1h1j1r1v2124252c2w3e3z4c5254738283878g8j8s8z979d9r9x|0n0w0x1a1f1i1l1q222a2b2k2m2o2v373f3g5z667j7k7u848p8x989a9c9w|067o087n0e890g8t0m6k|;3|0|0|22|107|jj00u|0|0f0o0y10181c1h1j1r1v2124252c2w3e3z4c5254738283878g8j8s8z979d9r9x|0n0w0x1a1f1i1l1q222a2b2k2m2o2v373f3g5z667j7k7u848p8x989a9c9w|067o08740e750g6l0m89|;3|0|0|23|108|jj00u|0|0m0n151d1f1q1r1z232o2u2v3637393s4d4x5253545g5h616568696k6q6w7a7u888f8h8p8r8y95|0o1617191g1h1j1k1s1t2g2x3f3r3y404c4u5n5z60676j6l6r6t6u7b7m7o7p7v8d8e|068g088z0e900g8x0m9j|;3|0|0|24|109|jj00u|3k|0m0n151d1f1q1r1z232o2u2v3637393s4d4x5253545g5h616568696k6q6w7a7u888f8h8p8r8x8y8z95|0o1617191g1h1j1k1s1t2g2x3f3r3y404c4u5n5z60676j6l6r6t6u7b7m7o7p7v8d8e8g909j|049k0a910c9l0i8i|B7x;3|0|0|25|110|jj00u|1|0m0n151d1f1q1r1z232o2u2v3637393s4d4x5253545g5h616568696k6q6w7a7u888f8h8p8r8x8y8z95|0o1617191g1h1j1k1s1t2g2x3f3r3y404c4u5n5z60676j6l6r6t6u7b7m7o7p7v8d8e8g909j|04910a9l0c7w0i9k0k7x0q9h0s7t0y9i108c1692187z|T9j;3|0|0|26|111|jj00u|0|0m0n151d1f1q1r1z232o2u2v3637393s4d4x5253545g5h616568696k6q6w7a7u888f8h8p8r8x8y8z95|0o1617191g1h1j1k1s1t2g2x3f3r3y404c4u5n5z60676j6l6r6t6u7b7m7o7p7v8d8e8g909j|04910a7w0c9l|;3|0|0|27|112|jj00u|0|0z191h1s1t1x7a888f8y9b|17181k1q232u388j91969j||;3|0|0|28|113|jj00u|0|0z191h1s1t1x7a888f8y9b|17181k1q232u388j91969j|042l0a4v|;3|0|0|29|114|jj00u|3k|0z191h1s1t1x7a888f8y9b|17181k1q232u388j91969j|04980a1f0c1z0i1e0k1y0q1g0s200y0x|A2l;3|0|0|30|115|jj00u|0|0z191h1s1t1x7a888f8y9b|17181k1q232u388j91969j|044c0a100c2l|;3|0|0|31|116|jj00u|0|16171s5f7u8r8z95|0l151c1j1q2o2v52||;3|0|0|32|117|jj00u|w|16171s5f7u8r8z95|0l151c1j1q2o2v52|048p0a190c1t0i1a0k2x0r300s410y3z|;3|0|0|33|118|jj00u|0|16171s5f7u8r8z95|0l151c1j1q2o2v52|041a0a2g0c2e|;3|0|0|34|119|jj00u|0|171d1i1r1v1x212223252b2c2i2w2y323h6s7b7d7n7u7v7w88898f8l8p8r8s|16191e1h1q1y202a2h2l2v34383f3g5f67686r7a7o8t919c9d9u||;3|0|0|35|120|jj00u|0|171d1i1r1v1x212223252b2c2i2w2y323h6s7b7d7n7u7v7w88898f8l8p8r8s|16191e1h1q1y202a2h2l2v34383f3g5f67686r7a7o8t919c9d9j9u|04930a8y|;3|0|0|36|121|jj00u|0|171d1i1r1v1x212223252b2c2i2w2y323h6s7b7d7n7u7v7w88898f8l8p8r8s|16191e1h1q1y202a2h2l2v34383f3g5f67686r7a7o8t919c9d9j9u|049m0a9l0c930i8y|;3|0|0|37|122|jj00u|1|171d1i1r1v1x212223252b2c2i2w2y323h6s7b7d7n7u7v7w88898f8l8p8r8s|16191e1h1q1y202a2h2l2v34383f3g5f67686r7a7o8t919c9d9i9j9u|049n0a8y0c9k0i900k8z|T9i;3|0|0|38|123|jj00u|0|171d1i1r1v1x212223252b2c2i2w2y323h6s7b7d7n7u7v7w88898f8l8p8r8s|16191e1h1q1y202a2h2l2v34383f3g5f67686r7a7o8t919c9d9j9u|049n0a9m0c9k0i900k9i|C94B9o;3|0|0|39|124|jj00u|0|191k242n3r4w6j7o7u8t8z|0y101j1r212v368p8r949c|040n|;3|0|0|40|125|jj00u|0|0n191k242n3r4w6j7o7u8t8z|0y101j1r212v368p8r949c|0616081c|;3|0|0|41|126|jj00u|0|0n191k242n3r4w6j7o7u8t8z|0y101j1r212v368p8r949c|061b08160e180g0o0m1t|;3|0|0|42|127|jj00u|0|0m111a1j1k1m1p1q1w2225292b2g2n2q2s2u2v30373839444b7a8z|0o0y1e1i1r1s212d2f2l2t3e3i3q3r3s3x3z4m8s||;3|0|0|43|128|jj00u|3k|0m111a1j1k1m1p1q1w2225292b2g2n2q2s2u2v30373839444b7a8z|0o0y1e1i1r1s212d2f2l2t3e3i3q3r3s3x3z4m8s|06950858|;3|0|0|44|129|jj00u|0|0m111a1j1k1m1p1q1w2225292b2g2n2q2s2u2v30373839444b7a8z|0o0y1e1i1r1s212d2f2l2t3e3i3q3r3s3x3z4m8s|0658084p0e5u0g4s0m3o0o5b0u6g0w49123p145y1a6i1c6j1i721k5z1q8j|;3|0|0|45|130|jj00u|1|0m111a1j1k1m1p1q1w2225292b2g2n2q2s2u2v3037383944494b4p4s5b7a8z|0o0y1e1i1r1s212d2f2l2t3e3i3o3p3q3r3s3x3z4m585u6g8s|04950a5d0c4a0i5f|T6g;3|0|0|46|131|jj00u|1|1d1i20667u818q8z959c|1b1k1q1s2o52546k889j|04900a9k0c8y0i91|T9j;3|0|0|47|132|jj00u|0|1d1i20667u818q8y8z90959c|1b1k1q1s2o52546k88919j9k|048h0a920c8i0i93|;3|0|0|48|133|jj00u|w|1d1i20667u818q8y8z90959c|1b1k1q1s2o52546k88919j9k|05930a920c9n0i7y|;3|0|0|49|134|jj00u|0|1d1i20667u818q8y8z90959c|1b1k1q1s2o52546k88919j9k|04920a8h0c9m0i9l0k7d0q8i0s7f|;3|0|0|50|135|jj00u|3k|2n383r8f8m8s|1h1j1q242o|067o|;3|0|0|51|136|jj00u|1|2n383r8f8m8s|1h1j1q242o7o|048q0a60|T7o;3|0|0|52|137|jj00u|0|2n383r8f8m8s|1h1j1q242o7o|04600a8r0c9b0i9c0k9d0q9w0s870y8q1088169x|;3|0|0|53|138|jj00u|0|2n383r8f8m8s|1h1j1q242o7o|04870a7n0c600i860k8q0q8p0s850y7m108o1699189a1e9c1g9t1m8t1o6l1u751w1s|;3|0|0|54|139|jj00u|1|2n383r8f8m8s|1h1j1q242o7o|04870a5f0c7n|T7o;3|0|0|55|140|jj00u|0|16171c1s2g728f8h8m8q8s9a|151e1q23292v375g5n749b|0694|;3|0|0|56|141|jj00u|0|16171c1s2g728f8h8m8q8s9a|151e1q23292v375g5n74949b|04920a80|;3|0|0|57|142|jj00u|x|16171c1s2g728f8h8m8q8s9a|151e1q23292v375g5n74949b|05960a80|T9aT9b;3|0|0|58|143|jj00u|0|16171c1s2g728f8h8m8q8s969a|151e1q23292v375g5n7480949b|069c08890e8t0g880m9x0o8u0u9e|;3|0|0|59|144|jj00u|0|16171c1s2g728f8h8m8q8s9a|151e1q23292v375g5n74949b|048j0a9l0c9k0i970k960q9q0s9p0y9c1089169s18aa1e9r1g951m9u1o9v1u9w1w9t22af24992a8n2cad|;3|0|0|60|145|jj00u|0|16171c1s2g728f8h8j8m8q8s9a|151e1q23292v375g5n74949b9l|049k0a900c910i9j0k9m0qa40s8z0y8y108e168x188d1e9h1g8g|;3|0|0|61|146|jj00u|0|0y10181b1c1j212e5m5o5q6d6u7a7b7i7v8f8m8s8z929a9k9m|1k1q1w1x242b2n3k4i4k4w5s6c6w737u7x80868e8j8y939i9j||;3|0|0|62|147|jj00u|0|0y10181b1c1j212e5m5o5q6d6u7a7b7i7v8f8m8s8z929a9k9m|1k1q1w1x242b2n3k4i4k4w5s6c6w737u7x80868e8j8y939i9j|044o0a6x0c6y0i6e0k5t0q590s5u0y6f|;3|0|0|63|148|jj00u|0|0y10181b1c1j212e5m5o5q6d6u7a7b7i7v8f8m8s8z929a9k9m|1k1q1w1x242b2n3k4i4k4w5s6c6w737u7x80868e8j8y939i9j|04440a450c4p0i4o0k43|;3|0|0|64|149|jj00u|0|0y10181b1c1j212e5m5o5q6d6u7a7b7i7v8f8m8s8z929a9k9m|1k1q1w1x242b2n3k4i4k4w5s6c6w737u7x80868e8j8y939i9j|04440a2y0c3l0i300k5a0q570s42|;3|0|0|65|150|jj00u|0|0n181j1r1t2b2n2v393f3y3z696s6t7b878e8g8s8z9a9b|0m16171c1f1q2a2u3e3s3t525g5o686q6r7u8p8q929599||;3|0|0|66|151|jj00u|0|0n181j1r1t2b2n2v393f3y3z696s6t7b878e8g8s8z9a9b|0m16171c1f1q2a2u3e3s3t525g5o686q6r7u8p8q929599|047a0a790c7v0i7t0k650q5l|;3|0|0|67|152|jj00u|w|0n181j1r1t2b2n2v393f3y3z696s6t7b878e8g8s8z9a9b|0m16171c1f1q2a2u3e3s3t525g5o686q6r7u8p8q929599|04790a6p0d530i5n0k51|;3|0|0|68|153|jj00u|0|0n181j1r1t2b2n2v393f3y3z696s6t797b878e8g8s8z9a9b|0m16171c1f1q2a2u3e3s3t525g5o686p6q6r7u8p8q929599|04530a4i0c3x0i4j0k540q5p0s5q0y55104k|;3|0|0|69|154|jj00u|0|1e242i3m3s7n86898f8q8s9b|1c1i1q1s2g36878r979a9c9u9waf||;3|0|0|70|155|jj00u|0|1e242i3m3s7n86898f8q8s9b|1c1i1q1s2g36878r979a9c9u9waf|041j0a220c2n0i2m0k4b0q4a0s4u0y49|;3|0|0|71|156|jj00u|1|1e242i3m3s7n86898f8q8s9b|1c1i1q1s2g36878r979a9c9u9waf|044a0a1k0c1l0i100k220q250s2o0y21102m162p18391e111g2l|T36;3|0|0|72|157|jj00u|1|1e242i3m3s4a7n86898f8q8s9b|1c1i1q1s2g36878r979a9c9u9waf|063808390e3r0g4c0m4b0o4v0u4u|T4a;3|0|0|73|158|jj00u|0|1e242i393m3s4a4c4v7n86898f8q8s9b|1c1i1q1s2g36383r4b4u878r979a9c9u9waf|04490a4w0c5f0i3t0k4d0q2p0s3u0y2o|;3|0|0|74|159|jj00u|0|1e242i393m3s3u494a4c4d4v5f7n86898f8q8s9b|1c1i1q1s2g2o2p36383r4b4u4w878r979a9c9u9waf|04250a2q0c230i220k2n0q370s2m0y2l1035|;3|0|0|75|160|jj00u|0|191c2g4v546067737b7n888f8h8m8s8y969b9w|171e1q22242d2i5m5y667a7m7u878d989a9v|067j|;3|0|0|76|161|jj00u|0|191c2g4v546067737b7n888f8h8m8s8y969b9w|171e1q22242d2i5m5y667a7j7m7u878d989a9v|047i0a6y0c7h0i6z|B84;3|0|0|77|162|jj00u|0|191c2g4v546067737b7n888f8h8m8s8y969b9w|171e1q22242d2i5m5y667a7j7m7u878d989a9v|047i0a6y0c830i7h0k820q6x|;3|0|0|78|163|jj00u|0|191c2g4v546067737b7n888f8h8m8s8y969b9w|171e1q22242d2i5m5y667a7j7m7u878d989a9v|048o0a85|;3|0|0|79|164|jj00u|0|191c2g4v546067737b7n888f8h8m8s8y969b9w|171e1q22242d2i5m5y667a7j7m7u878d989a9v|04830a7k0c7i0i6y0k840q8r0s9c0y7l107h|;3|0|0|80|165|jj00u|0|191c2g4v546067737b7n888f8h8m8s8y969b9w|171e1q22242d2i5m5y667a7j7m7u878d989a9v|04830a7i0c840i7k0k85|A7l;3|0|0|81|166|jj00u|0|0n0z181r1t2b2j2m343536384q4s4u6f6h72747u8q8r8t8z959c9d|0m1016171a1j1q1v1y1z22232k2l2o2u394w5u5v5w5x5y60888s9b|045f0a5z|;3|0|0|82|167|jj00u|0|0n0z181r1t2b2j2m343536384q4s4u5f6f6h72747u8q8r8t8z959c9d|0m1016171a1j1q1v1y1z22232k2l2o2u394w5u5v5w5x5y5z60888s9b|045g0a5h0c3t0i4d|;3|0|0|83|168|jj00u|0|0n0z181r1t2b2j2m343536384q4s4u5f6f6h72747u8q8r8t8z959c9d|0m1016171a1j1q1v1y1z22232k2l2o2u394w5u5v5w5x5y5z60888s9b|043t0a3s0c5g0i5h0k4c0q370s4x|;3|0|0|84|169|jj00u|0|0n0z181r1t2b2j2m343536383t4q4s4u5f5g6f6h72747u8q8r8t8z959c9d|0m1016171a1j1q1v1y1z22232k2l2o2u393s4w5h5u5v5w5x5y5z60888s9b|044c0a4d0c3r0i3u0k4v0q4x|;3|0|0|85|170|jj00u|0|0o181g1l1y242c2d2p374v7b7c8f8h9699|171j1k1q222b2l2w3p5n6r7a7o7y939c|068d|;3|0|0|86|171|jj00u|0|0o181g1l1y242c2d2p374v7b7c8f8h9699|171j1k1q222b2l2w3p5n6r7a7o7y8d939c|047u0a7t0c6q0i790k670q6s0s680y6t105m168y|;3|0|0|87|172|jj00u|0|0o181g1l1y242c2d2p374v7b7c8f8h9699|171j1k1q222b2l2w3p5n6r7a7o7y8d939c|047u0a7t0c6q0i790k7e0q670s7z|;3|0|0|88|173|jj00u|w|0o181g1l1y242c2d2p374v6q7b7c7u8f8h9699|171j1k1q222b2l2w3p5n6r797a7o7t7y8d939c|057e0a7f0c670i6s0k680q6t0s660y7d108y|;3|0|0|89|174|jj00u|0|171a1q5m7u878p8z9093959a9b9u9waf|1c1k212u4i7k7o8183888r979c9j9x|044c|;3|0|0|90|175|jj00u|0|171a1q4c5m7u878p8z9093959a9b9u9waf|1c1k212u4i7k7o8183888r979c9j9x|06380860|;3|0|0|91|176|jj00u|0|171a1q4c5m7u878p8z9093959a9b9u9waf|1c1k212u4i7k7o8183888r979c9j9x|063s083t0e380g390m2p0o4x0u5g0w4a125h|;3|0|0|92|177|jj00u|0|171a1q393t4a4c4x5m7u878p8z9093959a9b9u9waf|1c1k212p2u383s4i5g5h7k7o8183888r979c9j9x|045f0a4v0c4w0i4u0k5z0q6k0s6j0y60104t164b183r1e5e1g3q1m4y1o4d1u491w3p222n24482a5d2c5c2i5x|;3|0|0|93|178|jj00u|0|171a1q3t4c5m7u878p8z9093959a9b9u9waf|1c1k212u3s4i7k7o8183888r979c9j9x|063908380e3r0g2p0m4d0o3a0u4w0w24121j141l|;3|0|0|94|179|jj00u|0|171p1q1s25384w7u7z85888q8r8z93999c9d9t|1a1d1k21232a2b7w8o8p8s91989a9b9s9u9w|067a|;3|0|0|95|180|jj00u|0|171p1q1s25384w7u7z85888q8r8z93999c9d9t|1a1d1k21232a2b7a7w8o8p8s91989a9b9s9u9w|04790a7t0c8d0i7v0k8e0q6p0s7s0y6r|;3|0|0|96|181|jj00u|4h|171p1q1s25384w7u7z85888q8r8z93999c9d9t|1a1d1k21232a2b7a7w8o8p8s91989a9b9s9u9w|047b0a7v0c6q0i8e0k790q7t0t7a0y8f|T7a;3|0|0|97|182|jj00u|3k|171p1q1s25384w7u7z85888q8r8z93999c9d9t|1a1d1k21232a2b7a7w8o8p8s91989a9b9s9u9w|047v0a7b0c7c0i7x0k6s0q7t0s8d0y79108f165m187e|;3|0|0|98|183|jj00u|0|171p1q1s25384w7u7z85888q8r8z93999c9d9t|1a1d1k21232a2b7a7w8o8p8s91989a9b9s9u9w|047v0a7c0c7b0i6s0k66|;3|0|0|99|184|jj00u|0|1q292a2t3e3f3g3h5l5m5n676q748n8s8z92|18232b2u2v2x3d3y4h4k65666r7b7m7u9a|062d|;3|0|0|100|185|jj00u|3k|1q292a2t3e3f3g3h5l5m5n676q748n8s8z92|18232b2d2u2v2x3d3y4h4k65666r7b7m7u9a|040n0a55|;3|0|0|101|186|jj00u|0|1q292a2t3e3f3g3h5l5m5n676q748n8s8z92|18232b2d2u2v2x3d3y4h4k65666r7b7m7u9a|044l0a550c4j0i4m0k410q54|;3|0|0|102|187|jj00u|0|1q292a2t3e3f3g3h5l5m5n676q748n8s8z92|18232b2d2u2v2x3d3y4h4k65666r7b7m7u9a|044j0a3z0c400i530k4l0q540s3c0y3x1052164i185q|;3|0|0|103|188|jj00u|0|1q292a2t3c3e3f3g3h404l525l5m5n5q676q748n8s8z92|18232b2d2u2v2x3d3x3y3z4h4i4k535465666r7b7m7u9a|0669085p0e6p0g550m0m0o1r0u1s0w0l1215140n1a0k1c171i0o1k031q021s511y3w2001|;3|0|0|104|189|jj00u|x|01030l0n171q1r292a2t3c3e3f3g3h404l5152555l5m5n5p5q676q748n8s8z92|020k0m0o15181s232b2d2u2v2x3d3w3x3y3z4h4i4k53546566696p6r7b7m7u9a|0616081p0e000g1o0m2s0o5o0u040x01|T01;3|0|0|105|190|jj00u|0|191j1w222425677d8h8q8s8z95|1r1y202n2o2v3r52607b7u8x||;3|0|0|106|191|jj00u|0|191j1w222425677d8h8q8s8z95|1r1y202n2o2v3r52607b7u8x|0618080o0e0n0g0p|;3|0|0|107|192|jj00u|0|191j1w222425677d8h8q8s8z95|1r1y202n2o2v3r52607b7u8x|061b081v0e1c0g1a0m1x0o2d0u0n|;3|0|0|108|193|jj00u|0|191j1w222425677d8h8q8s8z95|1r1y202n2o2v3r52607b7u8x|061b081c0e1v0g2f0m0s0o0t0u0r|;4|0|0|110|194|jj00u|0|2k2n2o5z818f8n8o8p8q8t9b9c9d|1g1i1q2425898r8s949798999a|064v084t|B5x;4|0|0|111|195|jj00u|0|2k2n2o4t5z818f8n8o8p8q8t9b9c9d|1g1i1q24254v898r8s949798999a|065e08730e5d0g4r|;4|0|0|112|196|jj00u|0|2k2n2o4t5z818f8n8o8p8q8t9b9c9d|1g1i1q24254v898r8s949798999a|0660086k0e6j0g5g0m610o5f0u74|;4|0|0|113|197|jj00u|0|2k2n2o4t5z6k818f8n8o8p8q8t9b9c9d|1g1i1q24254v606j898r8s949798999a|045y0a740c6l0i750k610q5g0s730y6i106h1672187n1e71|;4|0|0|114|198|jj00u|0|1j213s727m7n7o7u8o8z98999a9c9v9w|1q2m2o4b4w737l83858p8q8r8s93969b||;4|0|0|115|199|jj00u|0|1j213s727m7n7o7u8o8z98999a9c9v9w|1q2m2o4b4w737l83858p8q8r8s93969b|0460|;4|0|0|116|200|jj00u|1|1j213s727m7n7o7u8o8z98999a9c9v9w|1q2m2o4b4w737l83858p8q8r8s93969b|045g0a5f0c5z0i5e0k610q4x0s5y0y5d106g|B6zT3s;4|0|0|117|201|jj00u|0|1j213s5g727m7n7o7u8o8z98999a9c9v9w|1q2m2o4b4w5f737l83858p8q8r8s93969b|045z0a600c5h0i610k4x|;4|0|0|118|202|jj00u|0|0y191h1j1q1r232l2o2p2v2w597b7d7o8e8f8l8m8n8o8r90949699|0x1f1i2a2u37383f3z4w666k798h8j8k9195979p9q9r|061g08220e0r|;4|0|0|119|203|jj00u|0|0y191h1j1q1r22232l2o2p2v2w597b7d7o8e8f8l8m8n8o8r90949699|0r0x1f1g2a2u37383f3z4w666k798h8j8k9195979p9q9r|041d0a0t|A1c;4|0|0|120|204|jj00u|0|0y191h1j1q1r22232l2o2p2v2w597b7d7o8e8f8l8m8n8o8r90949699|0r0x1f1g2a2u37383f3z4w666k798h8j8k9195979p9q9r|041e0a0u0c0t0i1d0k1y0q0s0s0v0y09100w|;4|0|0|121|205|jj00u|0|0y191h1j1q1r22232l2o2p2v2w597b7d7o8e8f8l8m8n8o8r90949699|0r0x1f1g2a2u37383f3z4w666k798h8j8k9195979p9q9r|041e0a1d0c0t0i0s0k0u0q1y0s1z0y1x1020|;4|0|0|122|206|jj00u|0|101a1e1g1j1k1z24394v7e7u888f8i8m8r8z939a|0z1i1q1s2021232n3r4c525h6q747c818g8h91959698|047g0a7h0c6x0i6w|;4|0|0|123|207|jj00u|0|101a1e1g1j1k1z24394v6x7e7g7u888f8i8m8r8z939a|0z1i1q1s2021232n3r4c525h6q6w747c7h818g8h91959698|04800a8l0c6c0i6v0k6u0q6b0s6a0y5r|;4|0|0|124|208|jj00u|0|101a1e1g1j1k1z24394v6x7e7g7u888f8i8m8r8z939a|0z1i1q1s2021232n3r4c525h6q6w747c7h818g8h91959698|046s0a7b0c7d0i7w0k800q8l0s6c|;4|0|0|125|209|jj00u|0|101a1e1g1j1k1z24394v6x7e7g7u888f8i8m8r8z939a|0z1i1q1s2021232n3r4c525h6q6w747c7h818g8h91959698|046s0a6r0c7b0i6t0k6c0q6v0s6u0y6b1068|;4|0|0|126|210|jj00u|0|10191g1j1k1l1x242o5f8o8p8q8r8s8z9092|0z111i1r232c537u8g8h91999a9b9c9l|062e081v0e30|;4|0|0|127|211|jj00u|0|10191g1j1k1l1v1x242o5f8o8p8q8r8s8z9092|0z111i1r232c2e30537u8g8h91999a9b9c9l|04160a1q0c170i5t|;4|0|0|128|212|jj00u|0|10191g1j1k1l1v1x242o5f8o8p8q8r8s8z9092|0z111i1r232c2e30537u8g8h91999a9b9c9l|04520a5m0c4i0i5n0k2u|A29;4|0|0|129|213|jj00u|0|10191g1j1k1l1v1x242o5f8o8p8q8r8s8z9092|0z111i1r232c2e30537u8g8h91999a9b9c9l|04520a4i0c5m0i4j0k7t0q8d0s790y8e106r|;4|0|0|130|214|jj00u|0|10191g1j1k1l1v1x242o525f5m8o8p8q8r8s8z9092|0z111i1r232c2e304i4j537u8g8h91999a9b9c9l|047t0a790c8d0i7a0k9h|;4|0|0|131|215|jj00u|0|0v111a1d1e1j1k1m1z22252m2n3738394b527v7y7z8l8z9799|0y171f1g1i1y2123242a2i2l2o2p3q3r3s3t7f7h7n838r|068e088y|;4|0|0|132|216|jj00u|0|0v111a1d1e1j1k1m1z22252m2n3738394b527v7y7z8l8y8z9799|0y171f1g1i1y2123242a2i2l2o2p3q3r3s3t7f7h7n838e8r|063y0854|A66B5n;4|0|0|133|217|jj00u|0|0v111a1d1e1j1k1m1z22252m2n3738394b527v7y7z8l8y8z9799|0y171f1g1i1y2123242a2i2l2o2p3q3r3s3t7f7h7n838e8r|065n08530e5p0g5o0m680o540u7e0w7d126t147c1a66|;4|0|0|134|218|jj00u|0|0v111a1d1e1j1k1m1z22252m2n3738394b527v7y7z8l8y8z9799|0y171f1g1i1y2123242a2i2l2o2p3q3r3s3t7f7h7n838e8r|065n085m0e6r0g670m680o660u6t|;4|0|0|135|219|jj00u|0|0l1617181p1r23282c2d2v2w3e3f3h3i4344528f|1q1s1t1u292a2b2e2t2u2x2y3d3j3k3x45889b||;4|0|0|136|220|jj00u|0|0l1617181p1r23282c2d2v2w3e3f3h3i4344528f|1q1s1t1u292a2b2e2t2u2x2y3d3j3k3x45889b|063z084m0e530g5n0m54|;4|0|0|137|221|jj00u|0|0l1617181p1r23282c2d2v2w3e3f3h3i4344528f|1q1s1t1u292a2b2e2t2u2x2y3d3j3k3x45889b|064j08530e4k0g4m0m540o5o|;4|0|0|138|222|jj00u|0|0l1617181p1r23282c2d2v2w3e3f3h3i4344528f|1q1s1t1u292a2b2e2t2u2x2y3d3j3k3x45889b|0653085n0e540g5m0m3z0o4m0u5o|;4|0|0|139|223|jj00u|3k|0l1617181p1r23282c2d2v2w3e3f3h3i4344528f|1q1s1t1u292a2b2e2t2u2x2y3d3j3k3x45889b|0653084i0e3y0g3z0m4j|B5mA40;4|0|0|140|224|jj00u|0|0l1617181p1r23282c2d2v2w3e3f3h3i4344528f|1q1s1t1u292a2b2e2t2u2x2y3d3j3k3x4553889b|044j0a4i0c5m0i3z0k4k0q40|;4|0|0|141|225|jj00u|0|0v0w1011191b1c1e1g1k2122232o35364c4s4u4v5y8f8h8l8r8y|0x0z1f1h1i1j1l1r1w2024252i2k2p383n4d4q4w5g5m5u607a8d||;4|0|0|142|226|jj00u|0|0v0w1011191b1c1e1g1k2122232o35364c4s4u4v5y8f8h8l8r8y|0x0z1f1h1i1j1l1r1w2024252i2k2p383n4d4q4w5g5m5u607a8d|04160a1q0c170i1s|;4|0|0|143|227|jj00u|0|0v0w1011191b1c1e1g1k2122232o35364c4s4u4v5y8f8h8l8r8y|0x0z1f1h1i1j1l1r1w2024252i2k2p383n4d4q4w5g5m5u607a8d|042u0a1t|;4|0|0|144|228|jj00u|0|0v0w1011191b1c1e1g1k2122232o35364c4s4u4v5y8f8h8l8r8y|0x0z1f1h1i1j1l1r1w2024252i2k2p383n4d4q4w5g5m5u607a8d|041q0a2a0c2b0i2v0k2c0q1p0s160y15102u162918171e3f1g671m661o7b1u7u1w8p|;4|0|0|145|229|jj00u|0|0v0w1011191b1c1e1g1k2122232o35364c4s4u4v5y8f8h8l8r8y|0x0z1f1h1i1j1l1r1w2024252i2k2p383n4d4q4w5g5m5u607a8d|041q0a170c160i2b0k2a0q2v0s3d|;4|0|0|146|230|jj00u|0|0v0w1011191b1c1e1g1k2122232o35364c4s4u4v5y8f8h8l8r8y|0x0z1f1h1i1j1l1r1w2024252i2k2p383n4d4q4w5g5m5u607a8d|041q0a160c2a0i170k2b|B1s;4|0|0|147|231|jj00u|0|191d1r1s1t1v1w2j2z5f8f8h8q8s8y96|0p0r1617181b1f1q21232b2x425m7a8d||;4|0|0|148|232|jj00u|0|191d1r1s1t1v1w2j2z5f8f8h8q8s8y96|0p0r1617181b1f1q21232b2x425m7a8d|04440a56|;4|0|0|149|233|jj00u|0|191d1r1s1t1v1w2j2z5f8f8h8q8s8y96|0p0r1617181b1f1q21232b2x425m7a8d|04530a520c3z0i5p0k410q3h0s4m0y4l10551640184k|;4|0|0|150|234|jj00u|z|191d1r1s1t1v1w2j2z3z4k4m53555f8f8h8q8s8y96|0p0r1617181b1f1q21232b2x3h40424l525m5p7a8d|1e561g411m4n1p4l1u571w3i2243244i|T4l;4|0|0|151|235|jj00u|w|191d1r1s1t1v1w2j2z3z535f8f8h8q8s8y96|0p0r1617181b1f1q21232b2x42525m5p7a8d|05410a4l0c3h0i3i0k2y0q2w0s3f|A2v;4|0|0|152|236|jj00u|0|191d1r1s1t1v1w2j2z5f8f8h8q8s8y96|0p0r1617181b1f1q21232b2x425m7a8d|04530a5n0c55|;4|0|0|153|237|jj00u|0|0z1b1q1r21232o2p3960737n88898g8h8t9195969c9w|0x1d1f2u37383t4i4w7a7m878e8q8r8s8z90979b9d9x|041y0a1x|;4|0|0|154|238|jj00u|0|0z1b1q1r1y21232o2p3960737n88898g8h8t9195969c9w|0x1d1f1x2u37383t4i4w7a7m878e8q8r8s8z90979b9d9x|041g0a1z0c0w0i20|;4|0|0|155|239|jj00u|0|0z1b1q1r1y21232o2p3960737n88898g8h8t9195969c9w|0x1d1f1x2u37383t4i4w7a7m878e8q8r8s8z90979b9d9x|042f0a0r0c0s0i1v|;4|0|0|156|240|jj00u|0|0z1b1q1r1y21232o2p3960737n88898g8h8t9195969c9w|0x1d1f1x2u37383t4i4w7a7m878e8q8r8s8z90979b9d9x|040s0a0t0c2f|;4|0|0|157|241|jj00u|0|1d1g202324292a2o2w3n3s4c5g6p6q6r7b7n7t7u8e8x8z|0s171h1j1k1q1s1v222n364b797a7c7v8f8y909a9c9i|063z0840|;4|0|0|158|242|jj00u|0|1d1g202324292a2o2w3n3s404c5g6p6q6r7b7n7t7u8e8x8z|0s171h1j1k1q1s1v222n363z4b797a7c7v8f8y909a9c9i|064k08410e3f0g2c0m530o1t0u190w56|;4|0|0|159|243|jj00u|w|1d1g202324292a2o2w3n3s404c5g6p6q6r7b7n7t7u8e8x8z|0s171h1j1k1q1s1v222n363z4b797a7c7v8f8y909a9c9i|063g083h0e3f0g2v0m2x0o410v4j|;4|0|0|160|244|jj00u|1|1d1g202324292a2o2w3n3s404c5g6p6q6r7b7n7t7u8e8x8z|0s171h1j1k1q1s1v222n363z4b797a7c7v8f8y909a9c9i|063g083f0e3h0g4k0m2v0o3e0u2b|T3z;4|0|0|161|245|jj00u|0|1b1j1l1q1z21243t4d4w4x5h6j6k73797u7y8d8s8y92959m9o9u9va7a8|18252n2o4b4c4u4v5g6h747l7n7o7t808e8f8g9394999a9n9p9q9t|068x087s0e9i|;4|0|0|162|246|jj00u|0|1b1j1l1q1z21243t4d4w4x5h6j6k73797s7u7y8d8s8y92959m9o9u9va7a8|18252n2o4b4c4u4v5g6h747l7n7o808e8f8g8x9394999a9i9n9p9q9t|041s0a7c|;4|0|0|163|247|jj00u|0|1b1j1l1q1z21243t4d4w4x5h6j6k73797s7u7y8d8s8y92959m9o9u9va7a8|18252n2o4b4c4u4v5g6h747l7n7o808e8f8g8x9394999a9i9n9p9q9t|047w0a7v0c7b0i7x0k8k|A7c;4|0|0|164|248|jj00u|2|1b1j1l1q1z21243t4d4w4x5h6j6k73797b7s7u7w7y8d8k8s8y92959m9o9u9va7a8|18252n2o4b4c4u4v5g6h747l7n7o7v7x808e8f8g8x9394999a9i9n9p9q9t|0q8j0s7z0y8l108i1696187d1e7c1g6s|;4|0|0|165|249|jj00u|1|1j1y2o3r727374758588898f8p8r8s9a9u|191q2k2m6j7n7o7p86878q8t9b9c9e9x|042d0a320c3p0i1x|T1y;4|0|0|166|250|jj00u|0|1j1y2d2o3p3r727374758588898f8p8r8s9a9u|191q1x2k2m326j7n7o7p86878q8t9b9c9e9x|041d0a1w0c2i0i310k1c0q1v|;4|0|0|167|251|jj00u|3k|1j1y2d2o3p3r727374758588898f8p8r8s9a9u|191q1x2k2m326j7n7o7p86878q8t9b9c9e9x|04180a1s0c1t0i170k0o0q1a0s2h0y2i101d161w181b|A1u;4|0|0|168|252|jj00u|0|0o181j1t1y2d2o3p3r727374758588898f8p8r8s9a9u|17191q1s1x2k2m326j7n7o7p86878q8t9b9c9e9x|060p082c0e1r0g2h0m2i0o1a0u0q0w1w121d140r|;4|0|0|169|253|jj00u|0|1j1y2d2o3p3r727374758588898f8p8r8s9a9u|191q1x2k2m326j7n7o7p86878q8t9b9c9e9x|04180a1e0c1a|;4|0|0|170|254|jj00u|0|16171h1j1s1v242o7u81898q8r8t8z959b9c9x|151q292n37383f5f5m7o888s979a9d9e9v9wah|04990a9u|;4|0|0|171|255|jj00u|0|16171h1j1s1v242o7u81898q8r8t8z95999b9c9x|151q292n37383f5f5m7o888s979a9d9e9u9v9wah|047m0a6j|;4|0|0|172|256|jj00u|0|16171h1j1s1v242o7u81898q8r8t8z95999b9c9x|151q292n37383f5f5m7o888s979a9d9e9u9v9wah|04740a730c6j0i7p0k72|;4|0|0|173|257|jj00u|w|16171h1j1s1v242o7u81898q8r8t8z95999b9c9x|151q292n37383f5f5m7o888s979a9d9e9u9v9wah|05740a7p0c72|;4|0|0|174|258|jj00u|w|181g202k2o347n8f8s9a9b|1j1q212l353p5g8o8q9499|052v0a1s0c1r0i2b0k170q2c0s2a0y2u1029|;4|0|0|175|259|jj00u|3k|17181g1r20292a2k2o2v347n8f8s9a9b|1j1q1s212b2c2l2u353p5g8o8q9499|063f081u0e2w0g1p|;4|0|0|176|260|jj00u|0|17181g1r20292a2k2o2v347n8f8s9a9b|1j1q1s212b2c2l2u353p5g8o8q9499|0619081p0e0n0g160m2e0o3f0u1c|;4|0|0|177|261|jj00u|0|17181g1p1r20292a2k2o2v347n8f8s9a9b|191j1q1s212b2c2l2u353p5g8o8q9499|060n080o0e0p0g0m0m2e0o3f0u1d|;4|0|0|178|262|jj00u|3k|17181g1r20292a2k2o2v347n8f8s9a9b|1j1q1s212b2c2l2u353p5g8o8q9499|0619080p0e1a0g0q0m1b|;4|0|0|179|263|jj00u|0|151g1i2a2v8y9b|1f202488|041z0a1e|;4|0|0|180|264|jj00u|0|151g1i1z2a2v8y9b|171e1f1t20243z88|04210a2k0c360i0w0k1h0q3s|;4|0|0|181|265|jj00u|0|151g1i1z2a2v8y9b|171e1f1t20243z88|042k0a210c2o0i2l0k230q1h0s1k|;4|0|0|182|266|jj00u|0|151g1i1z2a2v8y9b|171e1f1t20243z88|042o0a2n0c230i380k2p0q39|;4|0|0|183|267|jj00u|4h|151g1i1z232a2o2p2v8y9b|171e1f1t20242n38393z88|042k0a210c220i370k250q1k0s1l0y2l102m163518361e3q1g3p1m1h1o341u0w1w0x231g244a2a3r2c0y2i102k112q0h2s0f2y0g300z360d38123e493g3o|B32T1g;4|0|0|184|268|jj00u|0|151g1i1z2a2v8y9b|171e1f1t20243z88|042o0a230c2k0i210k220q2l0s2m0y35102n|;4|0|0|185|269|jj00u|0|181g1k1w242n2p374a4b4u4w4x8f|0y1q22232l2o4c4d4v5f5g5h9c||;4|0|0|186|270|jj00u|3k|181g1k1w242n2p374a4b4u4w4x8f|0y1q22232l2o4c4d4v5f5g5h9c|061z081f0e1y0g1e0m1x0o1d0u2g0w1v|;4|0|0|187|271|jj00u|0|181g1k1w242n2p374a4b4u4w4x8f|0y1q22232l2o4c4d4v5f5g5h9c|061f080v0e200g1e0m1z|;4|0|0|188|272|jj00u|3k|181g1k1w242n2p374a4b4u4w4x8f|0y1q22232l2o4c4d4v5f5g5h9c|061f08200e0w|B0uA0v;4|0|0|189|273|jj00u|0|0z1r1u232b2d373g4k5f6q737u8z92|0o161h1q1x2y303e4i5n8n8q949c|062a|;4|0|0|190|274|jj00u|0|0z1r1u232b2d373g4k5f6q737u8z92|0o161h1q1x2a2y303e4i5n8n8q949c|04420a1b|;4|0|0|191|275|jj00u|3m|0z1r1u232b2d373g4k5f6q737u8z92|0o161h1q1x2a2y303e4i5n8n8q949c|041y0a1e0c1f0i1z0k2i0q0v0s1d0y1g100u181c|;4|0|0|192|276|jj00u|0|0z1r1u232b2d373g4k5f6q737u8z92|0o161h1q1x2a2y303e4i5n8n8q949c|041y0a1d0c1f|A1b;4|0|0|193|277|jj00u|0|0y1k1r1s21242e2k2v2y30383f40414k545o6k6l73898e8f8h8l8p8r8z959i|0p16171u1v1z2023292l2m3e3z424j4m535f5n5q6i6j6r6t747a8d8x8y9h|067o087n|;4|0|0|194|278|jj00u|0|0y1k1r1s21242e2k2v2y30383f40414k545o6k6l737n898e8f8h8l8p8r8z959i|0p16171u1v1z2023292l2m3e3z424j4m535f5n5q6i6j6r6t747a7o8d8x8y9h|068808870e8s0g9c0m8t0o9d0u600w7p|;4|0|0|195|279|jj00u|0|0y1k1r1s21242e2k2v2y30383f40414k545o6k6l737n898e8f8h8l8p8r8z959i|0p16171u1v1z2023292l2m3e3z424j4m535f5n5q6i6j6r6t747a7o8d8x8y9h|068708880e860g8q0m7m|;4|0|0|196|280|jj00u|0|0y1k1r1s21242e2k2v2y30383f40414k545o6k6l737n898e8f8h8l8p8r8z959i|0p16171u1v1z2023292l2m3e3z424j4m535f5n5q6i6j6r6t747a7o8d8x8y9h|068708860e880g710m8s|;4|0|0|197|281|jj00u|3k|161g1h1i1j1k1l1w1x1y20242j3133353e3o46484i4k4u4v4w545d5m5n666k8d8e8m8o8s8t8z999b9e9j9u9v9w9x|0o1c1d1e1f1s1v1z212223252a2k2l2m2o3436373n3z4a4b4t555o5q67696q6r7m7o7u818488898q8r91949a9k|042b0a2u0c2v0i3f|A1q;4|0|0|198|282|jj00u|0|161g1h1i1j1k1l1w1x1y20242b2j2v3133353e3o46484i4k4u4v4w545d5m5n666k8d8e8m8o8s8t8z999b9e9j9u9v9w9x|0o1c1d1e1f1s1v1z212223252a2k2l2m2o2u3436373f3n3z4a4b4t555o5q67696q6r7m7o7u818488898q8r91949a9k|041q0a3y0c3d0i3x0k290q410s4l0y4m104h163c182t1e65|;4|0|0|199|283|jj00u|0|161g1h1i1j1k1l1w1x1y20242b2j2v3133353e3o46484i4k4u4v4w545d5m5n666k8d8e8m8o8s8t8z999b9e9j9u9v9w9x|0o1c1d1e1f1s1v1z212223252a2k2l2m2o2u3436373f3n3z4a4b4t555o5q67696q6r7m7o7u818488898q8r91949a9k|04290a3y0c3d0i3x0k2t0q410s4l0y4m104h163w186p1e791g6o|;4|0|0|200|284|jj00u|0|161g1h1i1j1k1l1w1x1y20242b2j2v3133353e3o46484i4k4u4v4w545d5m5n666k8d8e8m8o8s8t8z999b9e9j9u9v9w9x|0o1c1d1e1f1s1v1z212223252a2k2l2m2o2u3436373f3n3z4a4b4t555o5q67696q6r7m7o7u818488898q8r91949a9k|04290a3d0c3y0i1r0k2t0q1q0s1p|;4|0|0|201|285|jj00u|1|181f1s22242c2e2w30313i5g678h8z95|171d1q1u1v2b2h2i2v323f7b7u8x9c||T3i;4|0|0|202|286|jj00u|0|181f1s22242c2e2w30313i5g678h8z95|171d1q1u1v2b2h2i2v323f7b7u8x9c|06460820|;4|0|0|203|287|jj00u|0|181f1s22242c2e2w30313i5g678h8z95|171d1q1u1v2b2h2i2v323f7b7u8x9c|06970820|;4|0|0|204|288|jj00u|0|181f1s22242c2e2w30313i5g678h8z95|171d1q1u1v2b2h2i2v323f7b7u8x9c|061h08210e1g0g200m0v|;4|0|0|205|289|jj00u|3k|181f1s22242c2e2w30313i5g678h8z95|171d1h1q1u1v2b2h2i2v323f7b7u8x9c|04200a0v0c0u0i0w0k1e0q210s2l0y2k100t161j|;4|0|0|206|290|jj00u|2|0u181e1f1s2022242c2e2l2w30313i5g678h8z95|0v0w171d1h1q1u1v212b2h2i2k2v323f7b7u8x9c|041i0a0y0c0z0i0t|;4|0|0|207|291|jj00u|0|1d1s1t1u1v2h3y406r6t7u8l8p8r8z9c|1617191a1b1f22242u5n5p5r607o8t|0642|;4|0|0|208|292|jj00u|0|1d1s1t1u1v2h3y406r6t7u8l8p8r8z9c|1617191a1b1f22242u425n5p5r607o8t|042w0a6w|;4|0|0|209|293|jj00u|0|1d1s1t1u1v2h3y406r6t7u8l8p8r8z9c|1617191a1b1f22242u425n5p5r607o8t|042a0a290c180i0o0k0n0q0m0s2b0y2t1054165o180p1e031g1c1m0q1o6a1u5q1w6w|;4|0|0|210|294|jj00u|0|181d1s1t1u1v2a2h3y406r6t7u8l8p8r8z9c|0o1617191a1b1f2224292u425n5p5r607o8t|040n0a0p0c1q0i1p0k2v0q2t0s54|B15;4|0|0|211|295|jj00u|0|1d1s1t1u1v2h3y406r6t7u8l8p8r8z9c|1617191a1b1f22242u425n5p5r607o8t|042a0a2b0c1r0i1q0k290q2t0s2v0y2c102w162d182y|;4|0|0|212|296|jj00u|0|1d1r1s1t1u1v2a2h3y406r6t7u8l8p8r8z9c|1617191a1b1f1q22242b2u425n5p5r607o8t|04290a3f0c2t0i3z0k4j|;4|0|0|213|297|jj00u|0|0q0r151617181g1r232c2e2f2g2v2w2x313i41878z|1a1b1c1q1s1t292a2b2d2y2z303h3y40434k7b8r8s|043g0a4m|;4|0|0|214|298|jj00u|0|0q0r151617181g1r232c2e2f2g2v2w2x313g3i41878z|1a1b1c1q1s1t292a2b2d2y2z303y40434k4m7b8r8s|044l0a550c3j0i3k0k440q3l0s4n0y2u1042163f|;4|0|0|215|299|jj00u|0|0q0r151617181g1r232c2e2f2g2v2w2x313g3i41878z|1a1b1c1q1s1t292a2b2d2y2z303y40434k4m7b8r8s|043e0a3d0c4l0i550k3z0q4j0s4i0y3f|;4|0|0|216|300|jj00u|3n|0q0r151617181g1r232c2e2f2g2v2w2x313e3g3i414i4l878z|1a1b1c1q1s1t292a2b2d2y2z303d3f3y40434j4k4m557b8r8s|04190a1u0c3z0i3x0k540s3j0y3k165318561e5p1g441m3l1o4n|T3f;4|0|0|217|301|jj00u|0|0m16181j1r2o3y4i5g5m60666k6q6r6t737c7d7n7v8485868e8f8o8q8z90979b9r|151c1q2a3f3z4j535n5z676h6j6s747b7e7o7t7u7w7x7z87888g8i8n8p919698999d9q|04710a70|;4|0|0|218|302|jj00u|0|0m16181j1r2o3y4i5g5m60666k6q6r6t71737c7d7n7v8485868e8f8o8q8z90979b9r|151c1q2a3f3z4j535n5z676h6j6s70747b7e7o7t7u7w7x7z87888g8i8n8p919698999d9q|048m0a830c7j0i820k7k0q6g|;4|0|0|219|303|jj00u|0|0m16181j1r2o3y4i5g5m60666k6q6r6t71737c7d7n7v8485868e8f8o8q8z90979b9r|151c1q2a3f3z4j535n5z676h6j6s70747b7e7o7t7u7w7x7z87888g8i8n8p919698999d9q|046g0a5w0c6f0i720k7m0q7l0s8m0y831082167j186z1e7i1g7k|;4|0|0|220|304|jj00u|0|0m16181j1r2o3y4i5g5m60666k6q6r6t71737c7d7n7v8485868e8f8o8q8z90979b9r|151c1q2a3f3z4j535n5z676h6j6s70747b7e7o7t7u7w7x7z87888g8i8n8p919698999d9q|046g0a6f0c5w0i720k7m0q7l0s8m0y83107j1682186z|;4|0|0|221|305|jj00u|0|18191a1d2a2b3z4i4v527o858f8h8q8r8s9698999b|16171g1r1s1t23384l535l5m7a8p8t9a9c9d9u9v|063e|;4|0|0|222|306|jj00u|0|18191a1d2a2b3z4i4v527o858f8h8q8r8s9698999b|16171g1r1s1t23383e4l535l5m7a8p8t9a9c9d9u9v|043f0a3d0c1p0i3w0k3h0q1u|A2w;4|0|0|223|307|jj00u|0|18191a1d2a2b3f3z4i4v527o858f8h8q8r8s9698999b|16171g1r1s1t23383d3e4l535l5m7a8p8t9a9c9d9u9v|04510a290c1p0i2u0k280q2t0s1q0y2v102c162w182d1e1u|;4|0|0|224|308|jj00u|0|18191a1d2a2b3z4i4v527o858f8h8q8r8s9698999b|16171g1r1s1t23383e4l535l5m7a8p8t9a9c9d9u9v|042w0a1u0c1v0i2f0k1w0q3f0s3g0y40104k164118541e5n1g4j1m5q1o3x1u3d1w2t2251244h2a2y|;4|0|0|225|309|jj00u|0|18191a1d1v1w2a2b2t2w3g3x3z4h4i4j4k4v52547o858f8h8q8r8s9698999b|16171g1r1s1t1u232f2y383d3e3f40414l51535l5m5n5q7a8p8t9a9c9d9u9v|045o0a680c690i5p0k3c0q6s0s7u|;4|0|0|226|310|jj00u|1|18191a1d2a2b2w3z4i4v527o858f8h8q8r8s9698999b|16171g1r1s1t1u23383e4l535l5m7a8p8t9a9c9d9u9v|04410a1b0c0r0i1v0k1c0q42|T1u;4|0|0|227|311|jj00u|0|0o0t0u1017181d1g1j1q1r1w23242c2d2o2p2t2u2v3g3h4j525m7a7b7v84858n9a9u|0m0n0z1116191b1e1k1m1p1x2528292a2b2e2g2q2w39404i537u878e8m8o8s8z919b|060g082h|;4|0|0|228|312|jj00u|0|0o0t0u17181d1g1j1q1r1w23242c2d2h2o2p2t2u2v3g3h4j525m7a7b7v84858n9a9u|0g0m0n0z1116191b1e1k1m1p1x2528292a2b2e2g2q2w39404i537u878e8m8o8s8z919b|061y08300e2f0g2i0m1c0o1z|;4|0|0|229|313|jj00u|3|0o0t0u17181d1g1j1q1r1w23242c2d2h2o2p2t2u2v3g3h4j525m7a7b7v84858n9a9u|0g0m0n0z1116191b1e1k1m1p1x2528292a2b2e2g2q2w39404i537u878e8m8o8s8z919b|0631081y0e2i0m3k|T1x;4|0|0|230|314|jj00u|0|0o0t0u17181d1g1j1q1r1w1x1y23242c2d2h2o2p2t2u2v3g3h4j525m7a7b7v84858n9a9u|0g0m0n0z1116191b1e1k1m1p2528292a2b2e2g2i2q2w3139404i537u878e8m8o8s8z919b|063z084k0e4l0g540m41|;4|0|0|231|315|jj00u|0|1e21232a2u3j3z4o4t4u5n5s6h6w6z7071727h7i7l7m7v7w86878d8e8f8s8y909c9g9h|181p1q2b343l3q484s5c6e6f6g6u6y7c7j7k858g8h8i8l8m8o8q8x8z9b9i9j9ka1|069w|;4|0|0|232|316|jj00u|0|1e21232a2u3j3z4o4t4u5n5s6h6w6z7071727h7i7l7m7v7w86878d8e8f8s8y909c9g9h|181p1q2b343l3q484s5c6e6f6g6u6y7c7j7k858g8h8i8l8m8o8q8x8z9b9i9j9k9wa1|044w0a9x|;4|0|0|233|317|jj00u|0|1e21232a2u3j3z4o4t4u5n5s6h6w6z7071727h7i7l7m7v7w86878d8e8f8s8y909c9g9h|181p1q2b343l3q484s5c6e6f6g6u6y7c7j7k858g8h8i8l8m8o8q8x8z9b9i9j9k9wa1|049x0a3s0c9a0i99|;4|0|0|234|318|jj00u|0|1e21232a2u3j3z4o4t4u5n5s6h6w6z7071727h7i7l7m7v7w86878d8e8f8s8y909c9g9h|181p1q2b343l3q484s5c6e6f6g6u6y7c7j7k858g8h8i8l8m8o8q8x8z9b9i9j9k9wa1|049a0a9v0c8r0i8p0k9x0q9u0s4w|;4|0|0|235|319|jj00u|3k|1e21232a2u3j3z4o4t4u5n5s6h6w6z7071727h7i7l7m7v7w86878d8e8f8s8y909c9g9h|181p1q2b343l3q484s5c6e6f6g6u6y7c7j7k858g8h8i8l8m8o8q8x8z9b9i9j9k9wa1|049a0a9u0c990i8p0k8r0q9v0s83|;4|0|0|236|320|jj00u|0|1e21232a2u3j3z4o4t4u5n5s6h6w6z7071727h7i7l7m7v7w86878d8e8f8s8y909c9g9h|181p1q2b343l3q484s5c6e6f6g6u6y7c7j7k858g8h8i8l8m8o8q8x8z9b9i9j9ka1|063s0899|B9x;4|0|0|237|321|jj00u|0|0m0n0o17191c1j1p1q1t1u1v292f2o3f3g3h3y4i535n678h8z95|060p0r16181a1b1e1h1r1s1w2a2b2t2v2w2x3e525m666r7b7u8r8x|062y|;4|0|0|238|322|jj00u|0|0m0n0o17191c1j1p1q1t1u1v292f2o3f3g3h3y4i535n678h8z95|060p0r16181a1b1e1h1r1s1w2a2b2t2v2w2x2y3e525m666r7b7u8r8x|041x0a0s0c2g0i3i|;4|0|0|239|323|jj00u|0|0m0n0o17191c1j1p1q1t1u1v292f2o3f3g3h3y4i535n678h8z95|060p0r16181a1b1e1h1r1s1w2a2b2t2v2w2x2y3e525m666r7b7u8r8x|042z0a3i0c0s0i080k090q1d|;4|0|0|240|324|jj00u|0|0m0n0o17191c1j1p1q1t1u1v292f2o3f3g3h3y4i535n678h8z95|060p0r16181a1b1e1h1r1s1w2a2b2t2v2w2x2y3e525m666r7b7u8r8x|040s0a1d0c080i0t0k1x0q2g0s2z|;4|0|0|241|325|jj00u|0|0n171j1o1r28292a2l2n2v3e3y4i4u4w51525m5q6s6t6u747b7c7o7x8d8e8g8h8i8j8p8q8s8y8z93979b9c9d9w|0l0m1416191e1h1p1q1s2b2c3g3i4j535l5n5y6065686q6r7a7e7n7p7u7v7w87888r8t8x9192959a9h9l9n|0690|;4|0|0|242|326|jj00u|0|0n171j1o1r28292a2l2n2v3e3y4i4u4w51525m5q6s6t6u747b7c7o7x8d8e8g8h8i8j8p8q8s8y8z93979b9c9d9w|0l0m1416191e1h1p1q1s2b2c3g3i4j535l5n5y6065686q6r7a7e7n7p7u7v7w87888r8t8x909192959a9h9l9n|049i0a8f0ca10i960k8n0q81|;4|0|0|243|327|jj00u|0|0n171j1o1r28292a2l2n2v3e3y4i4u4w51525m5q6s6t6u747b7c7o7x8d8e8g8h8i8j8p8q8s8y8z93979b9c9d9w|0l0m1416191e1h1p1q1s2b2c3g3i4j535l5n5y6065686q6r7a7e7n7p7u7v7w87888r8t8x909192959a9h9l9n|04a40a9o0c8f0i9j0k9i0qa20sa3|;4|0|0|244|328|jj00u|0|0n171j1o1r28292a2l2n2v3e3y4i4u4w51525m5q6s6t6u747b7c7o7x8d8e8g8h8i8j8p8q8s8y8z93979b9c9d9w|0l0m1416191e1h1p1q1s2b2c3g3i4j535l5n5y6065686q6r7a7e7n7p7u7v7w87888r8t8x909192959a9h9l9n|04a40a8f0ca60i9j0k9i0qa50sa30y9o109q1681187g1e7h1g6w|;4|0|0|245|329|jj00u|0|0n0q0s0y1011171b1c1d1e1i1l1r1x1z23242a2b2n2v2w373g3r3s3z4b4h4j4v5f60686l7b7c7n7o7v878f8j8m9396|080m0r0t0u16191f1h1k1m1q1y2125292i2o2p2u35383d3e3f3m3t4c4w5g5h617d7e7i7k7w88898o8r8y9192979b9j|042h0a31|;4|0|0|246|330|jj00u|0|0n0q0s0y1011171b1c1d1e1i1l1r1x1z23242a2b2h2n2v2w373g3r3s3z4b4h4j4v5f60686l7b7c7n7o7v878f8j8m9396|080m0r0t0u16191f1h1k1m1q1y2125292i2o2p2u3135383d3e3f3m3t4c4w5g5h617d7e7i7k7w88898o8r8y9192979b9j|040v0a1g0c0b|;4|0|0|247|331|jj00u|3|0n0q0s0y1011171b1c1d1e1i1l1r1x1z23242a2b2h2n2v2w373g3r3s3z4b4h4j4v5f60686l7b7c7n7o7v878f8j8m9396|080m0r0t0u16191f1h1k1m1q1y2125292i2o2p2u3135383d3e3f3m3t4c4w5g5h617d7e7i7k7w88898o8r8y9192979b9j|0a320c1g0i0v0k2l0q2m0s2k0y361022182j|T31;4|0|0|248|332|jj00u|1|0n0q0s0y1011171b1c1d1e1g1i1l1r1x1z23242a2b2h2j2l2n2v2w373g3r3s3z4b4h4j4v5f60686l7b7c7n7o7v878f8j8m9396|080m0r0t0u0v16191f1h1k1m1q1y2125292i2o2p2u313235383d3e3f3m3t4c4w5g5h617d7e7i7k7w88898o8r8y9192979b9j|062k08200e2m0g330m3n0o0w|T2l;4|0|0|249|333|jj00u|0|1h1w2122232o384c7m8h8q8s8y95|181i1j1k1q242p39535y607b7o|06970899|;4|0|0|250|334|jj00u|0|1h1w2122232o384c7m8h8q8s8y9599|181i1j1k1q242p39535y607b7o97|068l08940e830g960m8n0o7d|;4|0|0|251|335|jj00u|0|1h1w2122232o384c7m8h8q8s8y9599|181i1j1k1q242p39535y607b7o97|0694088l0e8k0g920m9o0o9q0u810w9r127g|;4|0|0|252|336|jj00u|0|1h1w2122232o384c7m8h8l8q8s8y9599|181i1j1k1q242p39535y607b7o8k9497|04810a9p0c9q0i9n0ka90q9o0s960y90|;4|0|0|253|337|jj00u|0|1h1w2122232o384c7m8h8q8s8y9599|181i1j1k1q242p39535y607b7o97|0694088k0e8l0g930m9o0o8m0u810w961282148n1a8j1c801i92|;4|0|0|254|338|jj00u|0|1617181r1t1u232e2v3x4i527y8h919i9k9ma5|1q1s2a2b2c2d2w3e3y667d7v7x8f8g8y909c9j|04670a650c3d0i2t0k3z0q4j|;4|0|0|255|339|jj00u|0|1617181r1t1u232e2v3d3x3z4i52677y8h919i9k9ma5|1q1s2a2b2c2d2t2w3e3y4j65667d7v7x8f8g8y909c9j|04530a4k0c540i4l0k5q0q4n|;4|0|0|256|340|jj00u|3l|1617181r1t1u232e2v3d3x3z4i52677y8h919i9k9ma5|1q1s2a2b2c2d2t2w3e3y4j65667d7v7x8f8g8y909c9j|043h|T4j;4|0|0|257|341|jj00u|3k|1617181r1t1u232e2v3d3x3z4i52677y8h919i9k9ma5|1q1s2a2b2c2d2t2w3e3y4j65667d7v7x8f8g8y909c9j|043h0a530c5n0i4l0k550q4k0s4m0y3g10421640185m|;5|0|0|258|342|jj00u|1|0n191c1g1p2a2g2u3d3s3y3z4h5166747u8r8z93|161e1k1r2b2i2n2v3e3f404j525f5l5m6795989v|041j0a230c1i|T1g;5|0|0|259|343|jj00u|1|0n191c1g1i1j1p2a2g2u3d3s3y3z4h5166747u8r8z93|161e1k1r232b2i2n2v3e3f404j525f5l5m6795989v|0625082k|T5f;5|0|0|260|344|jj00u|0|0n191c1g1i1j1p2a2g2u3d3s3y3z4h5166747u8r8z93|161e1k1r232b2i2n2v3e3f404j525f5l5m6795989v|062108100e250g200m2k0o1l0u240w111260149c1a9w1c721i5d|;5|0|0|261|345|jj00u|0|1d1t22245r60686b6s6u7c8084888g8j8l8z9c9d|162u384w5n5s676c6r6v6w7e7u7y7z8h91989b9w|04570a580c4n0i4o|;5|0|0|262|346|jj00u|0|1d1t22244n575r60686b6s6u7c8084888g8j8l8z9c9d|162u384o4w585n5s676c6r6v6w7e7u7y7z8h91989b9w|04430a9u|;5|0|0|263|347|jj00u|0|1d1t22244n575r60686b6s6u7c8084888g8j8l8z9c9d|162u384o4w585n5s676c6r6v6w7e7u7y7z8h91989b9w|049a0a8r0c9u0i9v0k8p0q7m0s7o|;5|0|0|264|348|jj00u|0|1d1t22244n575r60686b6s6u7c8084888g8j8l8z9c9d|162u384o4w585n5s676c6r6v6w7e7u7y7z8h91989b9w|049a0a9u0c8r0i9v0k990q9t0s9r|B9q;5|0|0|265|349|jj00u|0|0x0y111i1q2324252n2v378g8m8z|1h1j1k1l1s222m363r4b7u888q||;5|0|0|266|350|jj00u|0|0x0y111i1q2324252n2v378g8m8z|1h1j1k1l1s222m363r4b7u888q|0666088e0e7v0g8j|;5|0|0|267|351|jj00u|0|0x0y111i1q2324252n2v378g8m8z|1h1j1k1l1s222m363r4b7u888q|06940881|;5|0|0|268|352|jj00u|3k|0x0y111i1q2324252n2v378g8m8z|1h1j1k1l1s222m363r4b7u888q|068k087i0e7g0g7b0m6q0o6d0u910w8h129614971a951c851i92|A6y;5|0|0|269|353|jj00u|0|0n191c5f6k6y747o888f8h8m8s8y9b|161r232v385m5w6j70737a878d8q||;5|0|0|270|354|jj00u|0|0n191c5f6k6y747o888f8h8m8s8y9b|161r232v385m5w6j70737a878d8q|061i086s|;5|0|0|271|355|jj00u|0|0n191c5f6k6y747o888f8h8m8s8y9b|161r232v385m5w6j70737a878d8q|067c087e|;5|0|0|272|356|jj00u|0|0n191c5f6k6y747o888f8h8m8s8y9b|161r232v385m5w6j70737a878d8q|065u086c|;5|0|0|273|357|jj00u|0|0n191c5f6k6y747o888f8h8m8s8y9b|161r232v385m5w6j70737a878d8q|069408960e920g910m800o7h0u6v|;5|0|0|274|358|jj00u|0|0n191c5f6k6y747o888f8h8m8s8y9b|161r232v385m5w6j70737a878d8q94|04800a9q0c970i9r0k980q9l|;5|0|0|275|359|jj00u|0|181a1k1t1u1v2g2n303e5m5n667b7c7d8e8g8i8z939i9k|1b1c1j1q1w202b2e2h2w676q6r7a7u7v7x878x8y929h9j||;5|0|0|276|360|jj00u|0|181a1k1t1u1v2g2n303e5m5n667b7c7d8e8g8i8z939i9k|1b1c1j1q1w202b2e2h2w676q6r7a7u7v7x878x8y929h9j|049b0a17|;5|0|0|277|361|jj00u|0|181a1k1t1u1v2g2n303e5m5n667b7c7d8e8g8i8z939i9k|1b1c1j1q1w202b2e2h2w676q6r7a7u7v7x878x8y929h9j|040m|;5|0|0|278|362|jj00u|3n|181a1k1t1u1v2g2n303e5m5n667b7c7d8e8g8i8z939i9k|1b1c1j1q1w202b2e2h2w676q6r7a7u7v7x878x8y929h9j|0a3f0c3y0i2u0k1h0q1g0s21180m|T1j;5|0|0|279|363|jj00u|0|0m0x17181g1i1t2022242j2m2v2x3o5z8f8l8r|0f0u0y1015161a1h1j1k1r1v1y2a2i2o323d3s52|044w0a910c900i8h0k7a0q8j|;5|0|0|280|364|jj00u|3k|0m0x17181g1i1t2022242j2m2v2x3o4w5z7a8f8l8r90|0f0u0y1015161a1h1j1k1r1v1y2a2i2o323d3s528h8j91|042p0a390c2n0i38|;5|0|0|281|365|jj00u|0|0m0x17181g1i1t2022242j2m2v2x3o4w5z7a8f8l8r90|0f0u0y1015161a1h1j1k1r1v1y2a2i2o323d3s528h8j91|04390a2p0c250i230k380q2n0s37|;5|0|0|282|366|jj00u|0|0m0x17181g1i1t2022242j2m2v2x3o4w5z7a8f8l8r90|0f0u0y1015161a1h1j1k1r1v1y2a2i2o323d3s528h8j91|04390a380c230i250k2p0q1l0s3t|;5|0|0|283|367|jj00u|0|0y0z1g1h1j1k1r1x1y2g2z3p4b535d7a7b7v|0x1i22232h2i2j2l2o303k5z7u8e8r8z91|0616081q0e170g180m0o0o1s0u0p|;5|0|0|284|368|jj00u|0|0y0z181g1h1j1k1q1r1s1x1y2g2z3p4b535d7a7b7v|0o0p0x16171i22232h2i2j2l2o303k5z7u8e8r8z91|042f0a47|;5|0|0|285|369|jj00u|0|0y0z181g1h1j1k1q1r1s1x1y2g2z3p4b535d7a7b7v|0o0p0x16171i22232h2i2j2l2o303k5z7u8e8r8z91|043m0a460c470i450k3n0q3l0s7n|;5|0|0|286|370|jj00u|0|0y0z181g1h1j1k1q1r1s1x1y2g2z3p4b535d7a7b7v|0o0p0x16171i22232h2i2j2l2o303k5z7u8e8r8z91|043m0a3l0c4q|;5|0|0|287|371|jj00u|0|2u53586a6z7i7j7x878f8m8s9k|191r23385f5u6c6y737g7h8k91|041p|;5|0|0|288|372|jj00u|0|1p2u53586a6z7i7j7x878f8m8s9k|191r23385f5u6c6y737g7h8k91|0616083z|;5|0|0|289|373|jj00u|0|1p2u53586a6z7i7j7x878f8m8s9k|191r23385f5u6c6y737g7h8k91|063y08520e400g16|;5|0|0|290|374|jj00u|0|1p2u53586a6z7i7j7x878f8m8s9k|191r23385f5u6c6y737g7h8k91|067a087u0e660g520m7t0o8d0u6t0w6u127e147d1a6s|A7vB5o;5|0|0|291|375|jj00u|1|1p2u53586a6z7i7j7u7x878f8m8s9k|191r23385f5u666c6y737a7g7h8k91|047b0a520c4i0i4j|T66;5|0|0|292|376|jj00u|3k|1p2u53586a6z7i7j7x878f8m8s9k|191r23385f5u6c6y737a7g7h8k91|04660a8y0c8e0i8d0k7t0q9h|;5|0|0|293|377|jj00u|0|16171c1g1s2l2w5g7n7u8k8n8s8z|0l151e1j1q1z232u383z5n8p9a9w|04340a31|;5|0|0|294|378|jj00u|3k|16171c1g1s2l2w345g7n7u8k8n8s8z|0l151e1j1q1z232u31383z5n8p9a9w|042i0a1x|;5|0|0|295|379|jj00u|0|16171c1g1s2l2w345g7n7u8k8n8s8z|0l151e1j1q1z232u31383z5n8p9a9w|041x0a330c480i3n0k3o0q4q|;5|0|0|296|380|jj00u|0|16171c1g1s2l2w345g7n7u8k8n8s8z|0l151e1j1q1z232u31383z5n8p9a9w|041v0a330c480i3n0k3o0q4q0s4c|;5|0|0|297|381|jj00u|0|1f1g1k1y202l2o353s4b738r8z|1h1j1r1z2123242j2k494c4w60|041x0a32|;5|0|0|298|382|jj00u|0|1f1g1k1x1y202l2o353s4b738r8z|1h1j1r1z2123242j2k32494c4w60|043o0a1b|;5|0|0|299|383|jj00u|3k|1f1g1k1x1y202l2o353s4b738r8z|1h1j1r1z2123242j2k32494c4w60|041a0a3o0c250i1l0k39|;5|0|0|300|384|jj00u|0|1a1f1g1k1x1y202l2o353s4b738r8z|1h1j1r1z2123242j2k32494c4w60|062p08480e4t0g3o|;5|0|0|301|385|jj00u|0|1d1j2o5n7i8f8l919599|171a2u5g6c7g7n7z8r93||;5|0|0|302|386|jj00u|0|1d1j2o5n7i8f8l919599|171a2u5g6c7g7n7z8r93|04580a6y0c7j0i6e|;5|0|0|303|387|jj00u|0|1d1j2o5n7i8f8l919599|171a2u5g6c7g7n7z8r93|046x0a6w0c59|;5|0|0|304|388|jj00u|0|1f375f7u8q8z939c|181k1q21526k88|061d081i|;5|0|0|305|389|jj00u|0|1f1i375f7u8q8z939c|181d1k1q21526k88|0622081h0e200g1g|;5|0|0|306|390|jj00u|0|1f1i375f7u8q8z939c|181d1k1q21526k88|062n082o0e230g1h0m380o3s0u390w3r122p|;5|0|0|307|391|jj00u|0|1f1i375f7u8q8z939c|181d1k1q21526k88|062n08230e240g2m0m2o0o220u36|;5|0|0|308|392|jj00u|1|4i5g6e6f6j707k7n7u848f8g8k8s8y8z979k9l9ma2a3a4|181k1q5v6g717l7z858h8j8p91939a9n|046q|Ta2;5|0|0|309|393|jj00u|0|4i5g6e6f6j6q707k7n7u848f8g8k8s8y8z979k9l9ma2a3a4|181k1q5v6g717l7w7z858h8j8p8w8x9091939a9g9i9j9n9wa0a1|067i088o0e6z0g6y0m7j0o7h|;5|0|0|310|394|jj00u|1|4i5g6e6f6j6q707k7n7u848f8g8k8s8y8z979k9l9ma2a3a4|181k1q5v6g717l7w7z858j8p939a9n9w|068o088n0e7i0g830m7h0o6y0u5w|Ta2;5|0|0|311|395|jj00u|2|4i5g6e6f6j6q707k7n7u848f8g8k8y8z979k9l9ma2a3a4|181k5vafagah|08820e7i0g830m7h0o6y0u5w|;5|0|0|312|396|jj00u|0|1g1j23242n4b4c7u8z|1r2l2m2o37393p3r8r|047o|;5|0|0|313|397|jj00u|0|1g1j23242n4b4c7o7u8z|1r2l2m2o37393p3r8r|068p088t0e9c0g6j|;5|0|0|314|398|jj00u|0|1g1j23242n4b4c7o7u8t8z|1r2l2m2o37393p3r8p8r|066k087m0e6i0g7k0m960o490u6g0w48121z|;5|0|0|315|399|jj00u|1|1g1j23242n4b4c7k7m7o7u8t8z|1r2l2m2o37393p3r6i6k8p8r|064u088n0e970g960m980o8m0u9c0w9d|T7k;5|0|0|316|400|jj00u|0|161q292s2t2u3d3y3z4k5f7n8f8h8l8r9a|171r1x232a2b2v3e3f404j537a8n8p99|04410a3g0c4h|;5|0|0|317|401|jj00u|3k|161q292s2t2u3d3y3z414h4k5f7n8f8h8l8r9a|171r1x232a2b2v3e3f3g404j537a8n8p99|065o084m0e5q0g4o|B5t;5|0|0|318|402|jj00u|3k|161q292s2t2u3d3y3z414h4k5f7n8f8h8l8r9a|171r1x232a2b2v3e3f3g404j537a8n8p99|068e088y0e7v0g8g0m4l|B7x;5|0|0|319|403|jj00u|0|161q292s2t2u3d3y3z414h4k5f7n8f8g8h8l8r8y9a|171r1x232a2b2v3e3f3g404j4l537a7v8e8n8p99|04540a5n0c4m0i550k5o0q680s5p0y561069166t|;5|0|0|320|404|jj00u|x|161q292s2t2u3d3y3z414h4k5f7n8f8h8l8r8y9a|171r1x232a2b2v3e3f3g404j537a8e8n8p99|067v088d0e8g0g7u0m8z0p8e0u7w|T8e;5|0|0|321|405|jj00u|0|101e1g1h1i1j1r5g5o6s7a7b7n7v8g8i8j8l8r8z9091959c9k9n|1k1l1z2021232o536u7u7w7x7y808e8f8h8y96999i9j9o9p9v|0683|;5|0|0|322|406|jj00u|0|101e1g1h1i1j1r5g5o6s7a7b7n7v8g8i8j8l8r8z9091959c9k9n|1k1l1z2021232o536u7u7w7x7y80838e8f8h8y96999i9j9o9p9v|04810a7h0c7i0i820k7g0q6x0s7z0y7f106w166c|;5|0|0|323|407|jj00u|1|101e1g1h1i1j1r5g5o6s7a7b7n7v8g8i8j8l8r8z9091959c9k9n|1k1l1z2021232o536u7f7u7w7x7y80838e8f8h8y96999i9j9o9p9v|047g0a7z0c810i7h0k7i0q6x0s8n0y8o1097168m18821e9q1g6y|T7f;5|0|0|324|408|jj00u|0|0m1a1i1q1v1z242f2g2v2w313e3k4p8g8z|181c1e1g1w2c2d2h2i2x40424i4n7u889b|04670a7w|;5|0|0|325|409|jj00u|0|0m1a1i1q1v1z242f2g2v2w313e3k4p678g8z|181c1e1g1w2c2d2h2i2x40424i4n7u7w889b|047x0a7c0c690i5o0k680q7d|;5|0|0|326|410|jj00u|0|0m1a1i1q1v1z242f2g2v2w313e3k4p678g8z|181c1e1g1w2c2d2h2i2x40424i4n7u7w889b|044l0a410c4j0i3z0k3y0q530s4k0y52105o|;5|0|0|327|411|jj00u|0|0m1a1i1q1v1z242f2g2v2w313e3k4p678g8z|181c1e1g1w2c2d2h2i2x40424i4n7u7w889b|044l0a4k0c3h0i3i0k410q2z0s300y55103g|;5|0|0|328|412|jj00u|0|1e1h1y202j2k32484v4w5c5d5f6r727n7o7v898j8k8m8q8r8s8y9596999t|0v181c1f1k1q1x1z2h2i2l2n39525g5y5z606g7j8081848687888l8p989s|046h|;5|0|0|329|413|jj00u|0|1e1h1y202j2k32484v4w5c5d5f6h6r727n7o7v898j8k8m8q8r8s8y9596999t|0v181c1f1k1q1x1z2h2i2l2n39525g5y5z606g7j8081848687888l8p989s|065x08700e5w0g6z|;5|0|0|330|414|jj00u|0|1e1h1y202j2k32484v4w5c5d5f6h6r727n7o7v898j8k8m8q8r8s8y9596999t|0v181c1f1k1q1x1z2h2i2l2n39525g5y5z606g7j8081848687888l8p989s|065x085w0e7p0g9d0m8a0o8t0u750w70126z146f1a4x1c4d1i4y1k6x|;5|0|0|331|415|jj00u|3k|1e1h1y202j2k32484v4w5c5d5f6h6r727n7o7v898j8k8m8q8r8s8y9596999t|0v181c1f1k1q1x1z2h2i2l2n39525g5y5z606g7j8081848687888l8p989s|067p089d0e8a0g8t0m750o700u6z0w6f125h144x1a5i1c6e1i6x|;5|0|0|332|416|jj00u|3k|1e1h1y202j2k32484v4w5c5d5f6h6r727n7o7v898j8k8m8q8r8s8y9596999t|0v181c1f1k1q1x1z2h2i2l2n39525g5y5z606g7j8081848687888l8p989s|067p08750e8t0g7q0m9d0o9v0u9w|;5|0|0|333|417|jj00u|0|171e1s2i6q8f8p8r959c|1g1j2a2o2v52607o8t|061c082g|;5|0|0|334|418|jj00u|0|171e1s2g2i6q8f8p8r959c|1c1g1j2a2o2v52607o8t|060u080v0e0t0g1f0m1a0o2d|;5|0|0|335|419|jj00u|0|171e1s2g2i6q8f8p8r959c|1c1g1j2a2o2v52607o8t|060u080v0e1x0g1y0m0t0o1f0u1a0w2d120o140n1a181c1q1i2b1k1r1q0r|;5|0|0|336|420|jj00u|x|0v171e1f1s1y2g2i6q8f8p8r959c|0t0u1a1c1g1j1x2a2o2v52607o8t|042c0a3g0c2x0i0o0k0n0q180s1q0y2b101r161t192w1e3f|T1a;5|0|0|337|421|jj00u|0|0x191h1s1t1x21223g3z7t8f8r8t9099|17181i1j1q242u36385z797a7o9597|044a0a340c480i4c|;5|0|0|338|422|jj00u|0|0x191h1s1t1x21223g3z484a7t8f8r8t9099|17181i1j1q242u3436384c5z797a7o9597|044w0a4b0c4v0i4u0k5e0q4t0s5f0y60|;5|0|0|339|423|jj00u|0|0x191h1s1t1x21223g3z484a7t8f8r8t9099|17181i1j1q242u3436384c5z797a7o9597|04370a3r0c2n0i2o0k3q|;5|0|0|340|424|jj00u|0|0x191h1s1t1x21223g3z484a7t8f8r8t9099|17181i1j1q242u3436384c5z797a7o9597|04370a2n0c3r0i3s0k2m|;5|0|0|341|425|jj00u|0|242o35375y737f7g7y8087888f8h8l8r8y959b9c9qa9|1j1k1r2022255m6k747a7e7o7z898d8j8s8t91949d9n9o9p|047d0a6u|;5|0|0|342|426|jj00u|0|242o35375y737d7f7g7y8087888f8h8l8r8y959b9c9qa9|1j1k1r2022255m6k6u747a7e7o7z898d8j8s8t91949d9n9o9p|04900a8i0c7x0i9l|;5|0|0|343|427|jj00u|0|242o35375y737d7f7g7y8087888f8h8l8r8y959b9c9qa9|1j1k1r2022255m6k6u747a7e7o7z898d8j8s8t91949d9n9o9p|049l0a900c9k0i920k8z0q8g0s7w0y7v|;5|0|0|344|428|jj00u|0|242o35375y737d7f7g7w7y8087888f8h8l8r8y8z959b9c9k9l9qa9|1j1k1r2022255m6k6u747a7e7o7v7z898d8g8j8s8t909192949d9n9o9p|046t0a6a0c690i5p0k5q0q6b0s5o0y55106r|;5|0|0|345|429|jj00u|0|101b1h1j1q1s1z2021232g2i2j2m2n313235363k3m46474b525v7m9a|0e0x0y0z1d1f1g1i1v1x1y222h2k2l2z3033343n3o3p484s4u748e8n8s90|045g0a5z|;5|0|0|346|430|jj00u|0|101b1h1j1q1s1z2021232g2i2j2m2n313235363k3m46474b525g5v7m9a|0e0x0y0z1d1f1g1i1v1x1y222h2k2l2z3033343n3o3p484s4u5z748e8n8s90|045f0a5x0c600i6j|;5|0|0|347|431|jj00u|w|101b1h1j1q1s1z2021232g2i2j2m2n313235363k3m46474b525g5v7m9a|0e0x0y0z1d1f1g1i1v1x1y222h2k2l2z3033343n3o3p484s4u5z748e8n8s90|049c0a7p0c750i6k0k890q7n0s880y87108r1686197o|;5|0|0|348|432|jj00u|0|101b1h1j1q1s1z2021232g2i2j2m2n313235363k3m46474b525g5v7m7o9a|0e0x0y0z1d1f1g1i1v1x1y222h2k2l2z3033343n3o3p484s4u5z747p8e8n8s90|04750a6l0c730i6k0k890q760s88|;5|0|0|349|433|jj00u|0|101b1h1j1q1s1z2021232g2i2j2m2n313235363k3m46474b525g5v757m7o9a|0e0x0y0z1d1f1g1i1v1x1y222h2k2l2z3033343n3o3p484s4u5z747p8e8n8s90|0688086k0e730g6j|;5|0|0|350|434|jj00u|0|1017181g1h1i1j1p1q292b2u2w3f3s4w5m6q6t7d7e7l7y84868g8h8i8y8z909a9h9j9l9ma1|0m16191k1l1r1s1u21232c2d2o5o60696s6u727b7m7u7w7x878d8f8l8s8x919293979g9k9n|0411|;5|0|0|351|435|jj00u|0|101117181g1h1i1j1p1q292b2u2w3f3s4w5m6q6t7d7e7l7y84868g8h8i8y8z909a9h9j9l9ma1|0m16191k1l1r1s1u21232c2d2o5o60696s6u727b7m7u7w7x878d8f8l8s8x919293979g9k9n|0635082p0e390g380m250o2n0u2q0w22|;5|0|0|352|436|jj00u|0|101117181g1h1i1j1p1q292b2u2w3f3s4w5m6q6t7d7e7l7y84868g8h8i8y8z909a9h9j9l9ma1|0m16191k1l1r1s1u21232c2d2o5o60696s6u727b7m7u7w7x878d8f8l8s8x919293979g9k9n|042p0a250c370i2n0k39|;5|0|0|353|437|jj00u|3k|101117181g1h1i1j1p1q292b2u2w3f3s4w5m6q6t7d7e7l7y84868g8h8i8y8z909a9h9j9l9ma1|0m16191k1l1r1s1u21232c2d2o5o60696s6u727b7m7u7w7x878d8f8l8s8x919293979g9k9n|0637084u0e1e|;5|0|0|354|438|jj00u|0|0m1718191a1j1p1q1t1y292e2f2n2u2z3d3x4h51|0l0n0r15161b1r1s2d2v2w2y3e3i3y4i528f8r||;5|0|0|355|439|jj00u|0|0m1718191a1j1p1q1t1y292e2f2n2u2z3d3x4h51|0l0n0r15161b1r1s2d2v2w2y3e3i3y4i528f8r|0602083j0e420g4o|;5|0|0|356|440|jj00u|0|0m1718191a1j1p1q1t1y292e2f2n2u2z3d3x4h51|0l0n0r15161b1r1s2d2v2w2y3e3i3y4i528f8r|064408310e02|;5|0|0|357|441|jj00u|0|0m1718191a1j1p1q1t1y292e2f2n2u2z3d3x4h51|0l0n0r15161b1r1s2d2v2w2y3e3i3y4i528f8r|064408020e010g140m030o0k0u0q0w0p1206140t1a1w1c2h1i1e|;5|0|0|358|442|jj00u|0|3638394a4b4w4x5g60616l717j7l7m7o8f8l8n8q8s9b|161g232o4c4d4v5f5z6g6h6k72737475848o95989p9u|046z0a53|;5|0|0|359|443|jj00u|0|3638394a4b4w4x5g60616l6z717j7l7m7o8f8l8n8q8s9b|161g232o4c4d4v535f5z6g6h6k72737475848o95989p9u|045u0a4s|;5|0|0|360|444|jj00u|0|3638394a4b4w4x5g60616l6z717j7l7m7o8f8l8n8q8s9b|161g232o4c4d4v535f5z6g6h6k72737475848o95989p9u|045y0a5e0c5x0i5d0k5w0q5c0s5v0y5b105u1647|;5|0|0|361|445|jj00u|0|3638394a4b4w4x5g60616l6z717j7l7m7o8f8l8n8q8s9b|161g232o4c4d4v535f5z6g6h6k72737475848o95989p9u|045y0a5d0c5e0i4u0k4t0q6j0s5c|;5|0|0|362|446|jj00u|0|17181c1t2u383f3h41527o8s8y909a9b|161e1q1s232a2c2x3i667u8p8q9599|061a|;5|0|0|363|447|jj00u|0|17181c1t2u383f3h41527o8s8y909a9b|161a1e1q1s232a2c2x3i667u8p8q9599|041u0a1b0c1v0i0s0k1w0q1d0s190y2z|;5|0|0|364|448|jj00u|0|17181c1t2u383f3h41527o8s8y909a9b|161a1e1q1s232a2c2x3i667u8p8q9599|040q0a2v0c3d0i0r0k1b0q0p0s190y1u102e161v18061e051g2g|;5|0|0|365|449|jj00u|3n|060q1718191b1c1t2e2g2u383d3f3h41527o8s8y909a9b|050p0r161a1e1q1s1u1v232a2c2v2x3i667u8p8q9599|062d081w0e070w0s120n|T0q;5|0|0|366|450|jj00u|0|191d1s1t252o3m3n3o3p3q4a4b4c4d4v5f5w5x5y606e6k717u7z8i8o8q8z9093969c9i|1017181f1j1l1q22242u3645464748494u4w4x5b5c5e5g5i5z616j737k7l7n8h8j919j9k|067x088k|;5|0|0|367|451|jj00u|0|191d1s1t252o3m3n3o3p3q4a4b4c4d4v5f5w5x5y606e6k717u7z8i8k8o8q8z9093969c9i|1017181f1j1l1q22242u3645464748494u4w4x5b5c5e5g5i5z616j737k7l7n7x8h919j9k|066t087c0e7d0g67|;5|0|0|368|452|jj00u|0|191d1s1t252o3m3n3o3p3q4a4b4c4d4v5f5w5x5y606e6k717u7z8i8k8o8q8z9093969c9i|1017181f1j1l1q22242u3645464748494u4w4x5b5c5e5g5i5z616j737k7l7n7x8h919j9k|067v088e0e6r0g6p0m9m|;5|0|0|369|453|jj00u|0|191d1s1t252o3m3n3o3p3q4a4b4c4d4v5f5w5x5y606e6k717u7z8i8k8o8q8z9093969c9i|1017181f1j1l1q22242u3645464748494u4w4x5b5c5e5g5i5z616j737k7l7n7x8h919j9k|067v087a0e8y0g8x0m8e|;5|0|0|370|454|jj00u|0|191d1s1t252o3m3n3o3p3q4a4b4c4d4v5f5w5x5y606e6k717u7z8i8k8o8q8z9093969c9i|1017181f1j1l1q22242u3645464748494u4w4x5b5c5e5g5i5z616j737k7l7n7x8h919j9k|067v088e0e6r0g9m0m7a0o9l0u53|;5|0|0|371|455|jj00u|0|0m181a1e1h1k1r212a2b2e2h2i33484j5w6e6g6w7i7m7n7o7u8l8s8z9295979a9b9p|1c1i1j1q232c2g2v2x2y3032373e3l4a4i525e6h71737k808i8k8o8q9194999o9s|0674|;5|0|0|372|456|jj00u|w|0m181a1e1h1k1r212a2b2e2h2i33484j5w6e6g6w7i7m7n7o7u8l8s8z9295979a9b9p|1c1i1j1q232c2g2v2x2y3032373e3l4a4i525e6h7173747k808i8k8o8q9194999o9s|04720b5z0c6i0i5x|;5|0|0|373|457|jj00u|0|0m181a1e1h1k1r212a2b2e2h2i33484j5w6e6g6w7i7m7n7o7u8l8s8z9295979a9b9p|1c1i1j1q232c2g2v2x2y3032373e3l4a4i525e6h7173747k808i8k8o8q9194999o9s|04600a750c390i240k4v0q4u0s5h0y6j103r163q183s|;5|0|0|374|458|jj00u|0|0m181a1e1h1k1r212a2b2e2h2i33484j5w6e6g6w7i7m7n7o7u8l8s8z9295979a9b9p|1c1i1j1q232c2g2v2x2y3032373e3l4a4i525e6h7173747k808i8k8o8q9194999o9s|04600a6k0c390i240k5z|;5|0|0|375|459|jj00u|0|0m181a1e1h1k1r212a2b2e2h2i33484j5w6e6g6w7i7m7n7o7u8l8s8z9295979a9b9p|1c1i1j1q232c2g2v2x2y3032373e3l4a4i525e6h7173747k808i8k8o8q9194999o9s|04600a4w0c720i6i0k75|";
+const BOOKS = [
+  {
+    id:"daru", title:"圍棋基礎技術——打入與侵消", author:"丁開明",
+    intro:"全書圍繞打入與侵消：先講展開、擴大、接近等基礎，再進入打入的目的、價值、打入點與常型，最後比較侵消並整理肩衝及侵消常型。",
+    chapters:[
+      {title:"第一章　相關知識", summary:"打入與侵消不是孤立技術。本章先交代展開、擴大、接近、行棋對策，以及定式與變化常型，為後兩章打基礎。", sections:[
+        {title:"第一節　圍棋展開法", summary:"單子不能圍空，棋子要互相配合；角上守角、邊上開拆，本節講角邊展開的規律。"},
+        {title:"第二節　圍棋擴大法", summary:"以已展開的角邊棋子為基礎向中腹發展；擴大要朝向中腹，並與基礎棋子保持平衡。"},
+        {title:"第三節　棋子接近法", summary:"雙方棋子接近是攻防的起點；不同距離與方式的接近，會引向不同的戰鬥形態。"},
+        {title:"第四節　行棋對策原則", summary:"一方展開、擴大、圍空，另一方接近、侵消、打入加以限制，雙方策略針鋒相對。"},
+        {title:"第五節　定式與變化常型", summary:"定式和相對固定的變化結果具有穩定性；打入常型與侵消常型正是由這類變化整理而成。"}
+      ]},
+      {title:"第二章　打入戰術", summary:"在對方陣形深處投子是打入。本章依次討論打入的目的、價值、第一手打入點，以及角部和邊上的打入常型。", sections:[
+        {title:"第一節　打入的目的", summary:"根本目的在防止對方地盤擴大和鞏固；實戰中再按全局分奪取地盤、攻逼棋子及其他具體目的。"},
+        {title:"第二節　打入的價值", summary:"價值大小是把握時機和判斷成敗的依據；價值會隨局面、準備和手法而改變，需要比較判斷。"},
+        {title:"第三節　打入點", summary:"打入第一手決定變化方向。角上、邊上、中央的打入點各有特徵，要找出對方陣地的弱點。"},
+        {title:"第四節　打入常型", summary:"按角部與邊上陣形整理基本圖、常型和變化圖，是本書棋圖最密集的一節。"}
+      ]},
+      {title:"第三章　侵消戰術", summary:"在對方陣形邊緣投子削弱其地盤是侵消。本章比較侵消與打入，專講肩衝，再按敵陣類型整理侵消常型。", sections:[
+        {title:"第一節　侵消與打入的聯繫比較", summary:"兩者目的相同而手法、程度不同：打入深入破壞，侵消以淺侵削弱地盤並可取勢；本節比較選點與主要方面。"},
+        {title:"第二節　重要的侵消手段——肩衝", summary:"肩衝是高線小尖接近，常用來侵消邊上三線展開；侵消力強，但也容易受到反擊，本節列出應接變化。"},
+        {title:"第三節　侵消常型", summary:"按星位展開陣形與小目守角展開陣形分類，討論侵消選點、線路，並連帶相關打入變化。"}
+      ]}
+    ]
+  },
+  {
+    id:"zhong", title:"圍棋中盤攻防", author:"趙余宏",
+    intro:"全書以實戰全盤圖講中盤攻防：先找攻擊急所，再整理攻防手筋，最後以實戰圖討論攻守選擇與全局判斷。",
+    chapters:[
+      {title:"第一章　中盤攻擊的急所", summary:"攻擊只是手段，得利和爭取全局勝利才是目的。弱棋源於棋形缺陷；本章把急所分為奪眼形、不讓對方整形、攻擊薄形三類。", sections:[]},
+      {title:"第二章　中盤攻防的手筋", summary:"中盤接觸頻繁，攻、守、騰挪之間常有手筋。本章以實戰典型圖整理攻防手筋，訓練發現手筋的能力。", sections:[]},
+      {title:"第三章　中盤攻防的技巧", summary:"以實戰圖討論中盤技巧：著法不只看局部，也要看弱子處理、攻守關係和全局得失。", sections:[]}
+    ]
+  }
+];
+const CHAPTER_META = [];
+BOOKS.forEach((book,bi)=>book.chapters.forEach((ch,ci)=>CHAPTER_META.push({book,bookIndex:bi,chapter:ch,chapterIndex:ci})));
+
+function b36(s){return parseInt(s,36)||0;}
+function decodePoint(s,i){const v=b36(s.slice(i,i+2));return {x:Math.floor(v/20),y:v%20};}
+function decodePoints(s){const out=[];for(let i=0;i+1<s.length;i+=2)out.push(decodePoint(s,i));return out;}
+const DIAGRAMS = RAW.split(";").filter(Boolean).map((rec,id)=>{
+  const f=rec.split("|");
+  const cropCode=f[5]||"";
+  const flags=b36(cropCode[4]||"0");
+  const moves=[];
+  const ms=f[9]||"";
+  for(let i=0;i+3<ms.length;i+=4){
+    const meta=b36(ms.slice(i,i+2)), p=decodePoint(ms,i+2);
+    moves.push({n:Math.floor(meta/4),color:(meta&2)?"W":"B",inferred:!!(meta&1),x:p.x,y:p.y});
+  }
+  const markers=[];
+  const ks=f[10]||"";
+  for(let i=0;i+2<ks.length;i+=3){
+    const p=decodePoint(ks,i+1);
+    markers.push({label:ks[i]==="T"?"△":ks[i],x:p.x,y:p.y});
+  }
+  const chapterGlobal=+f[0], meta=CHAPTER_META[chapterGlobal];
+  const section=+f[1]||0;
+  const d={
+    id, chapterGlobal, book:meta.book, bookIndex:meta.bookIndex,
+    chapter:meta.chapter, chapterIndex:meta.chapterIndex,
+    section, sectionMeta:section?meta.chapter.sections[section-1]:null,
+    group:+f[2]||0, page:+f[3]||0, figure:FIGURES[+f[4]]||"",
+    crop:{nx:b36(cropCode[0]||"0"),ny:b36(cropCode[1]||"0"),ox:b36(cropCode[2]||"0"),oy:b36(cropCode[3]||"0"),uncertain:!!(flags&1),
+      edges:{left:!!(flags&2),right:!!(flags&4),top:!!(flags&8),bottom:!!(flags&16)}},
+    anomalyFlags:b36(f[6]||"0"),
+    setupBlack:decodePoints(f[7]||""), setupWhite:decodePoints(f[8]||""),
+    moves, markers
+  };
+  d.title = d.figure || "圖號待補";
+  d.searchText = [d.book.title,d.book.author,d.chapter.title,d.sectionMeta?d.sectionMeta.title:"",d.figure,"圖"+d.figure,"第"+d.page+"頁","頁"+d.page,"p"+d.page,"群組"+d.group,"group"+d.group].join(" ");
+  return d;
+});
+const TOTAL = DIAGRAMS.length;
+const CHAPTER_DIAGRAMS = CHAPTER_META.map((_,i)=>DIAGRAMS.filter(d=>d.chapterGlobal===i));
+
+const SIMP_MAP={"圍":"围","圖":"图","書":"书","節":"节","頁":"页","盤":"盘","衝":"冲","開":"开","擴":"扩","對":"对","則":"则","變":"变","價":"价","點":"点","關":"关","識":"识","聯":"联","繫":"系","較":"较","麼":"么","這":"这","個":"个","與":"与","為":"为","戰":"战","術":"术","歷":"历","麼":"么","麼":"么"};
+function normalize(s){return String(s||"").toLowerCase().replace(/\s+/g,"").split("").map(c=>SIMP_MAP[c]||c).join("");}
+DIAGRAMS.forEach(d=>d.searchNorm=normalize(d.searchText));
+
+let progress={done:[],last:null};
+try{const saved=JSON.parse(localStorage.getItem("go-books-progress-v1")||"null");if(saved&&Array.isArray(saved.done))progress=saved;}catch(e){}
+const doneSet=new Set(progress.done.filter(id=>id>=0&&id<TOTAL));
+function saveProgress(){progress.done=[...doneSet];try{localStorage.setItem("go-books-progress-v1",JSON.stringify(progress));}catch(e){} updateProgressPill();}
+function updateProgressPill(){document.getElementById("progressPill").textContent="進度 "+doneSet.size+" / "+TOTAL;}
+function chapterDone(i){return CHAPTER_DIAGRAMS[i].filter(d=>doneSet.has(d.id)).length;}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+let toastTimer=0;
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200);}
+
+function anomalyChips(d){
+  const f=d.anomalyFlags, chips=[];
+  if(f&4)chips.push('<span class="pill warn">座標偏移待覆核</span>');
+  if(f&2)chips.push('<span class="pill warn">手順待覆核</span>');
+  if(f&8)chips.push('<span class="pill warn">圖號待補</span>');
+  if(f&64)chips.push('<span class="pill warn">轉錄待覆核</span>');
+  if(f&32)chips.push('<span class="pill">含推斷手</span>');
+  if(f&16)chips.push('<span class="pill">含溢出子</span>');
+  if(!chips.length && (f&1))chips.push('<span class="pill">△ 標記</span>');
+  if(!chips.length && (f&128))chips.push('<span class="pill">轉錄標記</span>');
+  return chips.join("");
+}
+function diagramMetaLine(d){
+  const parts=[];
+  if(d.sectionMeta)parts.push(d.sectionMeta.title.replace(/^第.節\s*/,""));
+  if(d.bookIndex===0&&d.chapterIndex>0&&d.group)parts.push("群組 "+d.group);
+  parts.push("書本頁 "+d.page);
+  parts.push(d.moves.length?d.moves.length+" 手":"局面圖");
+  if(d.crop.nx&&d.crop.nx<19||d.crop.ny&&d.crop.ny<19)parts.push("局部 "+d.crop.nx+"×"+d.crop.ny);
+  return parts.join(" · ");
+}
+
+/* ---------- views ---------- */
+const app=document.getElementById("app");
+let view={name:"home"};
+let chapterState={chapterGlobal:0,section:0,onlyTodo:false,shown:72};
+let searchState={query:"",shown:80};
+let miniObserver=null;
+
+function progressBar(done,total){const pct=total?Math.round(done/total*100):0;return '<div class="progressline" aria-label="完成 '+pct+'%"><i style="width:'+pct+'%"></i></div>';}
+function renderHome(){
+  stopPlay(); view={name:"home"};
+  const last=(progress.last!=null&&DIAGRAMS[progress.last])?DIAGRAMS[progress.last]:null;
+  let html='<section class="hero"><h1>兩本書，'+TOTAL.toLocaleString()+' 個棋圖，全部喺度打譜</h1>'+
+    '<p>《打入與侵消》與《圍棋中盤攻防》逐頁轉錄的棋圖已內置：揀書、揀章、揀圖，即可自動播放、逐手重溫、自由推演。</p>'+
+    '<div class="stats"><div class="stat"><b>2</b><span>本書</span></div><div class="stat"><b>6</b><span>章</span></div>'+
+    '<div class="stat"><b>'+TOTAL.toLocaleString()+'</b><span>個棋圖</span></div><div class="stat"><b>'+doneSet.size+'</b><span>已完成</span></div></div>'+
+    (last?'<div style="margin-top:16px;position:relative;z-index:1"><button class="btn primary" data-open-diagram="'+last.id+'">繼續學習：'+esc(last.book.title.replace("圍棋基礎技術——",""))+' · '+esc(last.title)+'（頁 '+last.page+'）</button></div>':"")+
+    '</section><div class="bookgrid">';
+  BOOKS.forEach((book,bi)=>{
+    const chapters=CHAPTER_META.map((m,i)=>({m,i})).filter(x=>x.m.bookIndex===bi);
+    const total=chapters.reduce((s,x)=>s+CHAPTER_DIAGRAMS[x.i].length,0);
+    const done=chapters.reduce((s,x)=>s+chapterDone(x.i),0);
+    html+='<section class="bookcard"><span class="pill">'+esc(book.author)+' 著</span><h2>《'+esc(book.title)+'》</h2><p class="muted">'+esc(book.intro)+'</p>'+
+      '<div class="smalltext"><b>'+done+' / '+total+'</b> 圖完成</div>'+progressBar(done,total);
+    chapters.forEach(({m,i})=>{
+      const ds=CHAPTER_DIAGRAMS[i], cd=chapterDone(i);
+      const pages=ds.length?Math.min(...ds.map(d=>d.page))+"–"+Math.max(...ds.map(d=>d.page)):"";
+      html+='<button class="chapterbtn" data-open-chapter="'+i+'"><span class="pill">'+ds.length+' 圖</span> <span class="pill">書本頁 '+pages+'</span>'+
+        '<h3>'+esc(m.chapter.title)+'</h3><div class="muted smalltext">'+esc(m.chapter.summary)+'</div>'+
+        '<div class="chaptermeta"><span class="smalltext"><b>'+cd+' / '+ds.length+'</b> 完成</span></div>'+progressBar(cd,ds.length)+'</button>';
+    });
+    html+='</section>';
+  });
+  html+='</div><div class="footer">棋圖按原書章節、圖號與書本頁碼排列；個別轉錄待覆核的圖會在圖卡與打譜頁標示。</div>';
+  app.innerHTML=html; bindCommon(); window.scrollTo(0,0);
+}
+
+function diagramCard(d){
+  return '<button class="diagramcard" data-open-diagram="'+d.id+'"><canvas class="mini" data-mini="'+d.id+'" width="240" height="150" aria-hidden="true"></canvas>'+
+    '<h3>'+esc(d.title)+(doneSet.has(d.id)?' <span class="donebadge">✓</span>':"")+'</h3>'+
+    '<div class="muted smalltext">'+esc(d.book.title.replace("圍棋基礎技術——",""))+' · '+esc(d.chapter.title)+'</div>'+
+    '<div class="muted smalltext">'+esc(diagramMetaLine(d))+'</div>'+
+    '<div class="cardmeta">'+anomalyChips(d)+'</div></button>';
+}
+function renderChapter(chapterGlobal){
+  stopPlay();
+  if(chapterState.chapterGlobal!==chapterGlobal)chapterState={chapterGlobal,section:0,onlyTodo:false,shown:72};
+  view={name:"chapter"};
+  const meta=CHAPTER_META[chapterGlobal], all=CHAPTER_DIAGRAMS[chapterGlobal];
+  let list=all.filter(d=>(!chapterState.section||d.section===chapterState.section)&&(!chapterState.onlyTodo||!doneSet.has(d.id)));
+  const shown=list.slice(0,chapterState.shown);
+  let html='<div class="toolbar"><button class="btn small" data-home>← 書庫</button><span class="pill">《'+esc(meta.book.title)+'》</span><span class="pill">'+all.length+' 圖</span><span class="spacer"></span>'+
+    '<button class="btn small '+(chapterState.onlyTodo?"active":"")+'" id="onlyTodoBtn">只看未完成</button></div>'+
+    '<section class="panel"><h1 style="font-size:clamp(26px,5vw,40px)">'+esc(meta.chapter.title)+'</h1><p class="muted">'+esc(meta.chapter.summary)+'</p>'+
+    '<div class="smalltext"><b>'+chapterDone(chapterGlobal)+' / '+all.length+'</b> 圖完成</div>'+progressBar(chapterDone(chapterGlobal),all.length);
+  if(meta.chapter.sections.length){
+    html+='<div class="sectionlist"><button class="sectioncard '+(chapterState.section===0?"active":"")+'" data-section="0"><h3>全部節</h3><p>'+all.length+' 圖</p></button>';
+    meta.chapter.sections.forEach((sec,i)=>{
+      const n=all.filter(d=>d.section===i+1).length;
+      html+='<button class="sectioncard '+(chapterState.section===i+1?"active":"")+'" data-section="'+(i+1)+'"><h3>'+esc(sec.title)+'</h3><p>'+esc(sec.summary)+'</p><p style="margin-top:7px"><b>'+n+' 圖</b></p></button>';
+    });
+    html+='</div>';
+  }
+  html+='</section>';
+  html+='<div class="toolbar"><b>'+list.length+' 圖</b><span class="muted smalltext">按原書次序</span></div>';
+  if(!list.length)html+='<div class="empty">呢個篩選暫時冇棋圖。</div>';
+  else{
+    html+='<div class="diagramgrid">'+shown.map(diagramCard).join("")+'</div>';
+    if(list.length>shown.length)html+='<div style="text-align:center;margin-top:16px"><button class="btn primary" id="moreBtn">顯示更多（已顯示 '+shown.length+' / '+list.length+'）</button></div>';
+  }
+  app.innerHTML=html; bindCommon(); setupMiniBoards();
+  document.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>{chapterState.section=+b.dataset.section;chapterState.shown=72;renderChapter(chapterGlobal);});
+  const todo=document.getElementById("onlyTodoBtn"); if(todo)todo.onclick=()=>{chapterState.onlyTodo=!chapterState.onlyTodo;chapterState.shown=72;renderChapter(chapterGlobal);};
+  const more=document.getElementById("moreBtn"); if(more)more.onclick=()=>{chapterState.shown+=72;renderChapter(chapterGlobal);};
+}
+function renderSearch(){
+  stopPlay(); view={name:"search"};
+  const q=normalize(searchState.query);
+  let results=[];
+  if(q){
+    const num=/^\d+$/.test(q)?+q:null;
+    results=DIAGRAMS.map(d=>{
+      let score=-1;
+      if(d.searchNorm.includes(q))score=10;
+      if(normalize(d.figure)===q||normalize("圖"+d.figure)===q)score=100;
+      if(num!=null&&d.page===num)score=Math.max(score,80);
+      if(num!=null&&normalize(d.figure).includes(q))score=Math.max(score,40);
+      return {d,score};
+    }).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||a.d.id-b.d.id).map(x=>x.d);
+  }
+  const shown=results.slice(0,searchState.shown);
+  let html='<div class="toolbar"><button class="btn small" data-home>← 書庫</button><h1 style="font-size:26px">搜尋「'+esc(searchState.query)+'」</h1><span class="pill">'+results.length+' 圖</span></div>';
+  if(!q)html+='<div class="empty">輸入圖號（例如 圖1-1、變化圖1）、書本頁碼（例如 88 或 頁88），或者章節名（例如 肩冲）。</div>';
+  else if(!results.length)html+='<div class="empty">搵唔到符合嘅棋圖，試吓圖號、頁碼或章節關鍵字。</div>';
+  else{
+    html+='<div class="diagramgrid">'+shown.map(diagramCard).join("")+'</div>';
+    if(results.length>shown.length)html+='<div style="text-align:center;margin-top:16px"><button class="btn primary" id="moreSearchBtn">顯示更多（已顯示 '+shown.length+' / '+results.length+'）</button></div>';
+  }
+  app.innerHTML=html; bindCommon(); setupMiniBoards();
+  const more=document.getElementById("moreSearchBtn"); if(more)more.onclick=()=>{searchState.shown+=80;renderSearch();};
+}
+function bindCommon(){
+  document.querySelectorAll("[data-home]").forEach(b=>b.onclick=renderHome);
+  document.querySelectorAll("[data-open-chapter]").forEach(b=>b.onclick=()=>renderChapter(+b.dataset.openChapter));
+  document.querySelectorAll("[data-open-diagram]").forEach(b=>b.onclick=()=>openDiagram(+b.dataset.openDiagram));
+}
+
+/* ---------- board engine ---------- */
+function viewDims(d,mode){
+  if(mode==="full"||!d.crop.nx)return {nx:19,ny:19,ox:0,oy:0,edges:{left:true,right:true,top:true,bottom:true}};
+  if(d.crop.uncertain)return {nx:d.crop.nx,ny:d.crop.ny,ox:0,oy:0,edges:d.crop.edges};
+  return {nx:d.crop.nx,ny:d.crop.ny,ox:d.crop.ox,oy:d.crop.oy,edges:d.crop.edges};
+}
+function toView(d,mode,p){const v=viewDims(d,mode);return {x:p.x-v.ox,y:p.y-v.oy};}
+function key(x,y){return x+","+y;}
+function neighbors(x,y,dims){
+  const out=[];
+  [[1,0,"right"],[-1,0,"left"],[0,1,"bottom"],[0,-1,"top"]].forEach(([dx,dy,side])=>{
+    const nx=x+dx,ny=y+dy;
+    if(nx>=0&&ny>=0&&nx<dims.nx&&ny<dims.ny)out.push({x:nx,y:ny,inside:true});
+    else out.push({x:nx,y:ny,inside:false,side});
+  });
+  return out;
+}
+function groupInfo(map,x,y,dims){
+  const color=map.get(key(x,y)); if(!color)return null;
+  const seen=new Set([key(x,y)]), stack=[{x,y}], stones=[]; let liberties=0;
+  while(stack.length){
+    const cur=stack.pop(); stones.push(cur);
+    for(const nb of neighbors(cur.x,cur.y,dims)){
+      if(!nb.inside){ if(!dims.edges[nb.side])liberties++; continue; }
+      const c=map.get(key(nb.x,nb.y));
+      if(!c)liberties++;
+      else if(c===color&&!seen.has(key(nb.x,nb.y))){seen.add(key(nb.x,nb.y));stack.push(nb);}
+    }
+  }
+  return {stones,liberties};
+}
+function applyStone(map,x,y,color,dims,permissive){
+  if(x<0||y<0||x>=dims.nx||y>=dims.ny)return {ok:false,reason:"out",captured:0};
+  const k=key(x,y), existing=map.get(k);
+  if(existing&&!permissive)return {ok:false,reason:"occupied",captured:0};
+  const before=new Map(map);
+  if(existing)map.delete(k);
+  map.set(k,color);
+  let captured=0;
+  const opp=color==="B"?"W":"B", checked=new Set();
+  for(const nb of neighbors(x,y,dims)){
+    if(!nb.inside||map.get(key(nb.x,nb.y))!==opp||checked.has(key(nb.x,nb.y)))continue;
+    const g=groupInfo(map,nb.x,nb.y,dims);
+    g.stones.forEach(s=>checked.add(key(s.x,s.y)));
+    if(g.liberties===0){g.stones.forEach(s=>map.delete(key(s.x,s.y)));captured+=g.stones.length;}
+  }
+  const own=groupInfo(map,x,y,dims);
+  if(own.liberties===0&&!permissive){
+    map.clear(); before.forEach((v,kk)=>map.set(kk,v));
+    return {ok:false,reason:"suicide",captured:0};
+  }
+  if(existing&&existing!==color)captured+=1;
+  return {ok:true,captured,replaced:!!existing};
+}
+function boardHash(map){return [...map.entries()].sort().join(";");}
+function computeState(d,step,variation,mode){
+  const dims=viewDims(d,mode), map=new Map(), numbers=new Map();
+  d.setupBlack.forEach(p=>{const v=toView(d,mode,p);if(v.x>=0&&v.y>=0&&v.x<dims.nx&&v.y<dims.ny)map.set(key(v.x,v.y),"B");});
+  d.setupWhite.forEach(p=>{const v=toView(d,mode,p);if(v.x>=0&&v.y>=0&&v.x<dims.nx&&v.y<dims.ny)map.set(key(v.x,v.y),"W");});
+  let capB=0,capW=0,last=null,lastCaptured=0;
+  const hashes=[boardHash(map)];
+  for(let i=0;i<step&&i<d.moves.length;i++){
+    const m=d.moves[i], v=toView(d,mode,m);
+    const r=applyStone(map,v.x,v.y,m.color,dims,true);
+    if(m.color==="B")capB+=r.captured||0; else capW+=r.captured||0;
+    last={x:v.x,y:v.y,color:m.color,n:m.n,original:true,inferred:m.inferred};
+    lastCaptured=r.captured||0;
+    numbers.set(key(v.x,v.y),m.n);
+    hashes.push(boardHash(map));
+  }
+  variation.forEach((a,i)=>{
+    if(a.pass){last={pass:true,color:a.color,n:null,variation:i+1};lastCaptured=0;hashes.push(boardHash(map));return;}
+    const r=applyStone(map,a.x,a.y,a.color,dims,true);
+    if(a.color==="B")capB+=r.captured||0; else capW+=r.captured||0;
+    last={x:a.x,y:a.y,color:a.color,n:null,variation:i+1};
+    lastCaptured=r.captured||0;
+    numbers.set(key(a.x,a.y),"推"+(i+1));
+    hashes.push(boardHash(map));
+  });
+  return {map,dims,numbers,capB,capW,last,lastCaptured,hashes};
+}
+function nextOriginalColor(d,step){
+  if(step<d.moves.length)return d.moves[step].color;
+  if(d.moves.length)return d.moves[d.moves.length-1].color==="B"?"W":"B";
+  return "B";
+}
+function colorToPlay(){
+  if(player.setupMode)return player.setupNext;
+  if(player.variation.length)return player.variation[player.variation.length-1].color==="B"?"W":"B";
+  if(player.diagram.custom)return player.customFirst||"B";
+  return nextOriginalColor(player.diagram,player.step);
+}
+const LETTERS="ABCDEFGHJKLMNOPQRST";
+function coordLabel(d,mode,x,y){
+  if(d.custom)return LETTERS[x]+(player.dims.ny-y);
+  if(mode==="full"||!d.crop.uncertain){
+    const v=viewDims(d,mode), ax=x+v.ox, ay=y+v.oy;
+    return LETTERS[ax]+(19-ay);
+  }
+  return "第"+(y+1)+"行第"+(x+1)+"列";
+}
+function moveCoord(d,m){
+  if(d.custom||!d.crop.uncertain)return LETTERS[m.x]+(19-m.y);
+  return "第"+(m.y+1)+"行第"+(m.x+1)+"列";
+}
+
+/* ---------- sound ---------- */
+let audioCtx=null, soundOn=true;
+function ensureAudio(){
+  if(!soundOn)return null;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    return audioCtx;
+  }catch(e){return null;}
+}
+function stoneClick(delay,capture){
+  const ctx=ensureAudio(); if(!ctx)return;
+  const t=ctx.currentTime+delay;
+  const dur=0.09, buffer=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate), data=buffer.getChannelData(0);
+  for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,2.2);
+  const src=ctx.createBufferSource(); src.buffer=buffer;
+  const filter=ctx.createBiquadFilter(); filter.type="bandpass"; filter.frequency.value=capture?1250:1750; filter.Q.value=1.1;
+  const gain=ctx.createGain(); gain.gain.setValueAtTime(capture?0.5:0.42,t); gain.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  src.connect(filter).connect(gain).connect(ctx.destination); src.start(t);
+  const osc=ctx.createOscillator(), og=ctx.createGain();
+  osc.type="triangle"; osc.frequency.setValueAtTime(capture?190:240,t); osc.frequency.exponentialRampToValueAtTime(85,t+0.08);
+  og.gain.setValueAtTime(0.16,t); og.gain.exponentialRampToValueAtTime(0.001,t+0.09);
+  osc.connect(og).connect(ctx.destination); osc.start(t); osc.stop(t+0.1);
+}
+function playStoneSound(captured){
+  if(!soundOn)return;
+  stoneClick(0,captured>0);
+  if(captured>0){stoneClick(0.07,true); if(captured>2)stoneClick(0.14,true);}
+}
+
+/* ---------- player ---------- */
+let player=null, playTimer=null, boardGeom=null, hoverPoint=null;
+function defaultMode(d){return d.crop.nx&&d.crop.nx<19||d.crop.ny&&d.crop.ny<19?"crop":"full";}
+function openDiagram(id){
+  stopPlay();
+  const d=DIAGRAMS[id]; if(!d)return;
+  player={diagram:d,step:0,variation:[],branchStep:0,mode:defaultMode(d),showNumbers:true,speed:1200,loop:false,setupMode:false,setupTool:"B",setupNext:"B",setupMap:null,dims:viewDims(d,defaultMode(d)),customSource:null};
+  progress.last=id; saveProgress();
+  view={name:"player"};
+  renderPlayer();
+  if(!d.moves.length)markDone(d.id);
+  window.scrollTo(0,0);
+}
+function markDone(id){if(!doneSet.has(id)){doneSet.add(id);saveProgress();const b=document.getElementById("doneBtn");if(b)updateDoneBtn();}}
+function renderPlayer(){
+  const d=player.diagram;
+  const isCrop=d.crop.nx&&d.crop.nx<19||d.crop.ny&&d.crop.ny<19;
+  const canFull=isCrop&&!d.crop.uncertain&&!d.custom;
+  let html='<div class="toolbar"><button class="btn small" id="backChapterBtn">← '+esc(d.chapter.title)+'</button>'+
+    '<button class="btn small" data-home>書庫</button><span class="spacer"></span>'+
+    '<button class="btn small" id="prevDiagramBtn" '+(d.custom||d.id<=0?"disabled":"")+'>上一圖</button>'+
+    '<button class="btn small" id="nextDiagramBtn" '+(d.custom||d.id>=TOTAL-1?"disabled":"")+'>下一圖</button></div>';
+  html+='<div class="playerlayout"><section class="boardwrap"><div class="boardhead"><div>'+
+    '<span class="pill">《'+esc(d.book.title)+'》</span> <span class="pill">'+esc(d.chapter.title)+'</span>'+
+    '<h1>'+esc(d.title)+'</h1><div class="muted">'+esc(diagramMetaLine(d))+'</div>'+
+    '<div class="cardmeta">'+anomalyChips(d)+'</div></div><span class="spacer"></span>'+
+    '<button class="btn small" id="doneBtn"></button></div>';
+  if(d.anomalyFlags&64&&!d.setupBlack.length&&!d.setupWhite.length&&!d.moves.length)
+    html+='<div class="statusbox">此圖格線轉錄失敗，暫時未有棋子數據，已標示待人工覆核；可以先睇上一圖或下一圖。</div>';
+  html+='<canvas id="boardCanvas" aria-label="圍棋棋盤，點按落子推演"></canvas>';
+  html+='<div class="setuptools" id="setupTools">'+
+    '<button class="btn small" data-setup-tool="B">放黑子</button><button class="btn small" data-setup-tool="W">放白子</button><button class="btn small" data-setup-tool="E">擦除</button>'+
+    '<button class="btn small" id="setupNextBtn">先行：黑</button><button class="btn small" id="setupClearBtn">清空</button>'+
+    '<button class="btn small primary" id="setupStartBtn">開始推演</button><button class="btn small" id="setupCancelBtn">取消擺子</button></div>';
+  html+='<div class="controls">'+
+    '<button class="btn primary" id="playBtn">▶ 自動播放</button>'+
+    '<select id="speedSel" aria-label="播放速度"><option value="500">0.5 秒/手</option><option value="1000">1 秒/手</option><option value="1200">1.2 秒/手</option><option value="2000">2 秒/手</option><option value="3000">3 秒/手</option></select>'+
+    '<button class="btn" id="loopBtn" aria-pressed="false">循環：關</button>'+
+    (canFull?'<button class="btn" id="viewModeBtn"></button>':"")+
+    '<button class="btn" id="numbersBtn" aria-pressed="true">手數：顯示</button></div>';
+  html+='<div class="steprow"><button class="btn small hideMobile" id="startBtn">⏮ 起始</button><button class="btn small" id="prevBtn">◀ 上一手</button>'+
+    '<input type="range" id="stepRange" min="0" max="'+d.moves.length+'" value="0" aria-label="跳到第幾手">'+
+    '<button class="btn small" id="nextBtn">下一手 ▶</button><button class="btn small hideMobile" id="endBtn">終局 ⏭</button></div>';
+  html+='<div class="controls">'+
+    '<button class="btn" id="passBtn">停一手</button><button class="btn" id="undoBtn">悔棋</button>'+
+    '<button class="btn" id="returnBtn">返回原譜</button><button class="btn" id="setupBtn">擺子模式</button>'+
+    '<button class="btn" id="sgfBtn">匯出 SGF</button></div>';
+  html+='<div class="statusbox" id="statusBox"></div>';
+  html+='<div class="movelist" id="moveList"></div></section>';
+  html+='<aside class="sidepanel"><section class="panel"><h2>本圖資料</h2><dl class="kv">'+
+    '<dt>書名</dt><dd>《'+esc(d.book.title)+'》</dd><dt>作者</dt><dd>'+esc(d.book.author)+'</dd>'+
+    '<dt>章節</dt><dd>'+esc(d.chapter.title)+(d.sectionMeta?'<br>'+esc(d.sectionMeta.title):"")+'</dd>'+
+    (d.bookIndex===0&&d.chapterIndex>0&&d.group?'<dt>例題群組</dt><dd>'+d.group+'</dd>':"")+
+    '<dt>圖號</dt><dd>'+esc(d.title)+'</dd><dt>書本頁碼</dt><dd>第 '+d.page+' 頁</dd>'+
+    '<dt>預置子</dt><dd>黑 '+d.setupBlack.length+' · 白 '+d.setupWhite.length+'</dd>'+
+    '<dt>手順</dt><dd>'+d.moves.length+' 手'+(d.moves.some(m=>m.inferred)?'（含推斷手）':"")+'</dd>'+
+    '<dt>顯示範圍</dt><dd>'+(isCrop?("局部 "+d.crop.nx+"×"+d.crop.ny+(d.crop.uncertain?"，全盤座標偏移待覆核":"，可切換全盤")):"全盤 19×19")+'</dd>'+
+    '</dl></section>';
+  html+='<section class="panel"><h2>'+esc(d.chapter.title)+'</h2><p class="muted" style="margin:0">'+esc(d.chapter.summary)+'</p>'+
+    (d.sectionMeta?'<h2 style="margin-top:16px">'+esc(d.sectionMeta.title)+'</h2><p class="muted" style="margin:0">'+esc(d.sectionMeta.summary)+'</p>':"")+'</section>';
+  html+='<section class="panel"><h2>點樣推演</h2><p class="muted" style="margin:0">喺棋盤任何空點落子，就會進入自由推演，唔會改動原手順；撳「返回原譜」即刻返去分支嗰一手。提子、禁著點同簡單劫爭會按規則判斷。</p></section>';
+  html+='</aside></div>';
+  app.innerHTML=html; bindCommon(); bindPlayer(); updatePlayerUI();
+}
+function updateDoneBtn(){
+  const b=document.getElementById("doneBtn"); if(!b||!player)return;
+  if(player.diagram.custom){b.textContent="自由擺子";b.disabled=true;return;}
+  b.disabled=false;
+  const done=doneSet.has(player.diagram.id);
+  b.textContent=done?"✓ 已完成":"標記完成";
+  b.classList.toggle("active",done);
+}
+function bindPlayer(){
+  const d=player.diagram;
+  document.getElementById("backChapterBtn").onclick=()=>{stopPlay();if(player.customSource!=null)openDiagram(player.customSource);else renderChapter(d.chapterGlobal);};
+  const prev=document.getElementById("prevDiagramBtn"), next=document.getElementById("nextDiagramBtn");
+  if(prev)prev.onclick=()=>openDiagram(d.id-1);
+  if(next)next.onclick=()=>openDiagram(d.id+1);
+  document.getElementById("doneBtn").onclick=()=>{
+    if(doneSet.has(d.id))doneSet.delete(d.id);else doneSet.add(d.id);
+    saveProgress();updateDoneBtn();
+  };
+  document.getElementById("playBtn").onclick=()=>{ensureAudio();playTimer?stopPlay():startPlay();};
+  const speed=document.getElementById("speedSel"); speed.value=String(player.speed);
+  speed.onchange=()=>{player.speed=+speed.value;if(playTimer){stopPlay();startPlay();}};
+  const loop=document.getElementById("loopBtn");
+  loop.onclick=()=>{player.loop=!player.loop;loop.textContent="循環："+(player.loop?"開":"關");loop.setAttribute("aria-pressed",player.loop);loop.classList.toggle("active",player.loop);};
+  const vm=document.getElementById("viewModeBtn");
+  if(vm)vm.onclick=()=>{
+    const oldMode=player.mode, newMode=oldMode==="crop"?"full":"crop";
+    const oldDims=viewDims(d,oldMode), newDims=viewDims(d,newMode);
+    player.variation=player.variation.map(a=>a.pass?a:{...a,x:a.x+oldDims.ox-newDims.ox,y:a.y+oldDims.oy-newDims.oy});
+    player.mode=newMode; updatePlayerUI();
+  };
+  const nb=document.getElementById("numbersBtn");
+  nb.onclick=()=>{player.showNumbers=!player.showNumbers;nb.textContent="手數："+(player.showNumbers?"顯示":"隱藏");nb.setAttribute("aria-pressed",player.showNumbers);drawBoard();};
+  document.getElementById("startBtn").onclick=()=>jumpTo(0);
+  document.getElementById("endBtn").onclick=()=>jumpTo(d.moves.length);
+  document.getElementById("prevBtn").onclick=()=>stepPrev();
+  document.getElementById("nextBtn").onclick=()=>{ensureAudio();stepNext(true);};
+  document.getElementById("stepRange").oninput=e=>jumpTo(+e.target.value);
+  document.getElementById("passBtn").onclick=doPass;
+  document.getElementById("undoBtn").onclick=undoMove;
+  document.getElementById("returnBtn").onclick=returnToOriginal;
+  document.getElementById("setupBtn").onclick=enterSetup;
+  document.getElementById("sgfBtn").onclick=exportSGF;
+  document.querySelectorAll("[data-setup-tool]").forEach(b=>b.onclick=()=>{player.setupTool=b.dataset.setupTool;updateSetupTools();});
+  document.getElementById("setupNextBtn").onclick=()=>{player.setupNext=player.setupNext==="B"?"W":"B";updateSetupTools();};
+  document.getElementById("setupClearBtn").onclick=()=>{player.setupMap=new Map();drawBoard();};
+  document.getElementById("setupStartBtn").onclick=startCustomFromSetup;
+  document.getElementById("setupCancelBtn").onclick=()=>{player.setupMode=false;player.setupMap=null;updatePlayerUI();};
+  const canvas=document.getElementById("boardCanvas");
+  canvas.addEventListener("pointerdown",onBoardPointer);
+  canvas.addEventListener("pointermove",e=>{hoverPoint=eventPoint(e);drawBoard();});
+  canvas.addEventListener("pointerleave",()=>{hoverPoint=null;drawBoard();});
+  updateDoneBtn();
+}
+function currentState(){
+  if(player.setupMode)return {map:player.setupMap,dims:player.dims,numbers:new Map(),capB:0,capW:0,last:null,hashes:[]};
+  const st=computeState(player.diagram,player.step,player.variation,player.mode);
+  player.dims=st.dims;
+  return st;
+}
+function updatePlayerUI(){
+  if(!player||view.name!=="player")return;
+  const d=player.diagram, st=currentState();
+  const range=document.getElementById("stepRange"); if(range)range.value=player.step;
+  const vm=document.getElementById("viewModeBtn"); if(vm)vm.textContent=player.mode==="crop"?"切換全盤":"局部放大";
+  const status=document.getElementById("statusBox");
+  if(status){
+    let text;
+    if(player.setupMode)text="擺子模式：揀黑子、白子或擦除，再點棋盤。完成後撳「開始推演」。";
+    else if(player.variation.length){
+      const last=player.variation[player.variation.length-1];
+      text="自由推演中（原譜第 "+player.branchStep+" 手分支，已推演 "+player.variation.length+" 手） · 下一手："+(colorToPlay()==="B"?"黑":"白")+
+        (last.pass?" · 上一手停一手":"")+" · 提子 黑提 "+st.capB+" / 白提 "+st.capW;
+    }else{
+      const cur=player.step>0?d.moves[player.step-1]:null;
+      text="原譜 "+player.step+" / "+d.moves.length+" 手"+
+        (cur?" · 第 "+cur.n+" 手 "+(cur.color==="B"?"黑":"白")+" "+moveCoord(d,cur)+(cur.inferred?"（推斷）":""):" · 起始局面")+
+        (player.step<d.moves.length?" · 下一手："+(nextOriginalColor(d,player.step)==="B"?"黑":"白"):" · 已到圖末")+
+        " · 提子 黑提 "+st.capB+" / 白提 "+st.capW;
+    }
+    status.textContent=text;
+  }
+  const list=document.getElementById("moveList");
+  if(list){
+    let html='<button class="movechip '+(player.step===0&&!player.variation.length?"current":"")+'" data-jump="0">起始</button>';
+    d.moves.forEach((m,i)=>{
+      html+='<button class="movechip '+(player.step===i+1&&!player.variation.length?"current":"")+(m.inferred?" inferred":"")+'" data-jump="'+(i+1)+'" title="'+(m.inferred?"推斷手":"")+'">'+m.n+' '+(m.color==="B"?"黑":"白")+' '+esc(moveCoord(d,m))+'</button>';
+    });
+    if(player.variation.length)html+='<span class="pill seal">推演 '+player.variation.length+' 手</span>';
+    list.innerHTML=html;
+    list.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>jumpTo(+b.dataset.jump));
+  }
+  updateSetupTools(); updatePlayBtn(); drawBoard();
+}
+function updateSetupTools(){
+  const tools=document.getElementById("setupTools"); if(!tools)return;
+  tools.classList.toggle("show",!!player.setupMode);
+  tools.querySelectorAll("[data-setup-tool]").forEach(b=>b.classList.toggle("active",player.setupTool===b.dataset.setupTool));
+  const nb=document.getElementById("setupNextBtn"); if(nb)nb.textContent="先行："+(player.setupNext==="B"?"黑":"白");
+}
+function jumpTo(step){
+  stopPlay(); player.variation=[]; player.step=Math.max(0,Math.min(player.diagram.moves.length,step)); player.branchStep=player.step;
+  if(player.step>=player.diagram.moves.length&&player.diagram.moves.length)markDone(player.diagram.id);
+  updatePlayerUI();
+}
+function stepNext(withSound){
+  const d=player.diagram;
+  if(player.setupMode)return false;
+  if(player.variation.length)returnToOriginal();
+  if(player.step>=d.moves.length){
+    if(player.loop&&d.moves.length){player.step=0;player.branchStep=0;updatePlayerUI();return true;}
+    stopPlay(); return false;
+  }
+  player.step++; player.branchStep=player.step;
+  const st=currentState();
+  if(withSound)playStoneSound(st.lastCaptured);
+  if(player.step>=d.moves.length)markDone(d.id);
+  updatePlayerUI();
+  return true;
+}
+function stepPrev(){
+  stopPlay();
+  if(player.variation.length){player.variation.pop();updatePlayerUI();return;}
+  if(player.step>0){player.step--;player.branchStep=player.step;updatePlayerUI();}
+}
+function startPlay(){
+  if(!player.diagram.moves.length){toast("呢個係局面圖，冇手順可以播放");return;}
+  ensureAudio();
+  if(player.variation.length)returnToOriginal();
+  if(player.step>=player.diagram.moves.length)player.step=0;
+  updatePlayerUI();
+  playTimer=setInterval(()=>{if(!stepNext(true))stopPlay();},player.speed);
+  updatePlayBtn();
+}
+function stopPlay(){if(playTimer){clearInterval(playTimer);playTimer=null;}updatePlayBtn();}
+function updatePlayBtn(){const b=document.getElementById("playBtn");if(b)b.textContent=playTimer?"⏸ 暫停":"▶ 自動播放";}
+function doPass(){
+  if(player.setupMode)return;
+  stopPlay(); ensureAudio();
+  if(!player.variation.length)player.branchStep=player.step;
+  player.variation.push({pass:true,color:colorToPlay()});
+  toast("停一手，輪到"+(colorToPlay()==="B"?"黑":"白"));
+  updatePlayerUI();
+}
+function undoMove(){
+  stopPlay();
+  if(player.variation.length)player.variation.pop();
+  else if(player.step>0){player.step--;player.branchStep=player.step;}
+  updatePlayerUI();
+}
+function returnToOriginal(){
+  stopPlay(); player.variation=[]; player.step=player.branchStep; updatePlayerUI();
+}
+function onBoardPointer(e){
+  const p=eventPoint(e); if(!p)return;
+  ensureAudio();
+  if(player.setupMode){
+    const k=key(p.x,p.y);
+    if(player.setupTool==="E")player.setupMap.delete(k);
+    else player.setupMap.set(k,player.setupTool);
+    playStoneSound(0); drawBoard(); return;
+  }
+  stopPlay();
+  const d=player.diagram, dims=viewDims(d,player.mode);
+  if(!player.variation.length&&player.step<d.moves.length){
+    const m=d.moves[player.step], v=toView(d,player.mode,m);
+    if(v.x===p.x&&v.y===p.y){stepNext(true);return;}
+  }
+  const st=currentState(), color=colorToPlay();
+  const test=new Map(st.map);
+  const r=applyStone(test,p.x,p.y,color,dims,false);
+  if(!r.ok){
+    toast(r.reason==="occupied"?"呢度已經有子":r.reason==="suicide"?"禁著點，唔可以自殺":"超出棋盤範圍");
+    return;
+  }
+  if(st.hashes.length>=2&&boardHash(test)===st.hashes[st.hashes.length-2]&&st.lastCaptured===1){
+    toast("劫爭：要先喺其他地方落一手"); return;
+  }
+  if(!player.variation.length)player.branchStep=player.step;
+  player.variation.push({x:p.x,y:p.y,color});
+  playStoneSound(r.captured);
+  updatePlayerUI();
+}
+function enterSetup(){
+  stopPlay();
+  const st=currentState();
+  player.setupMode=true; player.setupTool="B"; player.setupNext=colorToPlay();
+  player.dims=st.dims; player.setupMap=new Map(st.map);
+  updatePlayerUI(); toast("擺子模式：點棋盤放子或擦除");
+}
+function startCustomFromSetup(){
+  const dims=player.dims, black=[],white=[];
+  player.setupMap.forEach((c,k)=>{const [x,y]=k.split(",").map(Number);(c==="B"?black:white).push({x,y});});
+  const source=player.diagram;
+  const custom={
+    id:source.id,custom:true,chapterGlobal:source.chapterGlobal,book:source.book,bookIndex:source.bookIndex,
+    chapter:source.chapter,chapterIndex:source.chapterIndex,section:source.section,sectionMeta:source.sectionMeta,
+    group:source.group,page:source.page,figure:"自由擺子",title:"自由擺子推演",
+    crop:{nx:dims.nx,ny:dims.ny,ox:0,oy:0,uncertain:false,edges:{left:true,right:true,top:true,bottom:true}},
+    anomalyFlags:0,setupBlack:black,setupWhite:white,moves:[],markers:[]
+  };
+  player={diagram:custom,step:0,variation:[],branchStep:0,mode:"crop",showNumbers:true,speed:player.speed,loop:false,
+    setupMode:false,setupTool:"B",setupNext:player.setupNext,setupMap:null,dims,customSource:source.custom?player.customSource:source.id,customFirst:player.setupNext};
+  view={name:"player"}; renderPlayer();
+  toast("已進入自由推演，先行："+(customFirstColor()==="B"?"黑":"白"));
+}
+function customFirstColor(){return player.customFirst||"B";}
+
+/* ---------- board drawing ---------- */
+function boardGeometry(canvas,dims){
+  const rect=canvas.getBoundingClientRect();
+  const cssW=Math.max(280,rect.width||600);
+  const pad=Math.max(24,Math.min(38,cssW*0.055));
+  const cell=Math.min((cssW-pad*2)/Math.max(1,dims.nx-1),(cssW*0.92-pad*2)/Math.max(1,dims.ny-1));
+  const w=pad*2+cell*(dims.nx-1), h=pad*2+cell*(dims.ny-1);
+  return {cssW,w,h,pad,cell};
+}
+function drawBoard(){
+  const canvas=document.getElementById("boardCanvas"); if(!canvas||!player)return;
+  const d=player.diagram, st=currentState(), dims=st.dims;
+  const g=boardGeometry(canvas,dims); boardGeom={...g,dims};
+  canvas.style.aspectRatio=g.w+" / "+g.h;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=Math.round(g.w*dpr); canvas.height=Math.round(g.h*dpr);
+  const ctx=canvas.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0);
+  const grad=ctx.createLinearGradient(0,0,g.w,g.h); grad.addColorStop(0,"#e6c078"); grad.addColorStop(1,"#c99b4e");
+  ctx.fillStyle=grad; ctx.fillRect(0,0,g.w,g.h);
+  ctx.strokeStyle="rgba(120,82,35,.18)"; ctx.lineWidth=1;
+  for(let i=0;i<14;i++){const y=(i+0.5)*g.h/14;ctx.beginPath();ctx.moveTo(0,y);ctx.bezierCurveTo(g.w*.3,y+4,g.w*.7,y-4,g.w,y+2);ctx.stroke();}
+  const X=x=>g.pad+x*g.cell, Y=y=>g.pad+y*g.cell;
+  ctx.fillStyle="#543d20"; ctx.font="700 "+Math.max(10,g.cell*0.34)+"px 'Noto Sans TC',sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  for(let x=0;x<dims.nx;x++){
+    let label;
+    if(d.custom)label=LETTERS[x];
+    else if(player.mode==="full"||!d.crop.uncertain)label=LETTERS[x+dims.ox];
+    else label=String(x+1);
+    ctx.fillText(label,X(x),g.pad*0.45); ctx.fillText(label,X(x),g.h-g.pad*0.45);
+  }
+  for(let y=0;y<dims.ny;y++){
+    let label;
+    if(d.custom)label=String(dims.ny-y);
+    else if(player.mode==="full"||!d.crop.uncertain)label=String(19-(y+dims.oy));
+    else label=String(y+1);
+    ctx.fillText(label,g.pad*0.45,Y(y)); ctx.fillText(label,g.w-g.pad*0.45,Y(y));
+  }
+  ctx.strokeStyle="#543d20";
+  for(let x=0;x<dims.nx;x++){ctx.lineWidth=(x===0&&dims.edges.left)||(x===dims.nx-1&&dims.edges.right)?2.4:1.1;ctx.beginPath();ctx.moveTo(X(x),Y(0));ctx.lineTo(X(x),Y(dims.ny-1));ctx.stroke();}
+  for(let y=0;y<dims.ny;y++){ctx.lineWidth=(y===0&&dims.edges.top)||(y===dims.ny-1&&dims.edges.bottom)?2.4:1.1;ctx.beginPath();ctx.moveTo(X(0),Y(y));ctx.lineTo(X(dims.nx-1),Y(y));ctx.stroke();}
+  if(player.mode==="full"&&!d.custom&&(d.crop.nx<19||d.crop.ny<19)&&!d.crop.uncertain){
+    ctx.strokeStyle="#b3402a"; ctx.lineWidth=2.4; ctx.setLineDash([7,5]);
+    ctx.strokeRect(X(d.crop.ox)-g.cell*.42,Y(d.crop.oy)-g.cell*.42,g.cell*(d.crop.nx-1)+g.cell*.84,g.cell*(d.crop.ny-1)+g.cell*.84);
+    ctx.setLineDash([]);
+  }
+  const hoshi=[];
+  if(!d.crop.uncertain||d.custom){
+    [3,9,15].forEach(hx=>[3,9,15].forEach(hy=>{
+      const x=d.custom?hx:hx-dims.ox, y=d.custom?hy:hy-dims.oy;
+      if(x>=0&&y>=0&&x<dims.nx&&y<dims.ny)hoshi.push({x,y});
+    }));
+  }
+  ctx.fillStyle="#543d20";
+  hoshi.forEach(p=>{ctx.beginPath();ctx.arc(X(p.x),Y(p.y),Math.max(2.5,g.cell*.09),0,Math.PI*2);ctx.fill();});
+  const r=g.cell*0.47;
+  st.map.forEach((color,k)=>{
+    const [x,y]=k.split(",").map(Number), cx=X(x),cy=Y(y);
+    ctx.beginPath(); ctx.arc(cx+1.5,cy+2,r,0,Math.PI*2); ctx.fillStyle="rgba(60,40,15,.28)"; ctx.fill();
+    const rg=ctx.createRadialGradient(cx-r*.35,cy-r*.4,r*.12,cx,cy,r);
+    if(color==="B"){rg.addColorStop(0,"#666");rg.addColorStop(.45,"#242424");rg.addColorStop(1,"#050505");}
+    else{rg.addColorStop(0,"#fff");rg.addColorStop(.65,"#f2f0e9");rg.addColorStop(1,"#b9b4a8");}
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fillStyle=rg; ctx.fill();
+    ctx.strokeStyle=color==="B"?"#000":"#8a8578"; ctx.lineWidth=1; ctx.stroke();
+    const num=st.numbers.get(k);
+    if(player.showNumbers&&num!=null&&!player.setupMode){
+      ctx.fillStyle=color==="B"?"#fff":"#17212b";
+      ctx.font="900 "+Math.max(9,Math.min(g.cell*.42,String(num).length>2?g.cell*.3:g.cell*.42))+"px 'Noto Sans TC',sans-serif";
+      ctx.fillText(String(num),cx,cy+0.5);
+    }
+  });
+  if(!player.setupMode){
+    d.markers.forEach(m=>{
+      const v=toView(d,player.mode,m);
+      if(v.x<0||v.y<0||v.x>=dims.nx||v.y>=dims.ny)return;
+      const occupied=st.map.get(key(v.x,v.y));
+      ctx.font="900 "+Math.max(11,g.cell*.48)+"px 'Noto Sans TC',sans-serif";
+      if(m.label==="△"){
+        if(!occupied)return;
+        ctx.fillStyle=occupied==="B"?"#fff":"#17212b";
+        ctx.fillText("△",X(v.x),Y(v.y)+1);
+      }else if(!occupied){
+        ctx.fillStyle="#7c2d12"; ctx.fillText(m.label,X(v.x),Y(v.y));
+      }
+    });
+  }
+  if(st.last&&!st.last.pass&&!player.setupMode){
+    ctx.beginPath();ctx.arc(X(st.last.x),Y(st.last.y),r*.72,0,Math.PI*2);
+    ctx.strokeStyle="#b3402a";ctx.lineWidth=Math.max(2,g.cell*.07);ctx.stroke();
+  }
+  if(hoverPoint&&!player.setupMode&&!st.map.has(key(hoverPoint.x,hoverPoint.y))){
+    ctx.beginPath();ctx.arc(X(hoverPoint.x),Y(hoverPoint.y),r,0,Math.PI*2);
+    ctx.fillStyle=colorToPlay()==="B"?"rgba(0,0,0,.38)":"rgba(255,255,255,.55)";ctx.fill();
+    ctx.strokeStyle="rgba(23,33,43,.45)";ctx.stroke();
+  }
+}
+function eventPoint(e){
+  const canvas=document.getElementById("boardCanvas"); if(!canvas||!boardGeom)return null;
+  const rect=canvas.getBoundingClientRect();
+  const scaleX=boardGeom.w/rect.width, scaleY=boardGeom.h/rect.height;
+  const px=(e.clientX-rect.left)*scaleX, py=(e.clientY-rect.top)*scaleY;
+  const x=Math.round((px-boardGeom.pad)/boardGeom.cell), y=Math.round((py-boardGeom.pad)/boardGeom.cell);
+  if(x<0||y<0||x>=boardGeom.dims.nx||y>=boardGeom.dims.ny)return null;
+  if(Math.abs(px-(boardGeom.pad+x*boardGeom.cell))>boardGeom.cell*.52||Math.abs(py-(boardGeom.pad+y*boardGeom.cell))>boardGeom.cell*.52)return null;
+  return {x,y};
+}
+function drawMini(canvas,d){
+  const mode=defaultMode(d), dims=viewDims(d,mode);
+  const st=computeState(d,d.moves.length,[],mode);
+  const w=canvas.width,h=canvas.height,pad=10;
+  const cell=Math.min((w-pad*2)/Math.max(1,dims.nx-1),(h-pad*2)/Math.max(1,dims.ny-1));
+  const ox=(w-cell*(dims.nx-1))/2, oy=(h-cell*(dims.ny-1))/2;
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#dcb36c";ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle="rgba(84,61,32,.75)";ctx.lineWidth=1;
+  for(let x=0;x<dims.nx;x++){ctx.beginPath();ctx.moveTo(ox+x*cell,oy);ctx.lineTo(ox+x*cell,oy+cell*(dims.ny-1));ctx.stroke();}
+  for(let y=0;y<dims.ny;y++){ctx.beginPath();ctx.moveTo(ox,oy+y*cell);ctx.lineTo(ox+cell*(dims.nx-1),oy+y*cell);ctx.stroke();}
+  const r=Math.max(2.2,cell*.46);
+  st.map.forEach((color,k)=>{
+    const [x,y]=k.split(",").map(Number);
+    ctx.beginPath();ctx.arc(ox+x*cell,oy+y*cell,r,0,Math.PI*2);
+    ctx.fillStyle=color==="B"?"#151515":"#f7f5ee";ctx.fill();
+    ctx.strokeStyle=color==="B"?"#000":"#8a8578";ctx.stroke();
+  });
+}
+function setupMiniBoards(){
+  if(miniObserver)miniObserver.disconnect();
+  const canvases=document.querySelectorAll("canvas[data-mini]");
+  if(!("IntersectionObserver" in window)){canvases.forEach(c=>drawMini(c,DIAGRAMS[+c.dataset.mini]));return;}
+  miniObserver=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{if(en.isIntersecting){drawMini(en.target,DIAGRAMS[+en.target.dataset.mini]);miniObserver.unobserve(en.target);}});
+  },{rootMargin:"240px"});
+  canvases.forEach(c=>miniObserver.observe(c));
+}
+
+/* ---------- SGF ---------- */
+function sgfCoord(x,y){return "abcdefghijklmnopqrs"[x]+"abcdefghijklmnopqrs"[y];}
+function exportSGF(){
+  const d=player.diagram, dims=viewDims(d,player.mode);
+  const setupB=[],setupW=[];
+  const sourceSetupB=d.custom?d.setupBlack:d.setupBlack.map(p=>toView(d,player.mode,p));
+  const sourceSetupW=d.custom?d.setupWhite:d.setupWhite.map(p=>toView(d,player.mode,p));
+  sourceSetupB.forEach(p=>{if(p.x>=0&&p.y>=0&&p.x<dims.nx&&p.y<dims.ny)setupB.push(sgfCoord(p.x,p.y));});
+  sourceSetupW.forEach(p=>{if(p.x>=0&&p.y>=0&&p.x<dims.nx&&p.y<dims.ny)setupW.push(sgfCoord(p.x,p.y));});
+  let sgf="(;GM[1]FF[4]CA[UTF-8]SZ["+(dims.nx===dims.ny?dims.nx:dims.nx+":"+dims.ny)+"]";
+  sgf+="GN["+d.book.title+" "+d.chapter.title+" "+d.title+" 書本頁"+d.page+"]";
+  if(setupB.length)sgf+="AB["+setupB.join("][")+"]";
+  if(setupW.length)sgf+="AW["+setupW.join("][")+"]";
+  const upto=player.variation.length?player.branchStep:d.moves.length;
+  for(let i=0;i<upto;i++){
+    const m=d.moves[i], v=toView(d,player.mode,m);
+    sgf+=";"+m.color+"["+sgfCoord(v.x,v.y)+"]";
+  }
+  player.variation.forEach(a=>{sgf+=";"+a.color+"["+(a.pass?"":sgfCoord(a.x,a.y))+"]";});
+  sgf+=")";
+  const blob=new Blob([sgf],{type:"application/x-go-sgf;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=(d.bookIndex===0?"daru":"zhong")+"-ch"+(d.chapterIndex+1)+"-p"+d.page+"-"+d.title+".sgf";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast("已匯出 SGF");
+}
+
+/* ---------- global controls ---------- */
+document.getElementById("homeBtn").onclick=()=>{document.getElementById("searchInput").value="";renderHome();};
+let searchTimer=0;
+document.getElementById("searchInput").addEventListener("input",e=>{
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{searchState={query:e.target.value.trim(),shown:80};if(searchState.query)renderSearch();else renderHome();},180);
+});
+document.getElementById("soundBtn").onclick=e=>{
+  soundOn=!soundOn;
+  e.currentTarget.textContent="落子聲："+(soundOn?"開":"關");
+  e.currentTarget.setAttribute("aria-pressed",soundOn);
+  if(soundOn)playStoneSound(0);
+};
+window.addEventListener("resize",()=>{if(view.name==="player")drawBoard();});
+document.addEventListener("keydown",e=>{
+  if(view.name!=="player"||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(e.key==="ArrowRight"){ensureAudio();stepNext(true);}
+  else if(e.key==="ArrowLeft")stepPrev();
+  else if(e.key===" "){e.preventDefault();ensureAudio();playTimer?stopPlay():startPlay();}
+});
+updateProgressPill();
+renderHome();
+</script>
+</body>
+</html>
