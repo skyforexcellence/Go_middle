@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>圍棋打譜 Apps</title>
+<title>卓星棋院 · 中盤神手</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#e9edf1; --panel:#fbfcfd; --panel2:#eef2f5; --ink:#17212b; --muted:#5d6b78;
-  --line:#ccd5de; --accent:#0d6e63; --accent-ink:#fff; --seal:#b3402a; --gold:#9a6a1f;
-  --chip:#e3ebef; --good:#177245; --warn:#9a5a12; --shadow:0 12px 32px rgba(23,33,43,.12);
+  --bg:#fbfbfb; --panel:#ffffff; --panel2:#fff5da; --ink:#0b182a; --muted:#475569;
+  --line:#eaeaea; --accent:#f2b100; --accent-ink:#0b182a; --seal:#b3402a; --gold:#f2b100;
+  --chip:#fff5da; --good:#177245; --warn:#9a5a12; --shadow:0 12px 32px rgba(23,33,43,.12);
   --board:#dcb36c; --board2:#c99b4e; --board-line:#543d20;
 }
 @media (prefers-color-scheme:dark){
@@ -24,10 +24,10 @@
   }
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans","Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-h1,h2,h3{font-family:"Noto Serif TC","Noto Sans TC",serif;line-height:1.3;margin:0}
+h1,h2,h3{font-family:"Plus Jakarta Sans","Noto Sans TC",sans-serif;line-height:1.3;margin:0}
 p{line-height:1.75}
 .topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .searchbox{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:42px}
@@ -42,7 +42,7 @@ main{max-width:1240px;margin:0 auto;padding:16px 14px 48px}
 .btn:disabled{opacity:.42;cursor:not-allowed}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;white-space:nowrap}
 .pill.warn{color:var(--warn)} .pill.good{color:var(--good)} .pill.seal{color:var(--seal)}
-.hero{border-radius:22px;padding:24px 22px;color:#f4f7f8;background:linear-gradient(135deg,#123b36 0%,#1d3348 62%,#6d4a16 135%);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero{border-radius:22px;padding:18px 22px;border-bottom:4px solid #ffcd05;color:#f4f7f8;background:linear-gradient(135deg,#0b182a 0%,#1e293b 70%,#3b479a 135%);box-shadow:var(--shadow);position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-44px;top:-44px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#cfd6da 42%,#69737c 100%);opacity:.34;z-index:0}
 .hero:before{content:"";position:absolute;right:92px;bottom:-72px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a4a4a 0 18%,#171717 55%,#000 100%);opacity:.5;z-index:0}
 .hero h1{font-size:clamp(27px,5vw,44px);max-width:720px;position:relative;z-index:1}
@@ -256,11 +256,8 @@ function progressBar(done,total){const pct=total?Math.round(done/total*100):0;re
 function renderHome(){
   stopPlay(); view={name:"home"};
   const last=(progress.last!=null&&DIAGRAMS[progress.last])?DIAGRAMS[progress.last]:null;
-  let html='<section class="hero"><h1>兩本書，'+TOTAL.toLocaleString()+' 個棋圖，全部喺度打譜</h1>'+
-    '<p>《打入與侵消》與《圍棋中盤攻防》逐頁轉錄的棋圖已內置：揀書、揀章、揀圖，即可自動播放、逐手重溫、自由推演。</p>'+
-    '<div class="stats"><div class="stat"><b>2</b><span>本書</span></div><div class="stat"><b>6</b><span>章</span></div>'+
-    '<div class="stat"><b>'+TOTAL.toLocaleString()+'</b><span>個棋圖</span></div><div class="stat"><b>'+doneSet.size+'</b><span>已完成</span></div></div>'+
-    (last?'<div style="margin-top:16px;position:relative;z-index:1"><button class="btn primary" data-open-diagram="'+last.id+'">繼續學習：'+esc(last.book.title.replace("圍棋基礎技術——",""))+' · '+esc(last.title)+'（頁 '+last.page+'）</button></div>':"")+
+  let html='<section class="hero"><h1>卓星棋院 <span style="color:#ffcd05">·</span> 中盤神手</h1>'+
+    (last?'<div style="margin-top:12px;position:relative;z-index:1"><button class="btn primary" data-open-diagram="'+last.id+'">繼續學習：'+esc(last.book.title.replace("圍棋基礎技術——",""))+' · '+esc(last.title)+'（頁 '+last.page+'）</button></div>':"")+
     '</section><div class="bookgrid">';
   BOOKS.forEach((book,bi)=>{
     const chapters=CHAPTER_META.map((m,i)=>({m,i})).filter(x=>x.m.bookIndex===bi);
@@ -277,7 +274,7 @@ function renderHome(){
     });
     html+='</section>';
   });
-  html+='</div><div class="footer">棋圖按原書章節、圖號與書本頁碼排列；個別轉錄待覆核的圖會在圖卡與打譜頁標示。</div>';
+  html+='</div>';
   app.innerHTML=html; bindCommon(); window.scrollTo(0,0);
 }
 
